@@ -35,23 +35,6 @@
       {% endfor %}
     </ol>
   </nav>
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {% for item in items %}
-        {
-          "@type": "ListItem",
-          "position": {{ loop.index }},
-          "name": "{{ item.title|e('js') }}"{% if not loop.last %},
-          "item": "{{ sulu_content_path(item.url) }}"{% endif %}
-
-        }{% if not loop.last %},{% endif %}
-
-        {% endfor %}
-      ]
-    }
-  </script>
+  {# BreadcrumbList JSON-LD moved to partial/schema-graph.html.twig (App\Service\SchemaGraphBuilder) #}
 {% endif %}
 <!-- end breadcrumb.html.twig -->
