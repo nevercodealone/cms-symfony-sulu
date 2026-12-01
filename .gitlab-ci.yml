@@ -59,6 +59,7 @@ validate_schema_stage:
     - docker1
   variables:
     BASE_URL: https://nca:nca@nevercodealone.projects.nevercodealone.de
+    DATABASE_URL: 'mysql://schema-validate@localhost:3306/unused'
   script:
     - cd /var/www/html
     - php bin/console nca:schema:validate --base-url=$BASE_URL
