@@ -2,7 +2,6 @@
 {% set seo = (extension.seo is defined) ? extension.seo : [] %}
 {% if content.blocks|default([])|length %}
 {% set headlines = [] %}
-{% set faqArray = [] %}
 {% set isFirstHeadline = true %}
 {% set headlineNumber = 0 %}
 
@@ -38,32 +37,6 @@
           {% endif %}
   </section>
 
-  {% if block.type == 'faq' %}
-        {% set faqArray = faqArray|merge(block.faqs) %}
-      {% endif %}
     {% endfor %}
-{% endif %}
-
-{% if faqArray is defined and faqArray is not empty %}
-  {% set faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": []
-  } %}
-  {% for item in faqArray %}
-    {% set faqSchema = faqSchema|merge({
-      mainEntity: faqSchema.mainEntity|merge([{
-        "@type": "Question",
-        "name": item.headline,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": item.subline
-        }
-      }])
-    }) %}
-  {% endfor %}
-<script type="application/ld+json">
-{{ faqSchema|json_encode(constant('JSON_PRETTY_PRINT') b-or constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_UNESCAPED_UNICODE'))|raw }}
-</script>
 {% endif %}
 <!-- end blocks.html.twig -->

@@ -173,6 +173,13 @@ services:
     App\Sulu\Service\LatestArticlesService:
         public: true
 
+    # JSON-LD schema graph builder - entity data parsed from config/nca_schema.yaml
+    # (not config/packages/: that dir is reserved for DI extension configs)
+    App\Service\SchemaGraphBuilder:
+        arguments:
+            $configPath: '%kernel.project_dir%/config/nca_schema.yaml'
+            $navigationMapper: '@sulu_website.navigation_mapper'
+
     # Sulu Media Service - Direct SQL for media operations + MediaManager for uploads
     App\Sulu\Service\MediaService:
         arguments:

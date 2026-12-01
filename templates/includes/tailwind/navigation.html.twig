@@ -6,7 +6,7 @@
   <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-1 flex flex-wrap items-center gap-x-5 gap-y-1">
     <span class="font-medium text-green-900 text-xs sm:text-sm tracking-wide basis-full sm:basis-auto">NCA Social Media</span>
       {# YouTube #}
-      <a href="https://www.youtube.com/c/NeverCodeAlone" target="_blank" rel="noopener"
+      <a href="https://www.youtube.com/@NeverCodeAlone" target="_blank" rel="noopener"
          aria-label="YouTube" title="Never Code Alone auf YouTube"
          class="text-red-600 hover:text-red-700 transition-colors no-underline">
         <svg class="w-5 h-5" viewBox="0 0 576 512" fill="currentColor" aria-hidden="true">
@@ -57,17 +57,15 @@
 </div>
 
 <header class="relative bg-white z-40 border-b-2 border-green-900"
-        {{ stimulus_controller('mobile-menu') }}
-        itemscope itemtype="https://schema.org/SiteNavigationElement">
+        {{ stimulus_controller('mobile-menu') }}>
 
   {# ══ LOGO + CHIP NAV + HAMBURGER (single row on desktop) ══ #}
   <div class="bg-white px-4 sm:px-6 lg:px-8 py-3 flex items-center max-w-screen-xl mx-auto">
     <a href="{{ sulu_content_root_path() }}"
        aria-label="Zur Startseite – Never Code Alone"
        title="Link zur Startseite auf dem Logo"
-       class="flex no-underline flex-shrink-0"
-       itemprop="url">
-       <img aria-hidden="true" class="h-16 md:h-20 w-auto" src="/img/logo.png" alt="Logo Never Code Alone" itemprop="name">
+       class="flex no-underline flex-shrink-0">
+       <img aria-hidden="true" class="h-16 md:h-20 w-auto" src="/img/logo.png" alt="Logo Never Code Alone">
     </a>
 
     {# Chip navigation — hidden on mobile, centered within its section on desktop #}

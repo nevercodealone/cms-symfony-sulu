@@ -1,0 +1,85 @@
+# Entity data for the JSON-LD @graph, built by App\Service\SchemaGraphBuilder
+# and rendered by templates/partial/schema-graph.html.twig via the Twig
+# function nca_schema_graph() (App\Twig\NcaTwigExtension).
+#
+# This file is parsed directly with Yaml::parseFile - keep it at the config root.
+# Do NOT move it into config/packages/: Symfony would try to load it through a
+# DI extension there and the container build would fail.
+#
+# sameAs rules (checked 2026-12-01): canonical, fully-qualified URLs that
+# resolve with HTTP 200 and no redirect and describe exactly this entity.
+# Company channels on the organization, personal profiles on the person, no
+# overlap, curated hubs only (no per-event conference pages - they expire and
+# violate the no-redirect rule). Facebook, LinkedIn and YouTube return
+# bot-blocks (400/999/consent redirect) to plain HTTP clients - verify those
+# manually.
+#
+# Open items (add here once decided):
+# - Google Maps URL (undocumented for sameAs, redirect-prone - recommendation: drop)
+# - per-person profile photo URLs (Google: never use placeholder images)
+# - foundingDate: verify 2017 - LinkedIn lists "Owner at Never Code Alone" since March 2016
+
+language: de-DE
+
+organization:
+    name: 'Never Code Alone'
+    alternateName: 'NCA'
+    url: 'https://nevercodealone.de/de'
+    logo: 'https://nevercodealone.de/img/logo.png'
+    foundingDate: '2017'
+    telephone: '+49 176 24747727'
+    address:
+        streetAddress: 'Calaisplatz 5'
+        postalCode: '47051'
+        addressLocality: 'Duisburg'
+        addressCountry: 'DE'
+    sameAs:
+        - 'https://www.youtube.com/@NeverCodeAlone'
+        - 'https://www.tiktok.com/@never.code.alone'
+        - 'https://www.linkedin.com/company/never-code-alone/'
+        - 'https://www.facebook.com/nevercodealone'
+        - 'https://www.instagram.com/nevercodealone/'
+        - 'https://x.com/nevercodealone'
+        - 'https://github.com/nevercodealone'
+        - 'https://www.google.com/search?kgmid=/g/11cm6g80dx'
+
+website:
+    name: 'Never Code Alone'
+    alternateName: 'NCA'
+    url: 'https://nevercodealone.de/de'
+
+defaults:
+    author: 'roland-golla'
+
+# Keys are the URL slugs of /de/ueber-uns/nca-team/<slug> - the dispatch in
+# SchemaGraphBuilder matches them 1:1. A unit test asserts that every team
+# page in the sitemap resolves to a key here.
+persons:
+    roland-golla:
+        name: 'Roland Golla'
+        jobTitle: 'Senior Developer, Senior AI Engineer und Senior QA Testing Engineer'
+        sameAs:
+            - 'https://www.linkedin.com/in/rolandgolla/'
+            - 'https://github.com/rogoit'
+            - 'https://www.xing.com/profile/Roland_Golla'
+            - 'https://rolandgolla.de/de'
+            - 'https://phpconference.com/speaker/roland-golla/'
+            - 'https://sessionize.com/rolandgolla'
+    alexander-keil:
+        name: 'Alexander Keil'
+        jobTitle: 'Senior Symfony Entwickler und Refactoring Spezialist'
+    andreas-mautz:
+        name: 'Andreas Mautz'
+        jobTitle: 'DevOps, Deployments und KI Systeme'
+    benjamin-klein:
+        name: 'Benjamin Klein'
+        jobTitle: 'Full Stack Entwickler PHP und Laravel'
+    denis-paris:
+        name: 'Denis Paris'
+        jobTitle: 'Berater für barrierefreie Webentwicklung'
+    sarah-von-wyl:
+        name: 'Sarah von Wyl'
+        jobTitle: 'Branddesignerin'
+    vicky-pirker:
+        name: 'Vicky Pirker'
+        jobTitle: 'Strategic UX Consultant und Keynote Speakerin'
