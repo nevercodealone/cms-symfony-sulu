@@ -518,6 +518,45 @@ class SchemaGraphBuilder
     }
 
     /**
+     * Collect every "@id" that is referenced (appears without a "@type") but
+     * not defined (no node with "@type" carries it) inside the given JSON-LD
+     * graph. Shared by the unit, functional and console command validations.
+     *
+     * @param array<string, mixed> $graph
+     *
+     * @return list<string>
+     */
+    public static function collectDanglingIds(array $graph): array
+    {
+        $definitions = [];
+        $references = [];
+
+        $walk = function (mixed $value) use (&$walk, &$definitions, &$references): void {
+            if (!is_array($value)) {
+                return;
+            }
+
+            $id = $value['@id'] ?? null;
+            if (is_string($id)) {
+                if (isset($value['@type'])) {
+                    $definitions[$id] = true;
+                } else {
+                    $references[] = $id;
+                }
+            }
+
+            foreach ($value as $child) {
+                $walk($child);
+            }
+        };
+        $walk($graph);
+
+        $dangling = array_filter($references, static fn (string $id): bool => !isset($definitions[$id]));
+
+        return array_values($dangling);
+    }
+
+    /**
      * @param array<string, mixed> $node
      *
      * @return array<string, mixed>

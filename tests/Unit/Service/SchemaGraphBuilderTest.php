@@ -228,7 +228,7 @@ class SchemaGraphBuilderTest extends TestCase
 
         foreach ($graphs as $graph) {
             self::assertNotNull($graph);
-            self::assertSame([], $this->danglingIds($graph), 'every referenced @id must be defined in the same graph');
+            self::assertSame([], SchemaGraphBuilder::collectDanglingIds($graph), 'every referenced @id must be defined in the same graph');
         }
     }
 
@@ -298,44 +298,6 @@ class SchemaGraphBuilderTest extends TestCase
         }
 
         return $nodes;
-    }
-
-    /**
-     * Every "@id" that appears without a "@type" is a reference and must match
-     * an @id defined by a node (with @type) in the same graph.
-     *
-     * @param array<string, mixed> $graph
-     *
-     * @return list<string>
-     */
-    private function danglingIds(array $graph): array
-    {
-        $definitions = [];
-        $references = [];
-
-        $walk = function (mixed $value) use (&$walk, &$definitions, &$references): void {
-            if (!is_array($value)) {
-                return;
-            }
-
-            $id = $value['@id'] ?? null;
-            if (is_string($id)) {
-                if (isset($value['@type'])) {
-                    $definitions[$id] = true;
-                } else {
-                    $references[] = $id;
-                }
-            }
-
-            foreach ($value as $child) {
-                $walk($child);
-            }
-        };
-        $walk($graph);
-
-        $dangling = array_filter($references, static fn (string $id): bool => !isset($definitions[$id]));
-
-        return array_values($dangling);
     }
 
     private function documentMock(?DateTimeImmutable $changed = null, ?DateTimeImmutable $published = null): BasePageDocument&MockObject

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Functional;
 
 use App\Kernel;
+use App\Service\SchemaGraphBuilder;
 use Sulu\Component\HttpKernel\SuluKernel;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -137,7 +138,7 @@ class SchemaGraphFunctionalTest extends KernelTestCase
             }
         }
 
-        self::assertSame([], $this->danglingIds($graph));
+        self::assertSame([], SchemaGraphBuilder::collectDanglingIds($graph));
     }
 
     /**
@@ -192,43 +193,5 @@ class SchemaGraphFunctionalTest extends KernelTestCase
         }
 
         return $nodes;
-    }
-
-    /**
-     * Every "@id" that appears without a "@type" is a reference and must match
-     * an @id defined by a node (with @type) in the same graph.
-     *
-     * @param array<string, mixed> $graph
-     *
-     * @return list<string>
-     */
-    private function danglingIds(array $graph): array
-    {
-        $definitions = [];
-        $references = [];
-
-        $walk = function (mixed $value) use (&$walk, &$definitions, &$references): void {
-            if (!is_array($value)) {
-                return;
-            }
-
-            $id = $value['@id'] ?? null;
-            if (is_string($id)) {
-                if (isset($value['@type'])) {
-                    $definitions[$id] = true;
-                } else {
-                    $references[] = $id;
-                }
-            }
-
-            foreach ($value as $child) {
-                $walk($child);
-            }
-        };
-        $walk($graph);
-
-        $dangling = array_filter($references, static fn (string $id): bool => !isset($definitions[$id]));
-
-        return array_values($dangling);
     }
 }
