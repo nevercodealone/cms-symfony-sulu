@@ -13,6 +13,8 @@ stages:
 
 cypress_full_test_preview_stage:
   stage: trigger_test
+  needs:
+    - validate_schema_stage
   trigger:
     project: never-code-alone/never-code-alone-cypress-basis-tests
     branch: main
@@ -24,6 +26,8 @@ cypress_full_test_preview_stage:
 
 cypress_custom_tests_preview_stage:
   stage: trigger_test
+  needs:
+    - validate_schema_stage
   trigger:
     project: never-code-alone/nca-cypress-nevercodealon-custom
     branch: main
@@ -47,6 +51,17 @@ validate_html_stage:
   script:
     - cd /var/www/html
     - php bin/validate-html.php
+
+validate_schema_stage:
+  stage: trigger_test
+  image: $CI_DEV_IMAGE
+  tags:
+    - docker1
+  variables:
+    BASE_URL: https://nca:nca@nevercodealone.projects.nevercodealone.de
+  script:
+    - cd /var/www/html
+    - php bin/console nca:schema:validate --base-url=$BASE_URL
 
 build:
   stage: build
