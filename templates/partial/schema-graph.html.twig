@@ -1,0 +1,11 @@
+{# Single JSON-LD @graph per page (App\Service\SchemaGraphBuilder + config/nca_schema.yaml).
+   Included from partial/header.html.twig, so it renders in <head> on every base layout.
+   The builder dispatches on the request path: /de -> Organization+WebSite,
+   /de/ueber-uns/nca-team/<slug> -> ProfilePage+Person, else -> Article+FAQ+Breadcrumb.
+   Error pages and custom routes (no uuid) get no script. #}
+{% set schemaGraph = nca_schema_graph(content|default([]), extension|default([]), uuid|default(null)) %}
+{% if schemaGraph is not empty %}
+    <script type="application/ld+json">
+        {{ schemaGraph|json_encode(constant('JSON_PRETTY_PRINT') b-or constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_UNESCAPED_UNICODE'))|raw }}
+    </script>
+{% endif %}
