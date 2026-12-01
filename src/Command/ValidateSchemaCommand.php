@@ -25,8 +25,10 @@ use Throwable;
  *      (content mode via SchemaMarkupValidator, so basic-auth protected
  *      stages work) and must come back with zero errors
  *
- * Used in the CI pipeline (trigger_test stage) before the Cypress jobs run:
- *   php bin/console nca:schema:validate --base-url=https://user:pass@stage.example
+ * Used in the CI pipeline (trigger_test stage) before the Cypress jobs run,
+ * through the kernel-free bin/validate-schema.php (bin/console boots the Sulu
+ * kernel, which needs a database connection):
+ *   php bin/validate-schema.php --base-url=https://user:pass@stage.example
  *
  * Userinfo in the base URL is converted to basic auth credentials for the
  * page fetch, the validator itself receives the markup directly. Exits
