@@ -1,0 +1,38 @@
+# Fixture for tests/Unit/Service/SchemaGraphBuilderTest.php - mirrors the shape
+# of config/nca_schema.yaml with a minimal person set.
+language: de-DE
+
+organization:
+    name: 'Never Code Alone'
+    alternateName: 'NCA'
+    url: 'https://nevercodealone.de/de'
+    logo: 'https://nevercodealone.de/img/logo.png'
+    foundingDate: '2017'
+    telephone: '+49 176 24747727'
+    address:
+        streetAddress: 'Calaisplatz 5'
+        postalCode: '47051'
+        addressLocality: 'Duisburg'
+        addressCountry: 'DE'
+    sameAs:
+        - 'https://www.youtube.com/@NeverCodeAlone'
+        - 'https://github.com/nevercodealone'
+        - 'https://www.google.com/search?kgmid=/g/11cm6g80dx'
+
+website:
+    name: 'Never Code Alone'
+    alternateName: 'NCA'
+    url: 'https://nevercodealone.de/de'
+
+defaults:
+    author: 'roland-golla'
+
+persons:
+    roland-golla:
+        name: 'Roland Golla'
+        jobTitle: 'Senior Developer, Senior AI Engineer und Senior QA Testing Engineer'
+        sameAs:
+            - 'https://www.linkedin.com/in/rolandgolla/'
+            - 'https://github.com/rogoit'
+    jane-doe:
+        name: 'Jane Doe'
