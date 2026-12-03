@@ -60,7 +60,7 @@ DATABASE_URL=mysql://...     ← from entrypoint, real value
 | `DB_HOST` `DB_NAME` `DB_USER` `DB_PWD` | compose | CI/CD vars, not in `.env` |
 | `MAILER_DSN` `SMTP_HOST` `SMTP_PORT` `SMTP_USER` `SMTP_PASSWORD` | compose+entrypoint | msmtp config |
 | `CONTACT_LEAD_EMAIL` | compose+entrypoint | recipient |
-| `ANTHROPIC_API_KEY` `HUGGINGFACE_API_KEY` `DEEPL_API_KEY` | compose+entrypoint | AI |
+| `SULU_ADMIN_EMAIL` | compose+entrypoint | Sulu admin sender address and sulu.ai contact email; needed in `.env` for the `cache:clear` that MCP `clear_cache` starts |
 | `SULU_AI_PLATFORM_API_KEY` `SULU_AI_WEBHOOK_SECRET` | compose+entrypoint | sulu.ai platform: intelligent search (`/ai-search`) and webhook |
 | `GOOGLE_API_KEY` | compose+entrypoint | YouTube API |
 | `TWITTER_API_KEY` `TWITTER_API_SECRET` `TWITTER_ACCESS_TOKEN` `TWITTER_ACCESS_SECRET` | compose+entrypoint | social |
