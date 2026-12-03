@@ -1,10 +1,17 @@
-# Entity data for the JSON-LD @graph, built by App\Service\SchemaGraphBuilder
-# and rendered by templates/partial/schema-graph.html.twig via the Twig
-# function nca_schema_graph() (App\Twig\NcaTwigExtension).
+# Entity data for the JSON-LD @graph, registered by
+# App\StructuredData\SchemaGraphPageProvider into the request scoped
+# App\StructuredData\SchemaGraphBuilder and printed by the Twig function
+# schema_graph() (App\Twig\SchemaGraphTwigExtension) once at the end of
+# <body> via templates/partial/schema-graph.html.twig.
 #
 # This file is parsed directly with Yaml::parseFile - keep it at the config root.
 # Do NOT move it into config/packages/: Symfony would try to load it through a
 # DI extension there and the container build would fail.
+#
+# @id conventions (OpenSpec change add-connected-schema-graph, section 3.3):
+# Organization https://nevercodealone.de/#organization, WebSite .../#website,
+# Persons .../#<slug>. The @ids are fixed in the provider - this file only
+# carries entity data.
 #
 # sameAs rules (checked 2026-12-01): canonical, fully-qualified URLs that
 # resolve with HTTP 200 and no redirect and describe exactly this entity.
@@ -15,19 +22,16 @@
 # manually.
 #
 # Open items (add here once decided):
-# - Google Maps URL (undocumented for sameAs, redirect-prone - recommendation: drop)
-# - per-person profile photo URLs (Google: never use placeholder images)
-# - foundingDate: verify 2017 - LinkedIn lists "Owner at Never Code Alone" since March 2016
+# - per-person profile photo URLs for the other team members (Google: never
+#   use placeholder images - only Roland has a verified photo URL)
 
 language: de-DE
 
 organization:
     name: 'Never Code Alone'
-    alternateName: 'NCA'
-    url: 'https://nevercodealone.de/de'
+    url: 'https://nevercodealone.de/'
     logo: 'https://nevercodealone.de/img/logo.png'
-    foundingDate: '2017'
-    telephone: '+49 176 24747727'
+    # Same source as the Impressum page (/de/impressum) - keep both in sync.
     address:
         streetAddress: 'Calaisplatz 5'
         postalCode: '47051'
@@ -35,33 +39,53 @@ organization:
         addressCountry: 'DE'
     sameAs:
         - 'https://www.youtube.com/@NeverCodeAlone'
-        - 'https://www.tiktok.com/@never.code.alone'
         - 'https://www.linkedin.com/company/never-code-alone/'
-        - 'https://www.facebook.com/nevercodealone'
-        - 'https://www.instagram.com/nevercodealone/'
-        - 'https://x.com/nevercodealone'
         - 'https://github.com/nevercodealone'
-        - 'https://www.google.com/search?kgmid=/g/11cm6g80dx'
+        - 'https://x.com/nevercodealone'
+        - 'https://www.instagram.com/nevercodealone/'
+        - 'https://www.facebook.com/nevercodealone'
+        - 'https://www.tiktok.com/@never.code.alone'
 
 website:
     name: 'Never Code Alone'
-    alternateName: 'NCA'
-    url: 'https://nevercodealone.de/de'
 
 defaults:
     author: 'roland-golla'
 
-# Keys are the URL slugs of /de/ueber-uns/nca-team/<slug> - the dispatch in
-# SchemaGraphBuilder matches them 1:1. A unit test asserts that every team
-# page in the sitemap resolves to a key here.
+# Sulu CMS user id -> person slug (every page stores its author user; the
+# mapping turns it into the matching Person @id, default = defaults.author).
+authors:
+    1: 'roland-golla'
+
+# Sulu contact id -> person slug for the trainerItems of training pages
+# (contact_account_selection stores "c<id>" refs).
+contacts:
+    1: 'roland-golla'
+    7: 'roland-golla'
+    28: 'alexander-keil'
+    41: 'benjamin-klein'
+
+# Persons of the NCA team. Keys are the slugs of
+# /de/ueber-uns/nca-team/<slug> AND the fragment of the Person @id
+# (https://nevercodealone.de/#<slug>).
 persons:
     roland-golla:
         name: 'Roland Golla'
-        jobTitle: 'Senior Developer, Senior AI Engineer und Senior QA Testing Engineer'
+        url: 'https://nevercodealone.de/de/ueber-uns/nca-team/roland-golla'
+        image: 'https://nevercodealone.de/uploads/media/400x400/07/137-php-trainer-roland-golla.jpg?v=1-0'
+        jobTitle: 'Gründer'
+        knowsAbout:
+            - 'PHP'
+            - 'Symfony'
+            - 'Cypress'
+            - 'Testing'
+            - 'Refactoring'
+            - 'Agentic Coding'
         sameAs:
             - 'https://www.linkedin.com/in/rolandgolla/'
             - 'https://github.com/rogoit'
             - 'https://www.xing.com/profile/Roland_Golla'
+            - 'https://rolandgolla.de/'
             - 'https://rolandgolla.de/de'
             - 'https://phpconference.com/speaker/roland-golla/'
             - 'https://sessionize.com/rolandgolla'
