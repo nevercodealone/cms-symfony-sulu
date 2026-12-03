@@ -1,0 +1,45 @@
+[
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Article",
+                "@id": "https://nevercodealone.de/de/vibe-coding-training/ki-workshop-anbieter#article",
+                "headline": "KI Workshop Anbieter: Wann NCA passt 2026",
+                "inLanguage": "de-DE",
+                "mainEntityOfPage": "https://nevercodealone.de/de/vibe-coding-training/ki-workshop-anbieter",
+                "datePublished": "2026-09-21T23:13:47+02:00",
+                "dateModified": "2026-09-21T22:11:27+02:00",
+                "author": {
+                    "@type": "Person",
+                    "@id": "https://nevercodealone.de/de/ueber-uns/nca-team/roland-golla#person",
+                    "name": "Roland Golla",
+                    "url": "https://nevercodealone.de/de/ueber-uns/nca-team/roland-golla"
+                },
+                "publisher": {
+                    "@type": "Organization",
+                    "@id": "https://nevercodealone.de/de#organization",
+                    "name": "Never Code Alone",
+                    "url": "https://nevercodealone.de/de"
+                }
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": "https://nevercodealone.de/de/vibe-coding-training/ki-workshop-anbieter#breadcrumb",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Vibe Coding Training",
+                        "item": "https://nevercodealone.de/de/vibe-coding-training"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "KI Workshop Anbieter: Wann NCA passt und wann nicht"
+                    }
+                ]
+            }
+        ]
+    }
+]

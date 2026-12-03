@@ -1,0 +1,51 @@
+[
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": "https://nevercodealone.de/de#organization",
+                "name": "Never Code Alone",
+                "url": "https://nevercodealone.de/de",
+                "alternateName": "NCA",
+                "logo": "https://nevercodealone.de/img/logo.png",
+                "foundingDate": "2017",
+                "telephone": "+49 176 24747727",
+                "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "Calaisplatz 5",
+                    "postalCode": "47051",
+                    "addressLocality": "Duisburg",
+                    "addressCountry": "DE"
+                },
+                "sameAs": [
+                    "https://www.youtube.com/@NeverCodeAlone",
+                    "https://www.tiktok.com/@never.code.alone",
+                    "https://www.linkedin.com/company/never-code-alone/",
+                    "https://www.facebook.com/nevercodealone",
+                    "https://www.instagram.com/nevercodealone/",
+                    "https://x.com/nevercodealone",
+                    "https://github.com/nevercodealone",
+                    "https://www.google.com/search?kgmid=/g/11cm6g80dx"
+                ],
+                "founder": {
+                    "@type": "Person",
+                    "@id": "https://nevercodealone.de/de/ueber-uns/nca-team/roland-golla#person",
+                    "name": "Roland Golla",
+                    "url": "https://nevercodealone.de/de/ueber-uns/nca-team/roland-golla"
+                }
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://nevercodealone.de/de#website",
+                "name": "Never Code Alone",
+                "alternateName": "NCA",
+                "url": "https://nevercodealone.de/de",
+                "inLanguage": "de-DE",
+                "publisher": {
+                    "@id": "https://nevercodealone.de/de#organization"
+                }
+            }
+        ]
+    }
+]

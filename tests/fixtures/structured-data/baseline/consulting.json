@@ -1,0 +1,74 @@
+[
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Article",
+                "@id": "https://nevercodealone.de/de/php-consulting#article",
+                "headline": "PHP Consulting für Updates, Refactoring und Code Qualität 2026",
+                "inLanguage": "de-DE",
+                "mainEntityOfPage": "https://nevercodealone.de/de/php-consulting",
+                "datePublished": "2026-07-05T21:15:15+02:00",
+                "dateModified": "2026-03-09T00:13:43+01:00",
+                "author": {
+                    "@type": "Person",
+                    "@id": "https://nevercodealone.de/de/ueber-uns/nca-team/roland-golla#person",
+                    "name": "Roland Golla",
+                    "url": "https://nevercodealone.de/de/ueber-uns/nca-team/roland-golla"
+                },
+                "publisher": {
+                    "@type": "Organization",
+                    "@id": "https://nevercodealone.de/de#organization",
+                    "name": "Never Code Alone",
+                    "url": "https://nevercodealone.de/de"
+                }
+            },
+            {
+                "@type": "FAQPage",
+                "@id": "https://nevercodealone.de/de/php-consulting#faq",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Wie lange dauert ein typisches PHP Update Projekt?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Das hängt stark von der Größe eurer Codebase und der Anzahl der Breaking Changes ab. Ein Update von PHP 8.1 auf 8.4 dauert bei einem mittelgroßen Symfony Projekt typischerweise 2 bis 4 Wochen. Bei Legacy Projekten mit wenig Tests kann es auch 6 bis 8 Wochen dauern. Im Erstgespräch geben wir euch eine realistische Einschätzung."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Arbeitet ihr nur mit Symfony oder auch mit anderen Frameworks?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Unser Schwerpunkt liegt auf Symfony und Sulu CMS, aber wir haben auch Erfahrung mit Laravel, TYPO3 und WordPress. Bei Framework übergreifenden Themen wie PHP Updates, statischer Analyse oder CI/CD Pipelines ist das Framework ohnehin zweitrangig."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Können eure Consultants auch remote arbeiten?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Absolut. Der Großteil unserer Engagements läuft remote. Wir arbeiten mit Slack, GitHub und Videocalls genauso effektiv wie vor Ort. Für Kickoff Workshops oder intensive Pair Programming Sessions kommen wir aber auch gerne zu euch ins Büro."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Was kostet PHP Consulting bei Never Code Alone?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Wir starten mit einem kostenlosen Kennenlernen, in dem wir euer Projekt und den Aufwand gemeinsam einschätzen. Danach rechnen wir transparent und minutengenau ab, ihr zahlt also nur die tatsächlich geleistete Arbeit. Keine versteckten Kosten, keine starren Pauschalen."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Brauchen wir schon Tests bevor ihr anfangen könnt?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Nein, ganz im Gegenteil. Viele Teams kommen zu uns genau weil sie noch keine oder zu wenige Tests haben. Die Einführung einer sinnvollen Teststrategie mit PHPUnit und PHPStan ist oft der erste Schritt in unserem Consulting Prozess."
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+]
