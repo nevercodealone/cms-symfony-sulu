@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Twig;
 
-use App\Service\SchemaGraphBuilder;
 use App\Service\WordpressService;
 use App\Sulu\Service\LatestArticlesService;
 use App\Service\YouTubeService;
@@ -23,7 +22,6 @@ class NcaTwigExtensionTest extends TestCase
             $this->createMock(WordpressService::class),
             $this->createMock(LatestArticlesService::class),
             $this->createMock(RequestStack::class),
-            $this->createMock(SchemaGraphBuilder::class),
         );
     }
 
