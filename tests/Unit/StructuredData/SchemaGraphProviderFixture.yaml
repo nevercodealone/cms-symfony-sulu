@@ -1,0 +1,48 @@
+# Fixture for App\Tests\Unit\StructuredData\SchemaGraphPageProviderTest,
+# shape identical to config/nca_schema.yaml.
+language: de-DE
+
+organization:
+    name: 'Never Code Alone'
+    url: 'https://nevercodealone.de/'
+    logo: 'https://nevercodealone.de/img/logo.png'
+    address:
+        streetAddress: 'Calaisplatz 5'
+        postalCode: '47051'
+        addressLocality: 'Duisburg'
+        addressCountry: 'DE'
+    sameAs:
+        - 'https://github.com/nevercodealone'
+
+website:
+    name: 'Never Code Alone'
+
+defaults:
+    author: 'roland-golla'
+
+authors:
+    1: 'roland-golla'
+
+contacts:
+    1: 'roland-golla'
+    7: 'roland-golla'
+    28: 'alexander-keil'
+    41: 'benjamin-klein'
+
+persons:
+    roland-golla:
+        name: 'Roland Golla'
+        url: 'https://nevercodealone.de/de/ueber-uns/nca-team/roland-golla'
+        image: 'https://nevercodealone.de/uploads/media/400x400/07/137.jpg'
+        jobTitle: 'Gründer'
+        knowsAbout:
+            - 'PHP'
+            - 'Symfony'
+        sameAs:
+            - 'https://rolandgolla.de/'
+    alexander-keil:
+        name: 'Alexander Keil'
+        jobTitle: 'Senior Symfony Entwickler'
+    benjamin-klein:
+        name: 'Benjamin Klein'
+        jobTitle: 'Full Stack Entwickler PHP und Laravel'
