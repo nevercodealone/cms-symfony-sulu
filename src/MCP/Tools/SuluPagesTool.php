@@ -437,7 +437,7 @@ class SuluPagesTool implements StreamableToolInterface
             new SchemaProperty(
                 name: 'image',
                 type: PropertyType::STRING,
-                description: 'For hero/image blocks: media ID or JSON, e.g. "42" or "{\"ids\":[42]}"',
+                description: 'For hero/image blocks: media ID or JSON, e.g. "42" or "{\"ids\":[42]}". The image block takes several IDs and renders them side by side in that order, e.g. "{\"ids\":[1929,1930]}"',
                 required: false
             ),
             new SchemaProperty(
@@ -521,7 +521,7 @@ class SuluPagesTool implements StreamableToolInterface
             new SchemaProperty(
                 name: 'updates',
                 type: PropertyType::STRING,
-                description: 'For update_blocks: JSON array of update objects with position, headline, items. Max 10 per call.',
+                description: 'For update_blocks: JSON array of update objects with position, headline, items, image (e.g. {"position":0,"image":{"ids":[1929,1930]}}). Max 10 per call.',
                 required: false
             ),
             new SchemaProperty(
@@ -1319,6 +1319,12 @@ class SuluPagesTool implements StreamableToolInterface
 
                         return $item;
                     }, $value);
+                }
+
+                // Media given as ID, JSON string or plain ID list becomes {"ids": [...]}, order kept.
+                // {"ids": [...]} objects pass through untouched so displayOption survives.
+                if (in_array($key, ['image', 'images'], true) && $this->isLooseMediaValue($value)) {
+                    $value = $this->normalizeMediaValue($value);
                 }
 
                 $blockData[$key] = $value;
@@ -2248,6 +2254,20 @@ class SuluPagesTool implements StreamableToolInterface
 
             return $item;
         }, $items);
+    }
+
+    /**
+     * True for media values that still need normalizing: a media ID, a JSON/numeric
+     * string or a plain list of IDs. Objects and lists of objects are left alone.
+     */
+    private function isLooseMediaValue(mixed $value): bool
+    {
+        if (is_int($value) || is_string($value)) {
+            return true;
+        }
+
+        return is_array($value) && $value !== [] && array_is_list($value)
+            && array_filter($value, is_array(...)) === [];
     }
 
     /**

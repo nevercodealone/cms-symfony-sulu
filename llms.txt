@@ -878,16 +878,16 @@ Format cards with selectable icons.
 
 ### IMAGE & MEDIA BLOCKS
 
-#### 16. image (Single Image)
+#### 16. image (One or More Images)
 
-Single image block.
+One or more images side by side, in the selected order. One image takes the full width, two or three share a row, a fourth wraps; on mobile all images stack. MCP: `{"ids":[1929,1930]}`.
 
 **XML:** `config/templates/includes/tailwind/blocks/image.xml`
 **Twig:** `templates/includes/tailwind/blocks/image.html.twig`
 
 | Property | Type | Description |
 |----------|------|-------------|
-| `image` | media_selection | Image (max 1) |
+| `image` | media_selection | One or more images, rendered in order |
 
 ---
 
