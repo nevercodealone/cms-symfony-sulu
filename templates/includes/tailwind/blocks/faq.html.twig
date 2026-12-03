@@ -1,5 +1,8 @@
 <!-- faq.html.twig -->
 {% if content.faqs is defined and content.faqs is not empty %}
+  {# merge the questions into the WebPage node of the JSON-LD graph
+     (hasPart on profile pages, mainEntity everywhere else) #}
+  {% do schema_register_faq(content.faqs) %}
   <div class="text-lg tracking-tight text-slate-700">
     {% for item in content.faqs %}
       <section class="mb-10">
