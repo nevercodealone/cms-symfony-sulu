@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Command;
 
-use App\Service\SchemaGraphBuilder;
+use App\StructuredData\SchemaGraphBuilder;
 use App\Service\SchemaMarkupValidator;
 use InvalidArgumentException;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -43,9 +43,20 @@ class ValidateSchemaCommand extends Command
         '/de',
         '/de/ueber-uns/nca-team/roland-golla',
         '/de/glossare/php-glossar/phpstan',
+        '/de/glossare/php-glossar',
+        '/de/glossare',
+        '/de/php-consulting',
+        '/de/php-training/cypress-io-workshop',
+        '/de/vibe-coding/vibe-coding-consulting',
     ];
     private const TEAM_PATH_PATTERN = '#^/[a-z]{2}/ueber-uns/nca-team/[a-z0-9-]+/?$#';
     private const HOME_PATH_PATTERN = '#^/?[a-z]{2}/?$#';
+    private const GLOSSARY_TERM_PATTERN = '#^/[a-z]{2}/glossare/[a-z0-9-]+/[a-z0-9-]+/?$#';
+    private const GLOSSARY_OVERVIEW_PATTERN = '#^/[a-z]{2}/glossare(/[a-z0-9-]+)?/?$#';
+    private const CONSULTING_PATHS = [
+        '/php-consulting',
+        '/vibe-coding/vibe-coding-consulting',
+    ];
 
     public function __construct(
         private readonly HttpClientInterface $httpClient,
@@ -68,7 +79,7 @@ class ValidateSchemaCommand extends Command
                 'page',
                 'p',
                 InputOption::VALUE_IS_ARRAY | InputOption::VALUE_REQUIRED,
-                'Page path to validate (repeatable, defaults to the three page types)',
+                'Page path to validate (repeatable, defaults to the page types of the schema graph)',
                 [],
             );
     }
@@ -190,7 +201,9 @@ class ValidateSchemaCommand extends Command
 
     /**
      * Structural checks on the rendered page: one JSON-LD script, expected
-     * @graph node types, no dangling @id references.
+     * @graph node types, site wide nodes, no dangling @id references and
+     * one connected graph (no data islands - same logic as the Cypress
+     * structured data spec).
      *
      * @return list<string> error messages (empty = structurally valid)
      */
@@ -209,46 +222,159 @@ class ValidateSchemaCommand extends Command
             return ['the JSON-LD script does not contain a valid @graph.'];
         }
 
+        $nodes = array_values(array_filter($graph['@graph'], 'is_array'));
+        $errors = [];
+
+        // @type may be a string or a merged array (WebPage + FAQPage/ProfilePage)
         $types = [];
-        foreach ($graph['@graph'] as $node) {
-            if (is_array($node) && isset($node['@type']) && is_string($node['@type'])) {
-                $types[] = $node['@type'];
+        $ids = [];
+        foreach ($nodes as $node) {
+            $ids[] = $node['@id'] ?? null;
+            foreach ((array) ($node['@type'] ?? []) as $type) {
+                if (is_string($type)) {
+                    $types[] = $type;
+                }
             }
+        }
+
+        if (count(array_unique($ids)) !== count($ids)) {
+            $errors[] = 'duplicate @id values in the @graph.';
         }
 
         $missing = array_diff($this->expectedTypes($page), $types);
         if ($missing !== []) {
-            return [sprintf('missing expected @graph node types: %s.', implode(', ', $missing))];
+            $errors[] = sprintf('missing expected @graph node types: %s.', implode(', ', $missing));
         }
 
         $dangling = SchemaGraphBuilder::collectDanglingIds($graph);
         if ($dangling !== []) {
-            return [sprintf(
+            $errors[] = sprintf(
                 'dangling @id references (not defined in the same graph): %s.',
                 implode(', ', $dangling),
-            )];
+            );
         }
 
-        return [];
+        $components = $this->componentCount($nodes);
+        if ($components !== 1) {
+            $errors[] = sprintf('data islands: %d connected components in the @graph.', $components);
+        }
+
+        return $errors;
     }
 
     /**
-     * The same page-type dispatch as SchemaGraphBuilder, expressed as the
-     * node types each page type must emit. Only the always-present types are
-     * required (BreadcrumbList and FAQPage are page-content dependent).
+     * The same page-type dispatch as SchemaGraphPageProvider, expressed as
+     * the node types each page type must emit. Only the always-present types
+     * are required (BreadcrumbList and FAQPage are page-content dependent,
+     * the FAQPage type is merged into the WebPage node).
      *
      * @return list<string>
      */
     private function expectedTypes(string $page): array
     {
+        $types = ['Organization', 'WebSite', 'Person', 'WebPage'];
+
         if (preg_match(self::HOME_PATH_PATTERN, $page) === 1) {
-            return ['Organization', 'WebSite'];
+            return $types; // about Organization, no further entity
         }
 
         if (preg_match(self::TEAM_PATH_PATTERN, $page) === 1) {
-            return ['ProfilePage', 'Person'];
+            // the page hub is typed ProfilePage (merged with FAQPage when
+            // the page has FAQ blocks), not WebPage
+            $types[] = 'ProfilePage';
+            \array_splice($types, array_search('WebPage', $types, true), 1);
+
+            return $types;
         }
 
-        return ['Article'];
+        if (preg_match(self::GLOSSARY_TERM_PATTERN, $page) === 1) {
+            $types[] = 'Article';
+            $types[] = 'DefinedTerm';
+            $types[] = 'DefinedTermSet';
+
+            return $types;
+        }
+
+        if (preg_match(self::GLOSSARY_OVERVIEW_PATTERN, $page) === 1) {
+            $types[] = 'DefinedTermSet';
+
+            return $types;
+        }
+
+        $localeStripped = (string) preg_replace('#^/[a-z]{2}(?=/|$)#', '', $page);
+        if (\in_array($localeStripped, self::CONSULTING_PATHS, true)) {
+            $types[] = 'Service';
+
+            return $types;
+        }
+
+        return $types;
+    }
+
+    /**
+     * Union find over node ids, references count in both directions - the
+     * same logic as the Cypress structured data spec.
+     *
+     * @param list<array<string, mixed>> $nodes
+     */
+    private function componentCount(array $nodes): int
+    {
+        /** @var array<string, string> $parent */
+        $parent = [];
+        $find = static function (string $x) use (&$parent, &$find): string {
+            if (($parent[$x] ?? $x) === $x) {
+                return $x;
+            }
+
+            return $find($parent[$x]);
+        };
+        $union = static function (string $a, string $b) use (&$parent, $find): void {
+            $parent[$find($a)] = $find($b);
+        };
+
+        $collectRefs = static function (mixed $value) use (&$collectRefs): array {
+            $refs = [];
+            if (is_array($value)) {
+                $keys = array_keys($value);
+                if ($keys === ['@id']) {
+                    $refs[] = $value['@id'];
+                } else {
+                    foreach ($value as $key => $child) {
+                        if ($key === '@id') {
+                            continue;
+                        }
+                        foreach ($collectRefs($child) as $ref) {
+                            $refs[] = $ref;
+                        }
+                    }
+                }
+            }
+
+            return $refs;
+        };
+
+        foreach ($nodes as $node) {
+            if (is_string($node['@id'] ?? null)) {
+                $parent[$node['@id']] = $node['@id'];
+            }
+        }
+        foreach ($nodes as $node) {
+            $id = $node['@id'] ?? null;
+            if (!is_string($id)) {
+                continue;
+            }
+            foreach ($collectRefs($node) as $ref) {
+                if (isset($parent[$ref])) {
+                    $union($id, $ref);
+                }
+            }
+        }
+
+        $roots = [];
+        foreach (array_keys($parent) as $id) {
+            $roots[$find($id)] = true;
+        }
+
+        return count($roots);
     }
 }
