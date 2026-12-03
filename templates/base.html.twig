@@ -167,5 +167,7 @@
         {% block additionaljavascripts %}
 
         {% endblock %}
+        {# one JSON-LD @graph per page, printed at the end of <body> #}
+        {% include 'partial/schema-graph.html.twig' %}
     </body>
 </html>
