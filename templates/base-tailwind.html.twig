@@ -42,6 +42,8 @@
 {% block javascripts %}
     {{ encore_entry_script_tags('app') }}
 {% endblock %}
+{# one JSON-LD @graph per page, printed at the end of <body> #}
+{% include 'partial/schema-graph.html.twig' %}
 </body>
 </html>
 <!-- end base-tailwind.html.twig -->

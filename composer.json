@@ -40,8 +40,6 @@
         "sulu/headless-bundle": "^0.10.0",
         "sulu/redirect-bundle": "^2.2",
         "sulu/sulu": "~2.6.27",
-        "symfony/ai-anthropic-platform": "^0.10.0",
-        "symfony/ai-hugging-face-platform": "^0.10.0",
         "symfony/config": "^7.0",
         "symfony/dotenv": "^7.0",
         "symfony/flex": "^2.0",

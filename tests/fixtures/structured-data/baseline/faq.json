@@ -1,0 +1,153 @@
+[
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Article",
+                "@id": "https://nevercodealone.de/de/glossare/php-glossar/phpstan#article",
+                "headline": "PHPStan statische Analyse für PHP 2026",
+                "inLanguage": "de-DE",
+                "mainEntityOfPage": "https://nevercodealone.de/de/glossare/php-glossar/phpstan",
+                "datePublished": "2026-10-06T22:30:52+02:00",
+                "dateModified": "2026-11-25T15:11:39+01:00",
+                "author": {
+                    "@type": "Person",
+                    "@id": "https://nevercodealone.de/de/ueber-uns/nca-team/roland-golla#person",
+                    "name": "Roland Golla",
+                    "url": "https://nevercodealone.de/de/ueber-uns/nca-team/roland-golla"
+                },
+                "publisher": {
+                    "@type": "Organization",
+                    "@id": "https://nevercodealone.de/de#organization",
+                    "name": "Never Code Alone",
+                    "url": "https://nevercodealone.de/de"
+                }
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": "https://nevercodealone.de/de/glossare/php-glossar/phpstan#breadcrumb",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Glossare",
+                        "item": "https://nevercodealone.de/de/glossare"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "NCA PHP Glossar",
+                        "item": "https://nevercodealone.de/de/glossare/php-glossar"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 3,
+                        "name": "PHPStan 2.3 findet Fehler in eurem PHP Code bis zu 7,5 mal schneller"
+                    }
+                ]
+            },
+            {
+                "@type": "FAQPage",
+                "@id": "https://nevercodealone.de/de/glossare/php-glossar/phpstan#faq",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Was ist neu in PHPStan 2.3 im Jahr 2026?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "PHPStan 2.3 bringt vor allem Tempo. Mit Turbo analysiert es den WordPress Quellcode in 7,9 statt früher 60,5 Sekunden. Dazu kommen ein präziserer Result Cache, Regeln für ungenutzte Variablen, bessere Generics und eine neue Analyse Engine. Mit 2.3.6 folgen volle Unterstützung für PHP 8.6 inklusive Partial Function Application sowie Float Range Typen wie finite-float."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Wie schnell ist PHPStan 2026 im Vergleich zu früher?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Bis zu 7,5 mal schneller als zehn Monate zuvor. Gemessen auf einem MacBook Pro mit M1 Pro brauchte WordPress mit Version 2.1.33 noch 60,5 Sekunden. Mit 2.3.0 und Turbo sind es 7,9 Sekunden, ohne Turbo 19,5 Sekunden. Mit warmem Result Cache dauern Läufe im Alltag oft nur wenige Sekunden."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Was ist PHPStan Turbo 2026 und muss ich es installieren?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "PHPStan Turbo ist eine optionale Extension, die heiße Teile des Analysers in C++ ausführt. Sie forkt Worker statt neue Prozesse zu starten und entfernt per OPcache interne Typprüfungen. Installieren müsst ihr nichts: Die .so und .dll Dateien liegen im Composer Paket, PHPStan wählt die passende Datei und startet sich selbst damit neu."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Welche ungenutzten Variablen erkennt PHPStan 2026?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Es gibt fünf Kernregeln: variable.unused für nie gelesene Variablen, assign.unused für Werte ohne späteren Lesezugriff, assign.overwritten für überschriebene Werte, assign.redundant für Zuweisungen mit gleichem Wert und assign.unusedFlow für Werte, die ins Leere fließen. Dazu kommen Array Offsets, foreach Keys und Values, catch Variablen, Closure use Variablen und ungenutzte Parameter."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Brauche ich 2026 Bleeding Edge für die neuen PHPStan Features?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Ja, für die meisten. Unused Variables, die neuen Generics und die Closure Typen laufen nur mit Bleeding Edge. Dafür bindet ihr die Datei bleedingEdge.neon aus dem PHPStan Paket in eure phpstan.neon ein. Die Performance Verbesserungen und der bessere Result Cache wirken dagegen sofort nach dem Update, ohne weitere Konfiguration."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Wie funktioniert der Result Cache von PHPStan?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "PHPStan merkt sich, welche Fehler es in welchen Dateien gefunden hat. Beim nächsten Lauf analysiert es nur geänderte Dateien und deren Abhängigkeiten. Seit 2.3 verwerfen Composer Updates und Änderungen am Symfony Container den Cache nicht mehr komplett. Ganz neu analysiert wird nur nach einem PHPStan Update oder einer geänderten Konfiguration."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Wie nutze ich den Result Cache in der CI Pipeline?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Legt mit tmpDir einen festen Ordner für den Cache fest und speichert ihn zwischen den Läufen. In GitHub Actions geht das mit actions/cache, in GitLab CI mit dem cache Schlüssel. So profitieren auch Pipelines von kurzen Laufzeiten. Ohne gespeicherten Cache startet jede Pipeline mit einem vollen Durchlauf."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Was ist der Unterschied zwischen PHPStan und Psalm?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Beide prüfen PHP Code statisch. PHPStan hat das größere Extension Ökosystem und mit Turbo inzwischen einen klaren Tempovorteil. Psalm ist stark bei Taint Analysis für Sicherheitsthemen. Die neue Unused Variable Erkennung in PHPStan orientiert sich sogar am Data Flow Ansatz von Psalm. Viele Teams setzen beide Tools ein, wir auch."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Welches PHPStan Level sollte ich wählen?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Startet mit einem Level, auf dem euer Projekt fast fehlerfrei ist, und hebt es Schritt für Schritt an. Alte Fehler sammelt ihr in einer Baseline, damit neue sofort auffallen. Neue Projekte können direkt hoch einsteigen. Level 10 verbietet implizites mixed und ist das Ziel für sauber typisierten Code."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Funktioniert PHPStan mit Symfony und Laravel?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Ja. Für Symfony gibt es phpstan-symfony, das seit Version 2.1.0 bei Container Änderungen nur betroffene Dateien neu analysiert. Für Laravel ist Larastan die Standard Extension. Dazu kommen offizielle Extensions für PHPUnit und strenge Regeln mit phpstan-strict-rules. Nach einem Update auf 2.3 solltet ihr die Extensions gleich mit aktualisieren."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Hilft PHPStan bei KI generiertem Code?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Ja, sehr. Coding Agents schreiben schnell, übersehen aber Typen und lassen halbe Zuweisungen stehen. PHPStan prüft jede Änderung, bevor sie gemergt wird, egal ob ein Mensch oder ein Agent sie geschrieben hat. Mit Baseline und Quality Gate in der Pipeline durchläuft jeder Vorschlag dieselbe strenge Prüfung."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Wer entwickelt PHPStan und wie wird es finanziert?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "PHPStan wird von Ondřej Mirtes entwickelt und ist Open Source. Finanziert wird es über GitHub Sponsors und das Abo PHPStan Pro. Die Arbeit an der bidirektionalen Typableitung für Generics hat der Sovereign Tech Fund beauftragt und bezahlt. Wer PHPStan täglich nutzt, kann das Projekt über die Sponsor Seite unterstützen."
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+]

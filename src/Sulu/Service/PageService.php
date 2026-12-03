@@ -243,9 +243,11 @@ class PageService
             ['commands' => $output]
         );
 
+        $failed = array_filter($output, static fn (string $line): bool => !str_ends_with($line, ': OK')) !== [];
+
         return [
-            'success' => true,
-            'message' => 'Cache cleared successfully',
+            'success' => !$failed,
+            'message' => $failed ? 'Cache clear failed' : 'Cache cleared successfully',
             'details' => $output,
         ];
     }

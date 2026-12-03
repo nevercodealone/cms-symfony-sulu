@@ -1,0 +1,153 @@
+[
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Article",
+                "@id": "https://nevercodealone.de/de/glossare/ki-content-marketing/json-ld#article",
+                "headline": "JSON LD erklärt, strukturierte Daten für Google 2027",
+                "inLanguage": "de-DE",
+                "mainEntityOfPage": "https://nevercodealone.de/de/glossare/ki-content-marketing/json-ld",
+                "datePublished": "2026-11-30T12:07:29+01:00",
+                "dateModified": "2026-11-30T12:07:08+01:00",
+                "author": {
+                    "@type": "Person",
+                    "@id": "https://nevercodealone.de/de/ueber-uns/nca-team/roland-golla#person",
+                    "name": "Roland Golla",
+                    "url": "https://nevercodealone.de/de/ueber-uns/nca-team/roland-golla"
+                },
+                "publisher": {
+                    "@type": "Organization",
+                    "@id": "https://nevercodealone.de/de#organization",
+                    "name": "Never Code Alone",
+                    "url": "https://nevercodealone.de/de"
+                }
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": "https://nevercodealone.de/de/glossare/ki-content-marketing/json-ld#breadcrumb",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Glossare",
+                        "item": "https://nevercodealone.de/de/glossare"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "NCA Glossar für KI Content Marketing",
+                        "item": "https://nevercodealone.de/de/glossare/ki-content-marketing"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 3,
+                        "name": "JSON LD macht Inhalte für Google und KI Suchen lesbar"
+                    }
+                ]
+            },
+            {
+                "@type": "FAQPage",
+                "@id": "https://nevercodealone.de/de/glossare/ki-content-marketing/json-ld#faq",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Ist JSON LD 2027 noch das empfohlene Format für strukturierte Daten?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Ja. Google nennt JSON LD in seiner Dokumentation zu strukturierten Daten als empfohlenes Format. Microdata und RDFa funktionieren weiterhin und sind gleichwertig, solange das Markup gültig ist. JSON LD lässt sich aber am einfachsten einbauen und pflegen, weil es getrennt vom sichtbaren HTML in einem eigenen Script Tag steht. Für neue Projekte ist es deshalb die naheliegende Wahl."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Welche JSON LD Version gilt 2027?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Aktuelle W3C Empfehlung ist JSON-LD 1.1, die Version 1.0 abgelöst hat. Die JSON-LD Working Group arbeitet an Version 1.2. Laut Charter bleibt jedes gültige 1.1 Dokument auch unter 1.2 gültig. Websites mit Schema.org Markup nutzen ohnehin nur einen kleinen Teil der Spezifikation, deshalb musst du bestehendes Markup für den Wechsel nicht umbauen."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Hilft JSON LD 2027 bei KI Suchen wie ChatGPT oder Perplexity?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Das lässt sich nicht pauschal belegen. Die Anbieter legen nicht offen, wie stark sie strukturierte Daten gewichten. Sicher ist, dass JSON LD Inhalte eindeutig und maschinenlesbar beschreibt und Google es für die eigene Suche nutzt. Wir sehen JSON LD deshalb als soliden Baustein für GEO und LLMO, der gute Inhalte aber nie ersetzt."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Wie prüfe ich JSON LD 2027 am schnellsten?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Für einzelne Seiten reicht der Rich Results Test von Google oder der Schema Markup Validator von Schema.org. Beide zeigen Fehler und Warnungen direkt an. Für ganze Websites lohnt sich ein automatischer Test in der CI/CD Pipeline, zum Beispiel mit Cypress. Er prüft nach jedem Deployment, ob das JSON gültig ist und die wichtigsten Felder gesetzt sind."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Welche Schema.org Typen braucht eine Firmenwebsite 2027?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Für die meisten Firmenwebsites reichen wenige Typen. Organization beschreibt das Unternehmen, WebSite die Website und WebPage die einzelne Seite. Für Blogbeiträge kommt Article mit Person als Autor dazu, für Shops Product. Jede Angabe muss zum sichtbaren Inhalt passen. Zusätzliche Typen bringen nichts, wenn die Seite sie inhaltlich nicht trägt."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Gehört JSON LD in den Head oder in den Body?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Beides funktioniert, Google liest den Block an beiden Stellen. Viele Teams setzen ihn in den Head, weil er dort zentral im Layout steht. In Komponenten Systemen wie Astro kann er auch direkt in der Komponente stehen, die die Daten kennt. Es zählt nur, dass der Script Tag den Typ application/ld+json trägt und gültiges JSON enthält."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Was ist der Unterschied zwischen JSON und JSON LD?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "JSON LD ist normales JSON mit ein paar zusätzlichen Schlüsselwörtern wie @context, @type und @id. Damit bekommen Schlüssel und Werte eine feste Bedeutung aus einem Vokabular wie Schema.org. Jeder JSON Parser kann JSON LD lesen. Ein JSON LD Prozessor versteht zusätzlich, welche Objekte zusammengehören und worauf sie verweisen."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Darf JavaScript JSON LD nachträglich einfügen?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Ja. Laut Google Dokumentation liest Google JSON LD auch dann, wenn JavaScript oder ein eingebettetes CMS Widget den Block erst nach dem Laden einfügt. Sicherer ist trotzdem die Ausgabe direkt im HTML, etwa über ein statisch gebautes Astro Template. Dann sehen auch Crawler den Block, die kein JavaScript ausführen."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Garantiert JSON LD ein Rich Result bei Google?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Nein. Strukturierte Daten machen eine Seite für Google lesbar und erfüllen die technische Voraussetzung. Ob Google daraus ein Rich Result baut, entscheidet Google selbst, je nach Suchanfrage, Seitentyp und Qualität. Gültiges Markup ist die Grundlage, mehr Platz in den Suchergebnissen verspricht es nicht."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Brauche ich für JSON LD ein Plugin?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Nicht unbedingt. In WordPress erzeugen SEO Plugins JSON LD oft automatisch. In Sulu, Symfony oder Astro baust du es direkt im Template und behältst die Kontrolle über jedes Feld. Die Daten kommen dann aus denselben Feldern wie der sichtbare Inhalt, und doppelte oder widersprüchliche Blöcke von mehreren Plugins fallen weg."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Was bedeutet @id in JSON LD?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "@id gibt einem Objekt eine feste Adresse, meist eine URL mit Anker wie #organization. Andere Objekte verweisen über diese Adresse darauf, statt die Daten zu wiederholen. So beschreibt eine Website ihr Unternehmen einmal und verknüpft es mit jeder Seite und jedem Artikel. Suchmaschinen erkennen dadurch, dass überall dasselbe Unternehmen gemeint ist."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Kann ich JSON LD mit Cypress testen?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Ja, und für Websites mit Templates lohnt sich das. Ein Cypress Test besucht die Seite, liest alle Script Tags vom Typ application/ld+json aus und parst sie als JSON. Bricht das Parsen ab oder fehlt ein Pflichtfeld, schlägt die Pipeline fehl. Kaputtes Markup landet so gar nicht erst auf der Live Seite."
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+]

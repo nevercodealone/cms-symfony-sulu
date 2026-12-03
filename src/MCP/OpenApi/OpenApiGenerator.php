@@ -460,7 +460,7 @@ class OpenApiGenerator
                 ],
                 'image' => [
                     'type' => 'object',
-                    'description' => 'Media reference {"ids": [42]}',
+                    'description' => 'Media reference {"ids": [42, 43]}; several IDs are allowed and their order is kept',
                     'properties' => [
                         'ids' => ['type' => 'array', 'items' => ['type' => 'integer']],
                     ],

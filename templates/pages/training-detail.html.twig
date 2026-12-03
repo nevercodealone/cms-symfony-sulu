@@ -1,6 +1,10 @@
 {% extends "base-tailwind.html.twig" %}
 
 {% block content %}
+    {# register the Course node (with the trainers as instructors) in the
+       JSON-LD @graph of this page #}
+    {% do schema_register_course(content, extension) %}
+
     {% set image = extension.excerpt.images[0].formats['edugate-page-title'] is defined ? extension.excerpt.images[0].formats['edugate-page-title'] : '/img/nca-matrix-default.jpg' %}
 
     <!-- Hero Section -->

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Twig;
 
 use Throwable;
-use App\Service\SchemaGraphBuilder;
 use App\Service\WordpressService;
 use App\Sulu\Service\LatestArticlesService;
 use App\Service\YouTubeService;
@@ -24,7 +23,6 @@ class NcaTwigExtension extends AbstractExtension
         private readonly WordpressService $wordpressService,
         private readonly LatestArticlesService $latestArticlesService,
         private readonly RequestStack $requestStack,
-        private readonly SchemaGraphBuilder $schemaGraphBuilder,
     ) {
     }
 
@@ -57,10 +55,6 @@ class NcaTwigExtension extends AbstractExtension
             'latestArticles',
             $this->getLatestArticles(...)
         ),
-        new TwigFunction(
-            'nca_schema_graph',
-            $this->schemaGraph(...)
-        ),
         ];
     }
 
@@ -78,31 +72,6 @@ class NcaTwigExtension extends AbstractExtension
         }
 
         return 'https://nevercodealone.de' . $path;
-    }
-
-    /**
-     * Build the JSON-LD @graph for the current page (see config/nca_schema.yaml
-     * and App\Service\SchemaGraphBuilder). Rendered by
-     * templates/partial/schema-graph.html.twig - one script per page.
-     *
-     * @param array<string, mixed> $content
-     * @param array<string, mixed> $extension
-     *
-     * @return array<string, mixed>|null
-     */
-    public function schemaGraph(array $content = [], array $extension = [], ?string $uuid = null): ?array
-    {
-        try {
-            $request = $this->requestStack->getCurrentRequest();
-            if ($request === null) {
-                return null;
-            }
-
-            return $this->schemaGraphBuilder->build($request->getPathInfo(), $content, $extension, $uuid);
-        } catch (Throwable) {
-            // Structured data must never break page rendering.
-            return null;
-        }
     }
 
     /**

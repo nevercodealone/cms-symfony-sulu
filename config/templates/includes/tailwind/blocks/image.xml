@@ -10,7 +10,7 @@
           <title>Image</title>
         </meta>
         <properties>
-          <property name="image" type="media_selection" maxOccurs="1">
+          <property name="image" type="media_selection">
             <meta>
               <title>Bild</title>
             </meta>

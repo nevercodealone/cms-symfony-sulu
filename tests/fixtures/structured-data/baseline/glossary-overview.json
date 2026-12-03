@@ -1,0 +1,28 @@
+[
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Article",
+                "@id": "https://nevercodealone.de/de/glossare#article",
+                "headline": "NCA Glossare 2027, Fachwissen zu KI, PHP und Barrierefreiheit",
+                "inLanguage": "de-DE",
+                "mainEntityOfPage": "https://nevercodealone.de/de/glossare",
+                "datePublished": "2026-09-07T22:57:16+02:00",
+                "dateModified": "2026-12-01T07:53:44+01:00",
+                "author": {
+                    "@type": "Person",
+                    "@id": "https://nevercodealone.de/de/ueber-uns/nca-team/roland-golla#person",
+                    "name": "Roland Golla",
+                    "url": "https://nevercodealone.de/de/ueber-uns/nca-team/roland-golla"
+                },
+                "publisher": {
+                    "@type": "Organization",
+                    "@id": "https://nevercodealone.de/de#organization",
+                    "name": "Never Code Alone",
+                    "url": "https://nevercodealone.de/de"
+                }
+            }
+        ]
+    }
+]

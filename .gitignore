@@ -173,3 +173,10 @@ phpstan.neon
 
 # uploads backup archive
 /uploads.tar.gz
+
+# docs/ is excluded by the global gitignore (~/.gitignore_global) - keep the
+# directory traversable and re-include the repo documentation explicitly.
+# Add one additional ! line for every new file under docs/.
+!docs/
+docs/*
+!docs/structured-data.md

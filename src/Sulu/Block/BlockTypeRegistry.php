@@ -73,7 +73,7 @@ final class BlockTypeRegistry
         'formats' => 'Format showcase with icons, headlines, and descriptions.',
 
         // === IMAGE BLOCKS ===
-        'image' => 'Single image block.',
+        'image' => 'One or more images side by side, rendered in the order of ids, e.g. {"ids":[1929,1930]}. One image takes the full width, two or three share a row, a fourth wraps; on mobile all images stack.',
         'image-gallery' => 'Image gallery with headline and description.',
         'images-with-heading-and-description' => 'Image with overlay text.',
         'image-with-flags' => 'Image with language flags. Flags passed via the items parameter; stored as flags[]. Only update_blocks accepts the flags key directly.',
@@ -267,7 +267,7 @@ final class BlockTypeRegistry
         // === IMAGE BLOCKS ===
         'image' => [
             'type' => 'image',
-            'image' => ['id' => 1],
+            'image' => ['ids' => [1, 2]],
         ],
         'image-gallery' => [
             'type' => 'image-gallery',

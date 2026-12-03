@@ -531,5 +531,7 @@
         <script src="/conference/js/main.js"></script>
         <script src="https://maps.googleapis.com/maps/api/js?v=3.exp"></script>
         {% include 'partial/analytics.html.twig' %}
+        {# one JSON-LD @graph per page, printed at the end of <body> #}
+        {% include 'partial/schema-graph.html.twig' %}
     </body>
 </html>

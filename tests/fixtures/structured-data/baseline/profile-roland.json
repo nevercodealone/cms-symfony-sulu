@@ -1,0 +1,37 @@
+[
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "ProfilePage",
+                "@id": "https://nevercodealone.de/de/ueber-uns/nca-team/roland-golla#profile",
+                "mainEntity": {
+                    "@id": "https://nevercodealone.de/de/ueber-uns/nca-team/roland-golla#person"
+                },
+                "inLanguage": "de-DE",
+                "dateModified": "2026-12-03T02:32:48+01:00"
+            },
+            {
+                "@type": "Person",
+                "@id": "https://nevercodealone.de/de/ueber-uns/nca-team/roland-golla#person",
+                "name": "Roland Golla",
+                "jobTitle": "Senior Developer, Senior AI Engineer und Senior QA Testing Engineer",
+                "url": "https://nevercodealone.de/de/ueber-uns/nca-team/roland-golla",
+                "worksFor": {
+                    "@type": "Organization",
+                    "@id": "https://nevercodealone.de/de#organization",
+                    "name": "Never Code Alone",
+                    "url": "https://nevercodealone.de/de"
+                },
+                "sameAs": [
+                    "https://www.linkedin.com/in/rolandgolla/",
+                    "https://github.com/rogoit",
+                    "https://www.xing.com/profile/Roland_Golla",
+                    "https://rolandgolla.de/de",
+                    "https://phpconference.com/speaker/roland-golla/",
+                    "https://sessionize.com/rolandgolla"
+                ]
+            }
+        ]
+    }
+]
