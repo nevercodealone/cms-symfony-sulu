@@ -19,7 +19,7 @@ Example:
 This ensures proper global gitignore rules and local git configuration are respected.
 
 ## Commit Style
-- Simple one-liner commit messages, lowercase, no conventional commit prefixes
+- Simple one-liner commit messages, start with a capital letter, end with a full stop, no conventional commit prefixes
 - No co-author lines
 - Group all related files in a single commit
 
