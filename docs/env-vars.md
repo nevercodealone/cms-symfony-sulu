@@ -55,7 +55,7 @@ DATABASE_URL=mysql://...     ← from entrypoint, real value
 
 | Var | Layer | Notes |
 |-----|-------|-------|
-| `APP_ENV` `APP_SECRET` `APP_URL` | all | Symfony core |
+| `APP_ENV` `APP_SECRET` `APP_URL` | all | Symfony core; `APP_URL` is also the host and scheme of URLs built in console commands (MCP page publish, AI search index), set in `config/services.yaml` |
 | `DATABASE_URL` | gitlab compose | built from `$DB_USER:$DB_PWD@$DB_HOST` |
 | `DB_HOST` `DB_NAME` `DB_USER` `DB_PWD` | compose | CI/CD vars, not in `.env` |
 | `MAILER_DSN` `SMTP_HOST` `SMTP_PORT` `SMTP_USER` `SMTP_PASSWORD` | compose+entrypoint | msmtp config |

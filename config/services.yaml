@@ -3,6 +3,12 @@
 parameters:
     default_locale: de
 
+    # Host and scheme for URLs built without an HTTP request (console commands,
+    # MCP page publish). Sulu fills the webspace {host} placeholder from these,
+    # so the AI search index stores the real domain instead of http://localhost.
+    router.request_context.host: '%env(key:host:url:APP_URL)%'
+    router.request_context.scheme: '%env(key:scheme:url:APP_URL)%'
+
     # parameter_name: value
     google_api_key: '%env(GOOGLE_API_KEY)%'
     twitter_api_key: '%env(TWITTER_API_KEY)%'
