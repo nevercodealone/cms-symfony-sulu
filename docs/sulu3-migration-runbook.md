@@ -24,9 +24,9 @@ The old tables stay until step 9. The content migration only reads them.
 
 ## 0. Before the maintenance window
 
-1. Set two new CI/CD variables (masked, protected): `OAUTH_PASSPHRASE` and
-   `OAUTH_ENCRYPTION_KEY`, each a random string (`openssl rand -hex 32`).
-   Without them the website works but the MCP endpoint does not.
+1. The CI/CD variables `OAUTH_PASSPHRASE` and `OAUTH_ENCRYPTION_KEY` exist in the GitLab project
+   since 2026-12-11 (masked, not protected, all environments). Nothing to do; do not change them
+   later, that invalidates the key pair and every issued MCP token.
 2. Back up the database and `var/uploads`. There is no way back without the backup:
    the schema migration drops and renames tables.
 
