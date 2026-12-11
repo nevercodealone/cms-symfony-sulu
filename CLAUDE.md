@@ -44,6 +44,10 @@ The site runs Sulu 3.0: content lives in Doctrine tables (`pa_*` pages, `sn_*` s
 
 The MCP server is the official `sulu/mcp-bundle` at `/admin/mcp` (OAuth with the Sulu admin login, tools run with that user's permissions). Configuration: `config/packages/sulu_mcp.yaml`, `docs/sulu3-migration-runbook.md` section 8. Destructive tools are switched off there.
 
+The NCA rules for MCP clients (templates, workflow, content rules) are the server instructions in `config/packages/sulu_mcp.yaml` (`mcp.servers.sulu.instructions`). The server sends them to every client on connect, so this is the place to change them; keep the text short, clients cut long instructions. `prompts/nca-content-marketing-assistant.md` is only the optional project prompt for tone and SEO method.
+
+There is exactly one MCP endpoint, `/admin/mcp`. Do not add a second server under `mcp.servers` (the `symfony/mcp-bundle` recipe file `config/packages/mcp.yaml` creates one at `/mcp` that needs no login); it was removed on purpose.
+
 ## Database Migrations
 
 Schema and content migrations are run by hand, never by CI, the image or the entrypoint. The Sulu 2.6 to 3.0 steps are in `docs/sulu3-migration-runbook.md`.

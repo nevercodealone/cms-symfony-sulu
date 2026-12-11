@@ -85,7 +85,20 @@ one the migration needs.
 
 ## 2. Deploy the Sulu 3 image
 
-From here until step 6 is done the website answers with errors or from the HTTP cache.
+Do step 1 on live **before** merging to `main`. The merge starts this chain by itself:
+
+1. `deploy_stage` clones the live database into the stage database and starts the new image
+   (container `stage-ncade-web`). Stage shows errors until steps 3 to 5 have been run there.
+   With step 1 already done on live, the clone contains the cleanup and stage is a full rehearsal.
+2. The Cypress and HTML checks run against stage right after the deploy. They fail on the
+   unmigrated stage. Run steps 3 to 5 on stage, then retry the failed jobs.
+3. `deploy_live` starts automatically as soon as those checks are green. From that moment live
+   runs the Sulu 3 image on a Sulu 2.6 database and answers with errors until steps 3 to 5 have
+   been run on live (container `ncade-web`). Retry the stage checks only when you are ready for
+   that. `deploy_live_manual` does the same without waiting for the checks.
+
+Every deploy of stage or of a branch preview re-clones its database and empties its `var`
+volume, so steps 3 to 5 have to be repeated there. The live deploy keeps database and `var`.
 
 ## 3. Schema
 
