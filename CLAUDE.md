@@ -42,7 +42,7 @@ The site runs Sulu 3.0: content lives in Doctrine tables (`pa_*` pages, `sn_*` s
 
 ## MCP
 
-The MCP server is the official `sulu/mcp-bundle` at `/admin/mcp` (OAuth with the Sulu admin login, tools run with that user's permissions). Configuration: `config/packages/sulu_mcp.yaml`, `docs/sulu3-migration-runbook.md` section 8. Destructive tools are switched off there.
+The MCP server is the official `sulu/mcp-bundle` at `/admin/mcp` (OAuth with the Sulu admin login, tools run with that user's permissions). Configuration: `config/packages/sulu_mcp.yaml`, `docs/sulu3-migration-runbook.md` section 8. Publishing, block removal and media upload are switched on there (`dangerous_tools`); deleting stays off.
 
 The NCA rules for MCP clients (templates, workflow, content rules) are the server instructions in `config/packages/sulu_mcp.yaml` (`mcp.servers.sulu.instructions`). The server sends them to every client on connect, so this is the place to change them; keep the text short, clients cut long instructions. `prompts/nca-content-marketing-assistant.md` is only the optional project prompt for tone and SEO method.
 

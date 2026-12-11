@@ -66,7 +66,8 @@ edit pages, blocks, snippets and media through it.
   `/.well-known/oauth-protected-resource/admin/mcp`.
 - Login: the Sulu admin login plus a consent screen. Every tool runs with that user's Sulu
   permissions, so the user's role decides what a client can do.
-- Publishing, deleting, removing blocks and media upload are switched off (`dangerous_tools`).
+- Publishing, moving pages, removing blocks and media upload are switched on (`dangerous_tools`
+  in `config/packages/sulu_mcp.yaml`). Deleting pages, tags and categories is off.
 - The NCA rules for clients (templates, workflow, content rules) are the server instructions in
   `config/packages/sulu_mcp.yaml`.
 - Environment: `SULU_MCP_SERVER_URL`, `OAUTH_PASSPHRASE`, `OAUTH_ENCRYPTION_KEY`,

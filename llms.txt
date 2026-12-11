@@ -11,8 +11,8 @@ This project is a Sulu 3 website. Content lives in Doctrine tables (`pa_*` pages
 - Start with `sulu_get_context` (locale `de`). Templates, block types and their fields come from there
   or from the resource `sulu://templates`; they are read from `config/templates/`. Nothing about
   blocks is documented by hand any more.
-- Publishing, deleting, removing blocks and media upload are switched off; a person does that in the
-  Sulu admin.
+- Publishing, moving pages, removing blocks and media upload are available; clients publish only when
+  the user says so. Deleting is switched off; a person does that in the Sulu admin.
 - The NCA rules for clients are the server instructions in `config/packages/sulu_mcp.yaml`.
 
 ## Templates

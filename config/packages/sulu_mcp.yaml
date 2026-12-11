@@ -7,6 +7,12 @@ sulu_mcp:
     # Publicly reachable base URL of this Sulu installation. Together with mcp_path
     # it forms the OAuth issuer and the resource identifier of the discovery documents.
     server_url: '%env(SULU_MCP_SERVER_URL)%'
+    # Tools the NCA content workflow needs. `delete` stays off: pages, tags and categories are
+    # deleted by a person in the admin.
+    dangerous_tools:
+        publish: true
+        block_remove: true
+        media_upload: true
 
 # The two sections below configure other bundles. They live in this file rather than in
 # their own so they merge with whatever those bundles' recipes wrote, instead of taking
@@ -28,11 +34,11 @@ mcp:
 
                 TEMPLATES: regular pages use the template "tailwind"; its default block for text is "headline-paragraphs" (others include faq, table, feature, hero, contact, cta-button, page-teaser, html-raw, code). Pages with the template "training-detail" have their own block set (default "hl-des"). Blocks with the same name, such as quote, team and list, have different fields there, so read the fields for the template of the page you edit.
 
-                WORKFLOW: find the page (sulu_page_tree, sulu_page_list, sulu_content_search), read it (sulu_page_get, sulu_block_list), create new pages as drafts (sulu_page_create), write blocks (sulu_block_add, sulu_block_update, sulu_block_reorder), read the page again to check the result, then give the user the admin link (sulu_admin_link_generate).
+                WORKFLOW: find the page (sulu_page_tree, sulu_page_list, sulu_content_search), read it (sulu_page_get, sulu_block_list), create new pages as drafts (sulu_page_create), write blocks (sulu_block_add, sulu_block_update, sulu_block_reorder), read the page again to check the result, then give the user a preview link (sulu_preview_link_generate).
 
-                NOT AVAILABLE HERE: publishing, unpublishing, moving and deleting pages, removing blocks and uploading media are done by a person in the Sulu admin. Say so and stop there; do not work around it. Images are added later, a placeholder note is fine.
+                CONFIRM FIRST: everything you write stays a draft. Publish or unpublish (sulu_content_publish, sulu_content_unpublish) only when the user explicitly says so. Remove a block (sulu_block_remove) or move a page (sulu_page_move, sulu_page_reorder) only after the user confirmed that step. Deleting pages is not available here; a person does that in the Sulu admin. Images are added later unless the user gives you one (sulu_media_upload); a placeholder note is fine.
 
-                CONTENT RULES: never invent prices, durations, statistics or customer numbers; write "Kontaktieren Sie uns für ein individuelles Angebot" or ask the user. Present a page concept (target keyword, structure, SEO title up to 60 characters, description up to 155) and wait for approval before creating a page. FAQ blocks: 8 to 12 researched questions worded the way people search, answers of 40 to 80 words with the direct answer first. Calls to action are concrete ("Kostenlose Erstberatung vereinbaren"), contact: mailto:roland@nevercodealone.de, tel:+4917624747727. Tone: professional, approachable, technically precise, no marketing filler.
+                CONTENT RULES: never invent prices, durations, statistics or customer numbers; write "Kontaktieren Sie uns für ein individuelles Angebot" or ask the user. Present a page concept (target keyword, structure, SEO title up to 60 characters, description up to 155) and wait for approval before creating a page. FAQ blocks: 8 to 12 researched questions worded the way people search, answers of 40 to 80 words with the direct answer first. No soft calls to action in body text or FAQ answers. Tone: professional, approachable, technically precise, no marketing filler.
             http:
                 # DNS rebinding protection. Left unset it accepts localhost only, so a server
                 # reachable under its own domain answers every request with "403 Forbidden:

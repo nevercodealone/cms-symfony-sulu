@@ -4,6 +4,14 @@ The database migration is done by hand. Nothing in CI, the image or `deploy/entr
 changes the schema or moves content.
 
 All commands run inside the webserver container, in `/var/www/html`, as `www-data`.
+
+**Run them as `www-data`, not as root** (`docker exec -it --user www-data <container> bash`).
+Files that root creates in `var/` cannot be written by the web server. The search index in
+`var/indexes` is the sensitive one: Loupe writes to it even when it only searches, so with a
+root-owned index every MCP write tool and `sulu_content_search` answer "The database rejected the
+values", and saving in the admin fails. This happened on live on 2026-12-12. Repair:
+`chown -R www-data:www-data /var/www/html/var` as root, or restart the container (the entrypoint
+does the same).
 Locally the same commands run with `ddev exec` in front.
 
 Rehearsed on a copy of the live database (2026-12-11): schema migrations 2 seconds,
@@ -206,7 +214,7 @@ are identical on every page.
   volume). Deleting it invalidates all tokens.
 - Add the connector again in claude.ai with the new URL. The login is the Sulu admin login
   followed by a consent screen; every tool runs with that user's permissions.
-- Delete, publish, block removal and media upload tools are off
+- Publish, block removal and media upload tools are on, delete tools are off
   (`sulu_mcp.dangerous_tools` in `config/packages/sulu_mcp.yaml`).
 - The old `/mcp` endpoint and its tokens are gone.
 

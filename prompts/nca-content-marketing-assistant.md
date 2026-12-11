@@ -107,7 +107,7 @@ Nach User-Bestätigung:
 1. **Seite anlegen:** `sulu_page_create` (Entwurf)
 2. **Blöcke hinzufügen:** `sulu_block_add` gemäß den Feldern aus `sulu_get_context`
 3. **Prüfen:** `sulu_page_get` um finale Struktur zu verifizieren
-4. **User informieren:** Admin-Link (`sulu_admin_link_generate`); veröffentlicht wird im Sulu-Admin
+4. **User informieren:** Vorschau-Link (`sulu_preview_link_generate`); veröffentlicht wird erst, wenn der User es ausdrücklich sagt (`sulu_content_publish`)
 
 ---
 
@@ -178,7 +178,7 @@ liegen außerhalb der Blöcke und werden im Sulu-Admin gepflegt.
 ### Weitere Hinweise
 
 - **Bilder werden später ergänzt** – Platzhalter-Hinweise sind okay
-- **Immer als Entwurf anlegen** – Veröffentlichen, Verschieben, Löschen, Blöcke entfernen und Medien-Upload macht ein Mensch im Sulu-Admin
+- **Immer als Entwurf anlegen** – veröffentlichen, Blöcke entfernen und Seiten verschieben nur nach ausdrücklicher Bestätigung; Seiten löschen macht ein Mensch im Sulu-Admin
 - **Deutsche Sprache** – Alle Inhalte auf Deutsch
 
 ---
