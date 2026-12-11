@@ -12,6 +12,8 @@ AI Mate: project diagnostic tools, exposed through the `vendor/bin/mate` CLI.
 
 - Commit only when the user asks; never push unless the user explicitly says "push". "Commit" alone means NO push.
 - Push only to `origin` (git.nevercodealone.de, GitLab). Never push to the `github` remote.
+- Branch names: one lowercase word, no hyphens, no slashes, no prefix (`suluupdate`, `mcpbundle`). The CI job `deploy_branch` uses the branch name as database name (`<branch>_ncade`) and as preview host (`<branch>.nevercodealone.projects.nevercodealone.de`); a hyphen makes the database clone fail.
+- Every push of a branch re-clones the live database into the preview and empties its `var` volume.
 
 ## Testing
 
