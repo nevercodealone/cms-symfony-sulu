@@ -1,5 +1,5 @@
 <!-- navigation.html.twig -->
-{% set navItems = sulu_navigation_root_tree('main', 2, true) %}
+{% set navItems = sulu_page_navigation_root_tree('main', 2, {'title': 'title', 'url': 'url'}) %}
 
 {# Social Media Top-Bar #}
 <div class="text-green-900 text-sm border-b border-green-900/10">
@@ -77,7 +77,7 @@
           <li class="flex-shrink-0" style="padding:0;margin:0">
              <a href="{{ url }}"
                 title="{{ item.title }}"
-                class="chip {{ app.request.uri starts with url ? 'chip-active' : 'chip-idle' }}">
+                class="chip {{ (app.request.uri starts with url or app.request.pathInfo starts with url) ? 'chip-active' : 'chip-idle' }}">
                 {{ item.title }}
              </a>
           </li>

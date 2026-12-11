@@ -12,19 +12,24 @@
       {% endif %}
       <div class="grid gap-8 sm:-mx-6 sm:grid-cols-2 lg:grid-cols-3">
         {% for articleUuid in latestArticleUuids %}
-          {% set articlePage = sulu_content_load(articleUuid) %}
+          {% set articlePage = sulu_page_load(articleUuid, {
+            'title': 'title',
+            'url': 'url',
+            'excerptTitle': 'excerpt.title',
+            'excerptDescription': 'excerpt.description',
+            'excerptImage': 'excerpt.image',
+            'seoDescription': 'seo.description'
+          }) %}
           {% if articlePage is not empty %}
-            {% set excerpt = articlePage.extension.excerpt %}
-            {% set seo = articlePage.extension.seo|default([]) %}
-            {% set articleTitle = excerpt.title|default(articlePage.content.title) %}
-            {% set articleUrl = articlePage.content.url|default('') %}
-            {% set articleDescription = excerpt.description|default(seo.description|default('')) %}
+            {% set articleTitle = articlePage.excerptTitle|default(articlePage.title) %}
+            {% set articleUrl = articlePage.url|default('') %}
+            {% set articleDescription = articlePage.excerptDescription|default(articlePage.seoDescription|default('')) %}
 
             {% set imageSrc = '' %}
             {% set imageAlt = '' %}
-            {% if excerpt.images[0] is defined %}
-              {% set imageSrc = excerpt.images[0].thumbnails['related-content-by-page.webp']|default('') %}
-              {% set imageAlt = excerpt.images[0].title|default('') %}
+            {% if articlePage.excerptImage is not empty %}
+              {% set imageSrc = articlePage.excerptImage.thumbnails['related-content-by-page.webp']|default('') %}
+              {% set imageAlt = articlePage.excerptImage.title|default('') %}
             {% endif %}
             {% include 'includes/tailwind/includes/article-card.html.twig' with {
               'url': sulu_content_path(articleUrl),

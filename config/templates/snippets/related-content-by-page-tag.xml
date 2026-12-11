@@ -5,6 +5,15 @@
 
   <key>related-content-by-page-tag</key>
 
+  <areas>
+      <area key="related-content-by-page-tag">
+          <meta>
+              <title lang="en">Related Content by Tag</title>
+              <title lang="de">Related Content by Tag</title>
+          </meta>
+      </area>
+  </areas>
+
   <meta>
     <title>Related Content by Tag</title>
   </meta>
@@ -40,8 +49,9 @@
           <param name="loadExcerpt" value="true"/>
           <param name="excerptTitle" value="excerpt.title"/>
           <param name="excerptTags" value="excerpt.tags"/>
-          <param name="excerptImages" value="excerpt.images"/>
+          <param name="excerptImages" value="excerpt.image"/>
           <param name="excerptDescription" value="excerpt.description"/>
+          <param name="seoDescription" value="seo.description"/>
         </param>
       </params>
     </property>

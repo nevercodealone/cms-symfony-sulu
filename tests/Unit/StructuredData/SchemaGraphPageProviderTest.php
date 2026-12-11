@@ -4,13 +4,12 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\StructuredData;
 
+use App\StructuredData\PageFacts;
+use App\StructuredData\PageFactsProviderInterface;
 use App\StructuredData\SchemaGraphBuilder;
 use App\StructuredData\SchemaGraphPageProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sulu\Bundle\PageBundle\Document\BasePageDocument;
-use Sulu\Bundle\WebsiteBundle\Navigation\NavigationMapperInterface;
-use Sulu\Component\DocumentManager\DocumentManagerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 
@@ -28,9 +27,7 @@ class SchemaGraphPageProviderTest extends TestCase
 
     private RequestStack $requestStack;
 
-    private NavigationMapperInterface&MockObject $navigationMapper;
-
-    private DocumentManagerInterface&MockObject $documentManager;
+    private PageFactsProviderInterface&MockObject $pageFacts;
 
     private SchemaGraphPageProvider $provider;
 
@@ -38,13 +35,11 @@ class SchemaGraphPageProviderTest extends TestCase
     {
         $this->builder = new SchemaGraphBuilder();
         $this->requestStack = new RequestStack();
-        $this->navigationMapper = $this->createMock(NavigationMapperInterface::class);
-        $this->documentManager = $this->createMock(DocumentManagerInterface::class);
+        $this->pageFacts = $this->createMock(PageFactsProviderInterface::class);
 
         $this->provider = new SchemaGraphPageProvider(
             self::FIXTURE,
-            $this->navigationMapper,
-            $this->documentManager,
+            $this->pageFacts,
             $this->builder,
             $this->requestStack,
         );
@@ -79,16 +74,15 @@ class SchemaGraphPageProviderTest extends TestCase
         return $nodes;
     }
 
-    private function pageDocument(string $title, string $resourceSegment, int|string $author = 1): BasePageDocument&MockObject
+    private function pageFacts(string $title, string $url, ?int $authorId = 1): PageFacts
     {
-        $document = $this->createMock(BasePageDocument::class);
-        $document->method('getTitle')->willReturn($title);
-        $document->method('getResourceSegment')->willReturn($resourceSegment);
-        $document->method('getAuthor')->willReturn($author);
-        $document->method('getCreated')->willReturn(new \DateTimeImmutable('2026-01-02T03:04:05+01:00'));
-        $document->method('getChanged')->willReturn(new \DateTimeImmutable('2026-02-03T04:05:06+01:00'));
-
-        return $document;
+        return new PageFacts(
+            $title,
+            $url,
+            $authorId,
+            new \DateTimeImmutable('2026-01-02T03:04:05+01:00'),
+            new \DateTimeImmutable('2026-02-03T04:05:06+01:00'),
+        );
     }
 
     public function test_errorPagesAndCustomRoutesGetNoGraph(): void
@@ -100,7 +94,7 @@ class SchemaGraphPageProviderTest extends TestCase
 
     public function test_everyPageContainsTheSiteWideNodes(): void
     {
-        $this->navigationMapper->method('getBreadcrumb')->willReturn([]);
+        $this->pageFacts->method('breadcrumb')->willReturn([]);
         $graph = $this->render('/de/some-page');
 
         $nodes = $this->nodesById($graph);
@@ -133,7 +127,7 @@ class SchemaGraphPageProviderTest extends TestCase
 
     public function test_genericPageGetsWebPageHubWithoutAbout(): void
     {
-        $this->navigationMapper->method('getBreadcrumb')->willReturn([
+        $this->pageFacts->method('breadcrumb')->willReturn([
             ['title' => 'Startseite', 'url' => '/'],
             ['title' => 'Leistungen', 'url' => '/leistungen'],
         ]);
@@ -163,7 +157,7 @@ class SchemaGraphPageProviderTest extends TestCase
 
     public function test_homePageAboutPointsToTheOrganization(): void
     {
-        $this->navigationMapper->method('getBreadcrumb')->willReturn([['title' => 'Home', 'url' => '/de']]);
+        $this->pageFacts->method('breadcrumb')->willReturn([['title' => 'Home', 'url' => '/de']]);
 
         $graph = $this->render('/de');
 
@@ -179,7 +173,7 @@ class SchemaGraphPageProviderTest extends TestCase
 
     public function test_faqMergePutsQuestionsIntoMainEntityOfTheWebPage(): void
     {
-        $this->navigationMapper->method('getBreadcrumb')->willReturn([]);
+        $this->pageFacts->method('breadcrumb')->willReturn([]);
         $this->requestStack->push(Request::create('/de/faq-page'));
 
         $this->provider->registerFaq([
@@ -206,7 +200,7 @@ class SchemaGraphPageProviderTest extends TestCase
 
     public function test_faqMergeUsesHasPartOnProfilePages(): void
     {
-        $this->navigationMapper->method('getBreadcrumb')->willReturn([]);
+        $this->pageFacts->method('breadcrumb')->willReturn([]);
         $this->requestStack->push(Request::create('/de/ueber-uns/nca-team/roland-golla'));
 
         $this->provider->registerFaq([['headline' => 'Wer?', 'subline' => 'Roland.']]);
@@ -224,8 +218,10 @@ class SchemaGraphPageProviderTest extends TestCase
 
     public function test_profilePageTypesTheWebPageAsProfilePageWithMainEntity(): void
     {
-        $this->navigationMapper->method('getBreadcrumb')->willReturn([['title' => 'Team', 'url' => '/ueber-uns/nca-team']]);
-        $this->documentManager->method('find')->willReturn($this->pageDocument('Vibe Coding Consulting', '/vibe-coding/vibe-coding-consulting'));
+        $this->pageFacts->method('breadcrumb')->willReturn([['title' => 'Team', 'url' => '/ueber-uns/nca-team']]);
+        $facts = $this->pageFacts('Vibe Coding Consulting', '/vibe-coding/vibe-coding-consulting');
+        $this->pageFacts->method('find')->willReturn($facts);
+        $this->pageFacts->method('findByUrl')->willReturn($facts);
 
         $graph = $this->render('/de/ueber-uns/nca-team/roland-golla', content: [
             'title' => 'Roland Golla',
@@ -251,13 +247,15 @@ class SchemaGraphPageProviderTest extends TestCase
 
     public function test_glossaryTermPageEmitsArticleDefinedTermAndParentTermSet(): void
     {
-        $this->navigationMapper->method('getBreadcrumb')->willReturn([
+        $this->pageFacts->method('breadcrumb')->willReturn([
             ['title' => 'Home', 'url' => '/de'],
             ['title' => 'Glossare', 'url' => '/glossare'],
             ['title' => 'PHP Glossar', 'url' => '/glossare/php-glossar'],
             ['title' => 'PHPStan', 'url' => '/glossare/php-glossar/phpstan'],
         ]);
-        $this->documentManager->method('find')->willReturn($this->pageDocument('PHPStan', '/glossare/php-glossar/phpstan'));
+        $facts = $this->pageFacts('PHPStan', '/glossare/php-glossar/phpstan');
+        $this->pageFacts->method('find')->willReturn($facts);
+        $this->pageFacts->method('findByUrl')->willReturn($facts);
 
         $graph = $this->render('/de/glossare/php-glossar/phpstan', content: [
             'title' => 'PHPStan 2.3 findet Fehler in eurem PHP Code',
@@ -303,7 +301,7 @@ class SchemaGraphPageProviderTest extends TestCase
 
     public function test_glossaryOverviewPageEmitsTermSet(): void
     {
-        $this->navigationMapper->method('getBreadcrumb')->willReturn([
+        $this->pageFacts->method('breadcrumb')->willReturn([
             ['title' => 'Home', 'url' => '/de'],
             ['title' => 'Glossare', 'url' => '/glossare'],
         ]);
@@ -321,7 +319,7 @@ class SchemaGraphPageProviderTest extends TestCase
 
     public function test_consultingPagesEmitServiceWithProviderAndWithoutPrices(): void
     {
-        $this->navigationMapper->method('getBreadcrumb')->willReturn([]);
+        $this->pageFacts->method('breadcrumb')->willReturn([]);
 
         $graph = $this->render('/de/php-consulting', content: ['title' => 'PHP Consulting'], extension: [
             'seo' => ['description' => 'PHP Consulting Beschreibung'],
@@ -343,7 +341,7 @@ class SchemaGraphPageProviderTest extends TestCase
 
     public function test_courseRegistrationBuildsInstructorsFromTheContactMapping(): void
     {
-        $this->navigationMapper->method('getBreadcrumb')->willReturn([]);
+        $this->pageFacts->method('breadcrumb')->willReturn([]);
         $this->requestStack->push(Request::create('/de/php-training/workshop'));
 
         $this->provider->registerCourse(
@@ -390,7 +388,7 @@ class SchemaGraphPageProviderTest extends TestCase
 
     public function test_newRequestsResetTheCollectedNodes(): void
     {
-        $this->navigationMapper->method('getBreadcrumb')->willReturn([
+        $this->pageFacts->method('breadcrumb')->willReturn([
             ['title' => 'Startseite', 'url' => '/de'],
         ]);
 
@@ -412,7 +410,7 @@ class SchemaGraphPageProviderTest extends TestCase
 
     public function test_noPricesInAnyOutput(): void
     {
-        $this->navigationMapper->method('getBreadcrumb')->willReturn([]);
+        $this->pageFacts->method('breadcrumb')->willReturn([]);
         $this->requestStack->push(Request::create('/de/php-training/workshop'));
 
         $this->provider->registerCourse(

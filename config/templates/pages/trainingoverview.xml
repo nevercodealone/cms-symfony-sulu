@@ -130,7 +130,7 @@
                             <param name="seoDescription" value="seo.description"/>
                             <param name="trainerItems" value="trainerItems"/>
                             <param name="categories" value="excerpt.categories"/>
-                            <param name="image" value="excerpt.images"/>
+                            <param name="image" value="excerpt.image"/>
                         </param>
                     </params>
                 </property>

@@ -17,9 +17,10 @@
               <div class="space-y-1 text-lg font-medium leading-6">
                 {% set detailUrl = null %}
                 {% if item.detailPage is defined and item.detailPage is not empty %}
-                  {% set detailPage = sulu_content_load(item.detailPage) %}
-                  {% if detailPage is not empty %}
-                    {% set detailUrl = sulu_content_path(detailPage.content.url) %}
+                  {# detailPage is a page uuid stored on the contact #}
+                  {% set detailPage = sulu_page_load(item.detailPage, {'url': 'url'}) %}
+                  {% if detailPage.url|default('') is not empty %}
+                    {% set detailUrl = sulu_content_path(detailPage.url) %}
                   {% endif %}
                 {% endif %}
 

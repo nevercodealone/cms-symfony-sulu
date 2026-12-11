@@ -1,7 +1,7 @@
 {# Breadcrumb Navigation — Preline-Style mit Border-Akzent, ab Level 2 #}
 {# uuid ist auf Fehlerseiten nicht definiert (siehe Sulu-Doku zu Error-Templates) #}
 {% if uuid|default() %}
-  {% set breadcrumb = sulu_breadcrumb(uuid) %}
+  {% set breadcrumb = sulu_page_breadcrumb(uuid, {'title': 'title', 'url': 'url'}) %}
 {% else %}
   {% set breadcrumb = [] %}
 {% endif %}

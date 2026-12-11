@@ -4,15 +4,14 @@
 1. Twig template in `templates/includes/tailwind/blocks/`
 2. XML config in `config/templates/includes/tailwind/blocks/`
 3. Include in `config/templates/includes/tailwind/blocks.xml`
-4. Register in `src/Sulu/Block/BlockTypeRegistry.php` (DESCRIPTIONS, EXAMPLES, SCHEMAS)
-5. Add to test data provider in `tests/Unit/Sulu/Block/BlockTypeRegistryTest.php`
-6. Build assets: `ddev exec npx encore production`
+4. Build assets: `ddev exec npx encore production`
 
-## Sulu Data Access
-- Excerpt: `targetPage.extension.excerpt` (title, description, images)
-- SEO: `targetPage.extension.seo` (title, description)
-- Content: `targetPage.content.title`
-- Load page: `sulu_content_load(content.page)`
+The MCP server reads block types and fields from the template XML, nothing has to be registered for it.
+
+## Sulu Data Access (Sulu 3)
+- Current page: `content.<property>`, `extension.excerpt` (title, description, one `image`), `extension.seo`
+- A `single_page_selection` arrives resolved: `content.page.title`, `content.page.url` plus the `properties` param of the XML
+- Load another page: `sulu_page_load(uuid, {'title': 'title', 'url': 'url', 'excerptTitle': 'excerpt.title'})` - the property map is required, the result has flat keys
 
 ## Design Rules
 - Brand color: `text-nca` / `bg-nca` / `border-nca` = `#166534` (green-800)
@@ -20,10 +19,6 @@
 - No animations on load — causes layout shifts on other elements
 - Images: constrain width (`md:w-72 lg:w-80`), never full-width for teasers
 - Hover-only transitions are fine, entrance animations are not
-
-## Field Types
-- Defined in one place only: `App\Sulu\Block\BlockTypeRegistry::FIELD_TYPES_RULE`
-  (served in the `sulu_pages` tool description, FIELD TYPES section) — see there
 
 ## Commands
 - All commands via `ddev exec` except git
@@ -35,7 +30,3 @@
 - Single file per commit, no co-author
 - Assets (CSS + public/build/) as one commit with message "Build assets"
 - Short imperative messages
-
-## PHPStan
-- `getSchema()` return type must include all optional keys: `encoding`, `nestedEncoding`, `nestedType`
-- Run after every Registry change

@@ -59,80 +59,30 @@ Here is a great read on Symfony CMS Sulu:
 
 ## MCP Server (Model Context Protocol)
 
-AI-powered Sulu CMS content management via Claude. MCP allows Claude to read, create, update, and publish content blocks directly in Sulu.
+The site runs Sulu 3 with the official `sulu/mcp-bundle`. MCP clients such as Claude chat read and
+edit pages, blocks, snippets and media through it.
 
-### How It Works
+- Endpoint: `https://<host>/admin/mcp`. Clients find the OAuth endpoints through
+  `/.well-known/oauth-protected-resource/admin/mcp`.
+- Login: the Sulu admin login plus a consent screen. Every tool runs with that user's Sulu
+  permissions, so the user's role decides what a client can do.
+- Publishing, deleting, removing blocks and media upload are switched off (`dangerous_tools`).
+- The NCA rules for clients (templates, workflow, content rules) are the server instructions in
+  `config/packages/sulu_mcp.yaml`.
+- Environment: `SULU_MCP_SERVER_URL`, `OAUTH_PASSPHRASE`, `OAUTH_ENCRYPTION_KEY`,
+  `OAUTH_PRIVATE_KEY`, `OAUTH_PUBLIC_KEY`, see `docs/env-vars.md`.
 
-1. **Bundle**: Uses `klapaudius/symfony-mcp-server` for MCP protocol handling
-2. **Tool**: `SuluPagesTool` exposes page/block operations to Claude
-3. **Service**: `PageService` handles PHPCR database operations
-4. **OAuth**: Self-hosted OAuth 2.1 with PKCE for remote access (Claude Chat)
-
-### Project Structure
-
-```
-src/
-├── MCP/Tools/SuluPagesTool.php      # MCP tool interface
-├── Sulu/Service/PageService.php      # PHPCR operations
-├── Controller/McpOAuthController.php # OAuth endpoints
-├── Service/McpOAuthService.php       # Token management
-└── Entity/
-    ├── McpAuthCode.php               # Auth code storage
-    └── McpAccessToken.php            # Access token storage
-```
-
-### Available Actions
-
-| Action | Description |
-|--------|-------------|
-| `list` | List pages under path prefix |
-| `get` | Get page with blocks |
-| `add_block` | Add content block |
-| `update_block` | Update block content |
-| `move_block` | Reorder blocks |
-| `remove_block` | Delete block |
-| `publish` / `unpublish` | Control page visibility |
-| `update_resource_locator` | Change the URL slug; the old URL becomes a 301 history route |
-| `move_page` | Move a page under another parent; old URLs become 301 history routes |
-| `route_health` / `list_history_routes` / `check_url` | Inspect routes and how the website answers a URL |
-| `list_redirects` / `create_redirect` / `update_redirect` / `delete_redirect` | Manage SuluRedirectBundle redirects (301, 302, 307, 308, 410) |
-
-Page creation, publishing, URL changes and moves run Sulu's DocumentManager in a fresh console process (`app:page:create`, `app:page:publish`, `app:page:set-url`, `app:page:move`), so Sulu writes the routes in both workspaces. Pages created by the old MCP code need a one-off repair: `bin/console nca:routes:repair --dry-run`, then without `--dry-run`, then `massive:search:reindex` and `cache:clear`.
-
-### Local Development (Claude Code)
-
-`.mcp.json` in project root:
-```json
-{
-  "mcpServers": {
-    "sulu-ddev": {
-      "command": "ddev",
-      "args": ["exec", "php", "bin/console", "mcp:server"]
-    }
-  }
-}
-```
-
-### Remote Access (Claude Chat)
-
-Connect to `https://your-domain.com/mcp` - OAuth discovery is automatic.
-
-Required env vars:
-```env
-MCP_PROJECT_PASSWORD=your-secure-password
-MCP_PROJECT_NAME="Project Name"
-```
-
-### Testing
-
-Tests use mocked `Doctrine\DBAL\Connection` with sample PHPCR XML:
+Local key pair for the OAuth server (once, files are ignored by git):
 
 ```bash
-# Run MCP-related tests
-ddev exec vendor/bin/phpunit tests/Unit/Sulu/Service/PageServiceTest.php
+mkdir -p config/jwt
+openssl genrsa -aes128 -passout pass:<OAUTH_PASSPHRASE> -out config/jwt/private.pem 4096
+openssl rsa -in config/jwt/private.pem -passin pass:<OAUTH_PASSPHRASE> -pubout -out config/jwt/public.pem
 ```
 
-See `tests/Unit/Sulu/Service/PageServiceTest.php` for examples of testing block operations.
+`ddev exec bin/adminconsole debug:container --tag=mcp.tool` lists the registered tools.
+
+The upgrade from Sulu 2.6 is described in `docs/sulu3-migration-runbook.md`.
 
 ## Running Tests
 

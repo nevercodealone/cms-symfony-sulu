@@ -5,6 +5,15 @@
 
   <key>highlights</key>
 
+  <areas>
+      <area key="highlights">
+          <meta>
+              <title lang="en">Highlights</title>
+              <title lang="de">Highlights</title>
+          </meta>
+      </area>
+  </areas>
+
   <meta>
     <title>Highlights</title>
   </meta>
@@ -36,7 +45,8 @@
           <param name="article" value="article"/>
           <param name="excerptTitle" value="excerpt.title"/>
           <param name="excerptDescription" value="excerpt.description"/>
-          <param name="excerptImages" value="excerpt.images"/>
+          <param name="seoDescription" value="seo.description"/>
+          <param name="excerptImages" value="excerpt.image"/>
         </param>
       </params>
     </property>
