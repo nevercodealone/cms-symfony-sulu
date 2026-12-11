@@ -9,6 +9,9 @@ Locally the same commands run with `ddev exec` in front.
 Rehearsed on a copy of the live database (2026-12-11): schema migrations 2 seconds,
 content migration 13 seconds, both search indexes under a minute.
 
+The steps from 3 on were also run in one go on a fresh copy. Step 1 was run earlier on
+Sulu 2.6 and not repeated in that final run.
+
 ## What changes
 
 | Before (Sulu 2.6) | After (Sulu 3.0) |
@@ -29,21 +32,28 @@ The old tables stay until step 9. The content migration only reads them.
 
 ## 1. On the old image (Sulu 2.6), before the deploy
 
+All three parts are required. They run on Sulu 2.6 only, the commands do not exist in Sulu 3.
+
+### 1a. Open PHPCR migration
+
 ```bash
 php bin/adminconsole phpcr:migrations:migrate --no-interaction
 ```
 
-Then look for the broken route node. On the copy of the live database it exists once
-(workspace `default_live`, path with a trailing slash, created 2026-04-04):
+### 1b. Remove the broken route node
+
+On the copy of the live database it exists once (workspace `default_live`, path with a
+trailing slash, created 2026-04-04):
 
 ```sql
 SELECT id, workspace_name, path FROM phpcr_nodes WHERE path LIKE '%/' AND path <> '/';
 ```
 
 Expected: one row, `default_live`, `/cmf/example/routes/de/`. It is a duplicate of the
-German homepage route and has no children. With it in place the content migration stops
-with `Invalid path '/cmf/example/routes/de//sulu:content'`. No Sulu command can address a
-path with a trailing slash, so it is removed by id (use the id from the SELECT):
+German homepage route and has no children. With it in place the cleanup in 1c stops with
+`Path must not be of zero length` and the content migration stops with
+`Invalid path '/cmf/example/routes/de//sulu:content'`. No Sulu command can address a path
+with a trailing slash, so it is removed by id (use the id from the SELECT):
 
 ```sql
 DELETE FROM phpcr_nodes_references WHERE source_id = <id>;
@@ -52,6 +62,26 @@ DELETE FROM phpcr_nodes WHERE id = <id> AND workspace_name = 'default_live' AND 
 
 Expected: 1 row each. The real homepage route `/cmf/example/routes/de` is a different row
 and stays.
+
+### 1c. Clean up stale properties
+
+```bash
+php bin/adminconsole sulu:document:phpcr-cleanup --dry-run
+php bin/adminconsole sulu:document:phpcr-cleanup
+```
+
+It removes stored properties that no longer fit the page templates: leftovers of older
+block versions and nested items with a type name the template does not have. Sulu 2
+ignores them, Sulu 3 refuses to render such a page.
+
+On the copy: about 57,000 properties on 735 pages, no page lost a block, and the website
+output was identical before and after (all 719 URLs compared).
+
+Skipping this step was rehearsed too: the migration still finishes, but 6 pages answer
+with HTTP 500 (`Metadata type "flag" in "flags" not found`) and `sulu:reference:refresh`
+fails. Locally the second stage of the cleanup (stale routes) stopped at the broken node
+of 1b, because the node was removed later than here; the first stage (properties) is the
+one the migration needs.
 
 ## 2. Deploy the Sulu 3 image
 
