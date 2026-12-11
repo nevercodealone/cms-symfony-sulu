@@ -5,6 +5,15 @@
 
     <key>default</key>
 
+    <areas>
+        <area key="default">
+            <meta>
+                <title lang="en">Default</title>
+                <title lang="de">Default</title>
+            </meta>
+        </area>
+    </areas>
+
     <meta>
         <title lang="en">Default</title>
         <title lang="de">Standard</title>

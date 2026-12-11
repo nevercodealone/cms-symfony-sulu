@@ -180,3 +180,11 @@ phpstan.neon
 !docs/
 docs/*
 !docs/structured-data.md
+!docs/sulu3-migration-runbook.md
+
+###> league/oauth2-server-bundle ###
+/config/jwt/*.pem
+###< league/oauth2-server-bundle ###
+
+###> sulu/mcp-bundle ###
+###< sulu/mcp-bundle ###

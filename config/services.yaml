@@ -33,7 +33,7 @@ services:
     # this creates a service per class whose id is the fully-qualified class name
     App\:
         resource: '../src/*'
-        exclude: '../src/{DependencyInjection,Entity,Migrations,Tests,Kernel.php}'
+        exclude: '../src/{DependencyInjection,Entity,Migrations,Tests,Kernel.php,Sulu/Contact/SerializedContactResourceLoader.php}'
 
     # controllers are imported separately to make sure services can be injected
     # as action arguments even if you don't extend any base controller class
@@ -86,96 +86,7 @@ services:
         arguments:
             - '@Google\Client'
 
-    # Sulu Document Manager Alias for API Controller
-    Sulu\Component\DocumentManager\DocumentManagerInterface:
-        alias: sulu_document_manager.document_manager
-        public: true
-
-    # Sulu Block Services (supports all 32 block types)
-    App\Sulu\Block\BlockTypeRegistry:
-        public: true
-
-    App\Sulu\Block\BlockExtractor:
-        arguments:
-            $registry: '@App\Sulu\Block\BlockTypeRegistry'
-        public: true
-
-    App\Sulu\Block\BlockWriter:
-        arguments:
-            $registry: '@App\Sulu\Block\BlockTypeRegistry'
-        public: true
-
-    # HTTP Cache Clearer for MCP/CLI operations
-    App\Sulu\Cache\HttpCacheClearer:
-        arguments:
-            $projectDir: '%kernel.project_dir%'
-            $environment: '%kernel.environment%'
-
-    # Fresh-process runner for DocumentManager-backed mutations (see PageService doc block)
-    App\Sulu\Process\ConsoleCommandRunner:
-        arguments:
-            $projectDir: '%kernel.project_dir%'
-        public: true
-
-    # Read-only PHPCR route inspection (route health, history routes, check_url)
-    App\Sulu\Service\RouteHealthService:
-        arguments:
-            $connection: '@doctrine.dbal.default_connection'
-        public: true
-
-    # SuluRedirectBundle services for the fresh-process redirect commands
-    App\Command\RedirectSaveCommand:
-        arguments:
-            $redirectRouteManager: '@sulu_redirect.redirect_route_manager'
-
-    App\Command\RedirectDeleteCommand:
-        arguments:
-            $redirectRouteManager: '@sulu_redirect.redirect_route_manager'
-            $redirectRouteRepository: '@sulu.repository.redirect_route'
-
-    # MCP redirect management (validation + DBAL reads, writes via the commands above)
-    App\Sulu\Service\RedirectService:
-        arguments:
-            $connection: '@doctrine.dbal.default_connection'
-            $routeHealth: '@App\Sulu\Service\RouteHealthService'
-            $commandRunner: '@App\Sulu\Process\ConsoleCommandRunner'
-        public: true
-
-    # Sulu Page Service - Direct SQL for content, fresh-process DocumentManager for routes
-    App\Sulu\Service\PageService:
-        arguments:
-            $cacheManager: '@?sulu_http_cache.cache_manager'
-            $fosCacheManager: '@?fos_http_cache.cache_manager'
-            $blockTypeRegistry: '@App\Sulu\Block\BlockTypeRegistry'
-            $blockExtractor: '@App\Sulu\Block\BlockExtractor'
-            $blockWriter: '@App\Sulu\Block\BlockWriter'
-            $httpCacheClearer: '@App\Sulu\Cache\HttpCacheClearer'
-            $snippetService: '@App\Sulu\Service\SnippetService'
-            $referenceScanner: '@App\Sulu\Service\PageReferenceScanner'
-            $projectDir: '%kernel.project_dir%'
-            $commandRunner: '@App\Sulu\Process\ConsoleCommandRunner'
-            $routeHealth: '@App\Sulu\Service\RouteHealthService'
-        public: true
-
-    # Sulu Page Reference Scanner - DBAL scanner for incoming page references
-    App\Sulu\Service\PageReferenceScanner:
-        arguments:
-            $connection: '@doctrine.dbal.default_connection'
-        public: true
-
-    # Sulu Snippet Schema Reader - parses config/templates/snippets/*.xml
-    App\Sulu\Service\SnippetSchemaReader:
-        arguments:
-            $projectDir: '%kernel.project_dir%'
-
-    # Sulu Snippet Service - Direct SQL for snippet operations
-    App\Sulu\Service\SnippetService:
-        arguments:
-            $projectDir: '%kernel.project_dir%'
-            $schemaReader: '@App\Sulu\Service\SnippetSchemaReader'
-        public: true
-
-    # Latest Articles Service - Direct SQL for fetching most recently created pages
+    # Latest Articles Service - most recently created published pages
     App\Sulu\Service\LatestArticlesService:
         public: true
 
@@ -186,43 +97,29 @@ services:
     App\StructuredData\SchemaGraphPageProvider:
         arguments:
             $configPath: '%kernel.project_dir%/config/nca_schema.yaml'
-            $navigationMapper: '@sulu_website.navigation_mapper'
 
     App\StructuredData\SchemaGraphBuilder:
         tags:
             - { name: kernel.reset, method: reset }
 
-    # Sulu Media Service - Direct SQL for media operations + MediaManager for uploads
-    App\Sulu\Service\MediaService:
+    App\StructuredData\PageFactsProviderInterface:
+        alias: App\StructuredData\SuluPageFactsProvider
+
+    App\StructuredData\SuluPageFactsProvider:
         arguments:
-            $mediaManager: '@sulu_media.media_manager'
-        public: true
+            $navigationRepository: '@sulu_page.navigation_repository'
 
-    # MCP Tools
-    App\MCP\Tools\SuluPagesTool:
+    # Contact and account selections reach Twig as arrays (the Sulu 2 shape), see the class comment.
+    app.contact_resource_loader:
+        class: App\Sulu\Contact\SerializedContactResourceLoader
+        decorates: sulu_contact.contact_resource_loader
         arguments:
-            $pageService: '@App\Sulu\Service\PageService'
-            $blockTypeRegistry: '@App\Sulu\Block\BlockTypeRegistry'
-            $snippetService: '@App\Sulu\Service\SnippetService'
-            $mediaService: '@App\Sulu\Service\MediaService'
-            $redirectService: '@App\Sulu\Service\RedirectService'
-        tags: ['klp_mcp_server.tool']
-        public: true
+            $inner: '@.inner'
+            $key: contact
 
-    # MCP OpenAPI Generator
-    App\MCP\OpenApi\OpenApiGenerator:
+    app.account_resource_loader:
+        class: App\Sulu\Contact\SerializedContactResourceLoader
+        decorates: sulu_contact.account_resource_loader
         arguments:
-            $suluPagesTool: '@App\MCP\Tools\SuluPagesTool'
-            $blockTypeRegistry: '@App\Sulu\Block\BlockTypeRegistry'
-        public: true
-
-    # MCP OAuth Security
-    App\Security\McpTokenAuthenticator:
-        autoconfigure: true
-
-    App\Security\McpUserProvider:
-        autoconfigure: true
-
-    App\Service\McpOAuthService:
-        autoconfigure: true
-
+            $inner: '@.inner'
+            $key: account

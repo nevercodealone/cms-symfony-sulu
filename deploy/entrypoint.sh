@@ -24,10 +24,21 @@ fi
 [[ -n "$SULU_AI_WEBHOOK_SECRET" ]] && echo "SULU_AI_WEBHOOK_SECRET=$SULU_AI_WEBHOOK_SECRET" >> .env
 [[ -n "$CORS_ALLOW_ORIGIN" ]] && echo "CORS_ALLOW_ORIGIN=$CORS_ALLOW_ORIGIN" >> .env
 [[ -n "$APP_URL" ]] && echo "APP_URL=$APP_URL" >> .env
-[[ -n "$MCP_PROJECT_PASSWORD" ]] && echo "MCP_PROJECT_PASSWORD=$MCP_PROJECT_PASSWORD" >> .env
-[[ -n "$MCP_PROJECT_NAME" ]] && echo "MCP_PROJECT_NAME=\"$MCP_PROJECT_NAME\"" >> .env
-[[ -n "$MCP_TOKEN_LIFETIME" ]] && echo "MCP_TOKEN_LIFETIME=$MCP_TOKEN_LIFETIME" >> .env
-[[ -n "$MCP_CODE_LIFETIME" ]] && echo "MCP_CODE_LIFETIME=$MCP_CODE_LIFETIME" >> .env
+[[ -n "$SEAL_DSN" ]] && echo "SEAL_DSN=$SEAL_DSN" >> .env
+[[ -n "$SULU_MCP_SERVER_URL" ]] && echo "SULU_MCP_SERVER_URL=$SULU_MCP_SERVER_URL" >> .env
+[[ -n "$OAUTH_PASSPHRASE" ]] && echo "OAUTH_PASSPHRASE=$OAUTH_PASSPHRASE" >> .env
+[[ -n "$OAUTH_ENCRYPTION_KEY" ]] && echo "OAUTH_ENCRYPTION_KEY=$OAUTH_ENCRYPTION_KEY" >> .env
+[[ -n "$OAUTH_PRIVATE_KEY" ]] && echo "OAUTH_PRIVATE_KEY=$OAUTH_PRIVATE_KEY" >> .env
+[[ -n "$OAUTH_PUBLIC_KEY" ]] && echo "OAUTH_PUBLIC_KEY=$OAUTH_PUBLIC_KEY" >> .env
+
+# OAuth key pair of the MCP server (sulu/mcp-bundle). It lives on the persistent var volume and is
+# created once; deleting it invalidates every issued MCP token.
+if [[ -n "$OAUTH_PASSPHRASE" && -n "$OAUTH_PRIVATE_KEY" && -n "$OAUTH_PUBLIC_KEY" && ! -f "$OAUTH_PRIVATE_KEY" ]]; then
+  mkdir -p "$(dirname "$OAUTH_PRIVATE_KEY")"
+  openssl genrsa -aes128 -passout env:OAUTH_PASSPHRASE -out "$OAUTH_PRIVATE_KEY" 4096 2>/dev/null \
+    && openssl rsa -in "$OAUTH_PRIVATE_KEY" -passin env:OAUTH_PASSPHRASE -pubout -out "$OAUTH_PUBLIC_KEY" 2>/dev/null \
+    && chmod 600 "$OAUTH_PRIVATE_KEY"
+fi
 [[ -n "$LOCK_DSN" ]] && echo "LOCK_DSN=$LOCK_DSN" >> .env
 echo "MAILER_DSN=${MAILER_DSN:-smtp://${SMTP_USER}:${SMTP_PASSWORD}@${SMTP_HOST:-smtp.gmail.com}:${SMTP_PORT:-587}}" >> .env
 echo "CONTACT_LEAD_EMAIL=${CONTACT_LEAD_EMAIL:-info@nevercodealone.de}" >> .env

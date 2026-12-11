@@ -14,6 +14,29 @@
         <server name="SYMFONY_PHPUNIT_REMOVE" value="" />
         <server name="SYMFONY_PHPUNIT_VERSION" value="9.5" />
         <server name="KERNEL_CLASS" value="App\Kernel" />
+
+        <!-- ###+ cmsig/seal-symfony-bundle ### -->
+        <!-- Install one of the following adapters: https://php-cmsig.github.io/search/getting-started/index.html -->
+        <!-- SEAL_DSN="meilisearch://127.0.0.1:7700" -->
+        <!-- SEAL_DSN="algolia://ALGOLIA_APPLICATION_ID:ALGOLIA_ADMIN_API_KEY" -->
+        <!-- SEAL_DSN="elasticsearch://127.0.0.1:9200" -->
+        <!-- SEAL_DSN="opensearch://127.0.0.1:9200" -->
+        <!-- SEAL_DSN="redis://127.0.0.1:6379" -->
+        <!-- SEAL_DSN="solr://127.0.0.1:8983" -->
+        <!-- SEAL_DSN="typesense://S3CR3T@127.0.0.1:8108" -->
+        <env name="SEAL_DSN" value="loupe://%kernel.project_dir%/var/indexes"/>
+        <!-- ###- cmsig/seal-symfony-bundle ### -->
+
+        <!-- ###+ league/oauth2-server-bundle ### -->
+        <env name="OAUTH_PRIVATE_KEY" value="%kernel.project_dir%/config/jwt/private.pem"/>
+        <env name="OAUTH_PUBLIC_KEY" value="%kernel.project_dir%/config/jwt/public.pem"/>
+        <env name="OAUTH_PASSPHRASE" value="test-only-passphrase"/>
+        <env name="OAUTH_ENCRYPTION_KEY" value="test-only-encryption-key"/>
+        <!-- ###- league/oauth2-server-bundle ### -->
+
+        <!-- ###+ sulu/mcp-bundle ### -->
+        <env name="SULU_MCP_SERVER_URL" value="https://localhost"/>
+        <!-- ###- sulu/mcp-bundle ### -->
     </php>
 
     <testsuites>

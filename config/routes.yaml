@@ -1,15 +1,3 @@
 #index:
 #    path: /
 #    controller: App\Controller\DefaultController::index
-
-klp_mcp_server:
-    resource: '@KlpMcpServerBundle/Resources/config/routes.php'
-    type: php
-
-mcp_oauth:
-    resource: App\Controller\McpOAuthController
-    type: attribute
-
-mcp_openapi:
-    resource: App\Controller\McpOpenApiController
-    type: attribute

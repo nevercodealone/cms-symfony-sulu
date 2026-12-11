@@ -17,7 +17,7 @@
                             <title lang="de">Angebot</title>
                         </meta>
                         <params>
-                            <param name="types" value="workshop_offer"/>
+                            <param name="templateKeys" value="workshop_offer"/>
                         </params>
                     </property>
                 </properties>

@@ -15,9 +15,9 @@
       <div class="mt-10 flex items-center justify-center gap-x-6">
         {% if content.buttonText is defined and content.buttonText is not empty %}
           {% if content.buttonLink is defined and content.buttonLink is not empty %}
-            <sulu-link href="{{ content.buttonLink }}" class="cta cta-primary">
+            <a href="{{ sulu_content_path(content.buttonLink.url|default('')) }}" class="cta cta-primary">
               {{ content.buttonText }}
-            </sulu-link>
+            </a>
           {% endif %}
         {% endif %}
         {% if content.buttonTextTwo is defined and content.buttonTextTwo is not empty %}

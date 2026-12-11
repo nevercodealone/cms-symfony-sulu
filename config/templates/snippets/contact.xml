@@ -5,6 +5,15 @@
 
   <key>contact</key>
 
+  <areas>
+      <area key="contact">
+          <meta>
+              <title lang="en">Contact</title>
+              <title lang="de">Contact</title>
+          </meta>
+      </area>
+  </areas>
+
   <meta>
     <title lang="en">Contact</title>
     <title lang="de">Kontakt</title>

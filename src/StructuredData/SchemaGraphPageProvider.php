@@ -4,10 +4,6 @@ declare(strict_types=1);
 
 namespace App\StructuredData;
 
-use Sulu\Bundle\PageBundle\Document\BasePageDocument;
-use Sulu\Bundle\WebsiteBundle\Navigation\NavigationItem;
-use Sulu\Bundle\WebsiteBundle\Navigation\NavigationMapperInterface;
-use Sulu\Component\DocumentManager\DocumentManagerInterface;
 use Sulu\Component\Webspace\Analyzer\RequestAnalyzerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -64,8 +60,7 @@ final class SchemaGraphPageProvider
 
     public function __construct(
         private readonly string $configPath,
-        private readonly NavigationMapperInterface $navigationMapper,
-        private readonly DocumentManagerInterface $documentManager,
+        private readonly PageFactsProviderInterface $pageFacts,
         private readonly SchemaGraphBuilder $builder,
         private readonly RequestStack $requestStack,
         private readonly ?RequestAnalyzerInterface $requestAnalyzer = null,
@@ -430,7 +425,7 @@ final class SchemaGraphPageProvider
         $webspace = $this->requestAnalyzer?->getWebspace()?->getKey() ?? self::DEFAULT_WEBSAPCE;
 
         try {
-            $items = $this->navigationMapper->getBreadcrumb($uuid, $webspace, $locale);
+            $items = $this->pageFacts->breadcrumb($uuid, $locale, $webspace);
         } catch (Throwable) {
             $items = null;
         }
@@ -550,33 +545,35 @@ final class SchemaGraphPageProvider
                 continue;
             }
 
-            $pageUuid = self::stringOrNull($block['page'] ?? null);
-            if ($pageUuid === null) {
+            // Sulu 3 resolves the selection to the target page ("url"); a plain uuid is still accepted.
+            $target = $block['page'] ?? null;
+            $pageUuid = self::stringOrNull($target);
+            $pageUrl = is_array($target) ? self::stringOrNull($target['url'] ?? null) : null;
+            if ($pageUuid === null && $pageUrl === null) {
                 continue;
             }
 
             try {
-                $document = $this->documentManager->find($pageUuid, $locale);
+                $page = $pageUrl !== null
+                    ? $this->pageFacts->findByUrl($pageUrl, $locale)
+                    : $this->pageFacts->find((string) $pageUuid, $locale);
             } catch (Throwable) {
                 continue;
             }
 
-            if (!$document instanceof BasePageDocument) {
+            if ($page === null || $page->url === null) {
                 continue;
             }
 
-            $url = self::stringOrNull($document->getResourceSegment());
-            if ($url === null) {
-                continue;
-            }
+            $url = $page->url;
 
             $articleCanonical = $this->absoluteUrl($url, $locale);
-            $authorSlug = $this->authorSlug($document->getAuthor(), $config);
+            $authorSlug = $this->authorSlug($page->authorId, $config);
 
             $this->builder->add(self::filterEmpty([
                 '@type' => 'Article',
                 '@id' => $articleCanonical . '#article',
-                'headline' => self::stringOrNull($document->getTitle()),
+                'headline' => $page->title,
                 'url' => $articleCanonical,
                 'author' => $this->builder->ref(self::CANONICAL_BASE . '/#' . $authorSlug),
             ]));
@@ -835,12 +832,11 @@ final class SchemaGraphPageProvider
             return null;
         }
 
-        $images = self::arrayOrNull($excerpt['images'] ?? null);
-        if ($images === null) {
-            return null;
+        // Sulu 3 has one excerpt image ("image"); a list ("images") is still read for array fixtures.
+        $image = $excerpt['image'] ?? null;
+        if ($image === null || $image === []) {
+            $image = (self::arrayOrNull($excerpt['images'] ?? null) ?? [])[0] ?? null;
         }
-
-        $image = $images[0] ?? null;
         if ($image === null) {
             return null; // no placeholder/default image
         }
@@ -872,18 +868,10 @@ final class SchemaGraphPageProvider
     private function documentAuthor(string $uuid, string $locale): ?int
     {
         try {
-            $document = $this->documentManager->find($uuid, $locale);
+            return $this->pageFacts->find($uuid, $locale)?->authorId;
         } catch (Throwable) {
             return null;
         }
-
-        if (!$document instanceof BasePageDocument) {
-            return null;
-        }
-
-        $author = $document->getAuthor();
-
-        return is_int($author) ? $author : null;
     }
 
     /**
@@ -892,16 +880,12 @@ final class SchemaGraphPageProvider
     private function documentDateFor(string $uuid, string $locale, string $field): ?string
     {
         try {
-            $document = $this->documentManager->find($uuid, $locale);
+            $page = $this->pageFacts->find($uuid, $locale);
         } catch (Throwable) {
             return null;
         }
 
-        if (!$document instanceof BasePageDocument) {
-            return null;
-        }
-
-        $date = 'created' === $field ? $document->getCreated() : $document->getChanged();
+        $date = 'created' === $field ? $page?->created : $page?->changed;
 
         return $date instanceof \DateTimeInterface ? self::formatDate($date) : null;
     }
@@ -973,20 +957,12 @@ final class SchemaGraphPageProvider
     }
 
     /**
-     * Breadcrumb items are NavigationItem objects from Sulu (or arrays in tests).
+     * Breadcrumb items are arrays with "title" and "url".
      */
     private static function breadcrumbProperty(mixed $item, string $property): ?string
     {
         if (is_array($item)) {
             return self::stringOrNull($item[$property] ?? null);
-        }
-
-        if ($item instanceof NavigationItem) {
-            return match ($property) {
-                'title' => self::stringOrNull($item->getTitle()),
-                'url' => self::stringOrNull($item->getUrl()),
-                default => null,
-            };
         }
 
         return null;

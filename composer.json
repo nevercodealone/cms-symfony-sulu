@@ -21,25 +21,26 @@
         "ext-ctype": "*",
         "ext-iconv": "*",
         "ext-zip": "*",
-        "doctrine/dbal": "^3.7|^4.0",
+        "cmsig/seal-loupe-adapter": "^0.12.2",
+        "doctrine/dbal": "^3.9",
         "doctrine/doctrine-bundle": "^2.3",
         "doctrine/doctrine-fixtures-bundle": "^3.4",
-        "doctrine/doctrine-migrations-bundle": "^3.1",
+        "doctrine/doctrine-migrations-bundle": "^3.3",
+        "doctrine/orm": "^2.17",
+        "doctrine/persistence": "^3.1",
         "friendsofsymfony/http-cache-bundle": "^2.10|^3.0",
         "friendsofsymfony/rest-bundle": "^3.4",
         "google/apiclient": "^2.0",
-        "handcraftedinthealps/zendsearch": "^2.1",
-        "jackalope/jackalope-doctrine-dbal": "^1.6|^2.0",
-        "klapaudius/symfony-mcp-server": "^1.0",
         "mrmysql/youtube-transcript": "^0.0.7",
         "nelmio/cors-bundle": "^2.0",
         "nyholm/psr7": "^1.8",
-        "phpcr/phpcr-migrations-bundle": "^1.2",
         "stof/doctrine-extensions-bundle": "^1.7",
-        "sulu/ai-platform-bundle": "^0.8.1",
-        "sulu/headless-bundle": "^0.10.0",
-        "sulu/redirect-bundle": "^2.2",
-        "sulu/sulu": "~2.6.27",
+        "sulu/ai-platform-bundle": "^0.9",
+        "sulu/headless-bundle": "^3.0",
+        "sulu/mcp-bundle": "^1.0",
+        "sulu/phpcr-migration-bundle": "^1.0",
+        "sulu/redirect-bundle": "^3.0",
+        "sulu/sulu": "~3.0.12",
         "symfony/config": "^7.0",
         "symfony/dotenv": "^7.0",
         "symfony/flex": "^2.0",
@@ -58,7 +59,6 @@
     },
     "require-dev": {
         "infection/infection": "^0.29.8",
-        "phpcr/phpcr-shell": "^1.3",
         "phpstan/extension-installer": "^1.2",
         "phpstan/phpstan": "^2.2",
         "phpstan/phpstan-doctrine": "^2.0",
@@ -66,8 +66,8 @@
         "phpunit/phpunit": "^10.5",
         "rector/rector": "^2.0",
         "squizlabs/php_codesniffer": "^3.6",
-        "sulu/sulu-mate-extension": "^0.1.0@dev",
-        "symfony/ai-mate": "^0.6",
+        "sulu/sulu-mate-extension": "^0.4",
+        "symfony/ai-mate": "^0.13 || ^0.14 || ^0.15",
         "symfony/debug-bundle": "^7.0",
         "symfony/error-handler": "^7.0",
         "symfony/phpunit-bridge": "^7.0",
@@ -99,8 +99,7 @@
             "cache:clear": "symfony-cmd",
             "assets:install %PUBLIC_DIR%": "symfony-cmd",
             "bin/websiteconsole cache:clear": "php-script",
-            "bin/adminconsole sulu:media:init": "php-script",
-            "bin/adminconsole massive:search:init": "php-script"
+            "bin/adminconsole sulu:media:init": "php-script"
         },
         "post-install-cmd": [
             "@auto-scripts"
@@ -194,10 +193,12 @@
         }
     },
     "minimum-stability": "dev",
-    "prefer-stable": false,
-    "repositories": [{
-        "name": "sulu",
-        "type": "composer",
-        "url": "https://sulu.repo.packagist.com/nca"
-    }]
+    "prefer-stable": true,
+    "repositories": [
+        {
+            "name": "sulu",
+            "type": "composer",
+            "url": "https://sulu.repo.packagist.com/nca"
+        }
+    ]
 }

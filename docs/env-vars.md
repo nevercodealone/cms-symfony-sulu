@@ -64,7 +64,8 @@ DATABASE_URL=mysql://...     ← from entrypoint, real value
 | `SULU_AI_PLATFORM_API_KEY` `SULU_AI_WEBHOOK_SECRET` | compose+entrypoint | sulu.ai platform: intelligent search (`/ai-search`) and webhook |
 | `GOOGLE_API_KEY` | compose+entrypoint | YouTube API |
 | `TWITTER_API_KEY` `TWITTER_API_SECRET` `TWITTER_ACCESS_TOKEN` `TWITTER_ACCESS_SECRET` | compose+entrypoint | social |
-| `MCP_PROJECT_PASSWORD` `MCP_PROJECT_NAME` `MCP_TOKEN_LIFETIME` `MCP_CODE_LIFETIME` | compose+entrypoint | MCP auth |
+| `OAUTH_PASSPHRASE` `OAUTH_ENCRYPTION_KEY` | all | Secrets of the MCP OAuth server (`sulu/mcp-bundle`): passphrase of the key pair and encryption key of the tokens. Set both as CI/CD variables before the first deploy |
+| `SULU_MCP_SERVER_URL` `OAUTH_PRIVATE_KEY` `OAUTH_PUBLIC_KEY` `SEAL_DSN` | compose+entrypoint | Fixed in `docker-compose.conversis.yml`, no CI/CD variable: MCP base URL (`https://$URL`), key pair on the `var` volume (created by the entrypoint on first start), search index directory on the `var` volume |
 | `LOCK_DSN` `CORS_ALLOW_ORIGIN` | compose+entrypoint | infra |
 | `TELEGRAM_BOT_TOKEN` `TELEGRAM_DEFAULT_CHAT_ID` | compose+entrypoint | outbound notifications (same bot as Hermes) |
 
