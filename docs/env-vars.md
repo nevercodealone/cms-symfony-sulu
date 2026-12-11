@@ -55,12 +55,12 @@ DATABASE_URL=mysql://...     ← from entrypoint, real value
 
 | Var | Layer | Notes |
 |-----|-------|-------|
-| `APP_ENV` `APP_SECRET` `APP_URL` | all | Symfony core; `APP_URL` is also the host and scheme of URLs built in console commands (MCP page publish, AI search index), set in `config/services.yaml` |
+| `APP_ENV` `APP_SECRET` `APP_URL` | all | Symfony core; `APP_URL` is also the host and scheme of URLs built in console commands (AI search index), set in `config/services.yaml` |
 | `DATABASE_URL` | gitlab compose | built from `$DB_USER:$DB_PWD@$DB_HOST` |
 | `DB_HOST` `DB_NAME` `DB_USER` `DB_PWD` | compose | CI/CD vars, not in `.env` |
 | `MAILER_DSN` `SMTP_HOST` `SMTP_PORT` `SMTP_USER` `SMTP_PASSWORD` | compose+entrypoint | msmtp config |
 | `CONTACT_LEAD_EMAIL` | compose+entrypoint | recipient |
-| `SULU_ADMIN_EMAIL` | compose+entrypoint | Sulu admin sender address and sulu.ai contact email; needed in `.env` for the `cache:clear` that MCP `clear_cache` starts |
+| `SULU_ADMIN_EMAIL` | compose+entrypoint | Sulu admin sender address and sulu.ai contact email |
 | `SULU_AI_PLATFORM_API_KEY` `SULU_AI_WEBHOOK_SECRET` | compose+entrypoint | sulu.ai platform: intelligent search (`/ai-search`) and webhook |
 | `GOOGLE_API_KEY` | compose+entrypoint | YouTube API |
 | `TWITTER_API_KEY` `TWITTER_API_SECRET` `TWITTER_ACCESS_TOKEN` `TWITTER_ACCESS_SECRET` | compose+entrypoint | social |
