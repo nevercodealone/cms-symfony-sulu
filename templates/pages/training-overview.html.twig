@@ -1,7 +1,7 @@
 {% extends "base-edugate.html.twig" %}
 
 {% block content %}
-    <div class="section background-opacity page-title set-height-top" style="background-image: url('{{ extension.excerpt.images[0].formats['1920x1080'] }}')">
+    <div class="section background-opacity page-title set-height-top" style="background-image: url('{{ extension.excerpt.image.formats['1920x1080'] }}')">
         <div class="container">
                 <div class="page-title-wrapper">
                     <h2 class="captions">{{ content.headline }}</h2>
@@ -27,8 +27,7 @@
                         <h2 class="title-2">{{ content.whyHeadline }}</h2>
                         {{ content.whyDescription|raw }}
                         {% if content.whyButtonLink is not empty and content.whyButtonText is not empty %}
-                            {% set page = sulu_content_load(content.whyButtonLink) %}
-                            {% set target = sulu_content_path(page.content.url) %}
+                            {% set target = sulu_content_path(content.whyButtonLink.url|default('')) %}
                             <button onclick="window.location.href='{{ target }}'" class="btn btn-green-2"><span>{{ content.whyButtonText }}</span></button>
                         {% endif %}
                     </div>
@@ -112,8 +111,8 @@
                                                         </div>
                                                         <div class="edugate-image">
                                                           {% set source = "/uploads/media/1920x1080/09/479-nca-matrix-default.jpg" %}
-                                                          {% if coursesOverviewItem.image[0].formats['400x300'] is defined and coursesOverviewItem.image[0].formats['400x300'] is not empty %}
-                                                            {% set source = coursesOverviewItem.image[0].formats['400x300'] %}
+                                                          {% if coursesOverviewItem.image.formats['400x300'] is defined and coursesOverviewItem.image.formats['400x300'] is not empty %}
+                                                            {% set source = coursesOverviewItem.image.formats['400x300'] %}
                                                           {% endif %}
                                                           <img src="{{ source }}" alt="{{ coursesOverviewItem.title }} - {{ coursesOverviewItem.seoDescription }}" title="{{ coursesOverviewItem.title }} - {{ coursesOverviewItem.seoDescription }}" class="img-responsive" data-q="list-item-img"/>
                                                         </div>

@@ -5,6 +5,15 @@
 
     <key>slider</key>
 
+    <areas>
+        <area key="slider">
+            <meta>
+                <title lang="en">Slider</title>
+                <title lang="de">Slider</title>
+            </meta>
+        </area>
+    </areas>
+
     <meta>
         <title lang="en">Slider</title>
         <title lang="de">Slider</title>

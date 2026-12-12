@@ -19,7 +19,7 @@ Example:
 This ensures proper global gitignore rules and local git configuration are respected.
 
 ## Commit Style
-- Simple one-liner commit messages, lowercase, no conventional commit prefixes
+- Simple one-liner commit messages, start with a capital letter, end with a full stop, no conventional commit prefixes
 - No co-author lines
 - Group all related files in a single commit
 
@@ -30,26 +30,27 @@ This ensures proper global gitignore rules and local git configuration are respe
 - No custom `@media` queries for responsive visibility — always use Tailwind responsive utilities
 - Custom CSS is only for animations, transitions, and complex effects that Tailwind cannot express
 
-## Sulu Field Types
+## Sulu 3 Content
 
-All field-type rules are defined in exactly one place:
-`App\Sulu\Block\BlockTypeRegistry::FIELD_TYPES_RULE`, served live in the
-`sulu_pages` tool description (FIELD TYPES section) and via `list_block_types`.
-This file does not restate them — read them there.
+The site runs Sulu 3.0: content lives in Doctrine tables (`pa_*` pages, `sn_*` snippets, `ro_routes`), not in PHPCR.
 
-## copy_page: Media & Excerpt Preservation
+- Never write content or route tables with SQL. Pages, snippets and routes are changed through Sulu (admin, the message bus, or the MCP tools), which keeps routes, history routes and the search index in step.
+- Twig: `sulu_page_load(uuid, {name: 'property'})` needs a property map (an empty map returns no content); `sulu_snippet_load_by_area(area)` without a map returns everything; navigation is `sulu_page_navigation_*` / `sulu_page_breadcrumb` with a property map.
+- A `single_page_selection` arrives resolved (`title`, `url`, plus the `properties` param of the XML), not as a uuid. The excerpt has one `image`, not `images`.
+- Contact and account selections arrive as arrays in the Sulu 2 shape, see `App\Sulu\Contact\SerializedContactResourceLoader`.
+- Every page template uses `App\Controller\Website\PageController`, which also provides `id`, `uuid`, `urls`, `created`, `changed`, `published` to Twig.
 
-`copy_page` preserves ALL content from the source page:
-- Block media references (images, image) are copied with their media IDs and displayOption
-- Excerpt title, description, and image are inherited from source unless explicitly overridden
-- Media IDs are shared references — no media files are duplicated
-- Nested items in blocks (faqs, items, rows, cards, flags) are fully preserved
+## MCP
 
-## Page URLs & Routes
+The MCP server is the official `sulu/mcp-bundle` at `/admin/mcp` (OAuth with the Sulu admin login, tools run with that user's permissions). Configuration: `config/packages/sulu_mcp.yaml`, `docs/sulu3-migration-runbook.md` section 8. Publishing, block removal and media upload are switched on there (`dangerous_tools`); deleting stays off.
 
-Never write PHPCR route nodes (`/cmf/example/routes/...`) with SQL. Page create, publish, URL change and move run Sulu's DocumentManager in a fresh process (`app:page:create`, `app:page:publish`, `app:page:set-url`, `app:page:move`, spawned via `ConsoleCommandRunner`), so Sulu writes routes in both workspaces, the `phpcr_nodes_references` rows and the 301 history routes. `RouteHealthService` verifies every write.
+The NCA rules for MCP clients (templates, workflow, content rules) are the server instructions in `config/packages/sulu_mcp.yaml` (`mcp.servers.sulu.instructions`). The server sends them to every client on connect, so this is the place to change them; keep the text short, clients cut long instructions. `prompts/nca-content-marketing-assistant.md` is only the optional project prompt for tone and SEO method.
 
-Pages created by the old MCP code (live-only routes, no reference rows) are fixed once with `bin/console nca:routes:repair --dry-run`, then without `--dry-run`, then `massive:search:reindex` (admin + website) and `cache:clear`. Deleting a page makes SuluRedirectBundle add a 410 entry for its URLs automatically.
+There is exactly one MCP endpoint, `/admin/mcp`. Do not add a second server under `mcp.servers` (the `symfony/mcp-bundle` recipe file `config/packages/mcp.yaml` creates one at `/mcp` that needs no login); it was removed on purpose.
+
+## Database Migrations
+
+Schema and content migrations are run by hand, never by CI, the image or the entrypoint. The Sulu 2.6 to 3.0 steps are in `docs/sulu3-migration-runbook.md`.
 
 ## Environment Variables
 
@@ -64,3 +65,7 @@ See `docs/env-vars.md` for the full checklist, var registry, and a `DB_HOST` tra
 Reusable workflow skills live in `docs/skills/`:
 
 - `restore-uploads-from-backup.md` — replace local `var/uploads` from a live backup archive (e.g. `uploads.tar.gz`), including format-cache cleanup and verification
+
+<!-- BEGIN AI_MATE_AGENTS_IMPORT -->
+@AGENTS.md
+<!-- END AI_MATE_AGENTS_IMPORT -->

@@ -5,6 +5,15 @@
 
   <key>footer</key>
 
+  <areas>
+      <area key="footer">
+          <meta>
+              <title lang="en">Footer</title>
+              <title lang="de">Footer</title>
+          </meta>
+      </area>
+  </areas>
+
   <meta>
     <title>Footer</title>
   </meta>

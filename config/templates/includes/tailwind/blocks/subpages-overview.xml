@@ -20,11 +20,11 @@
                             <param name="max_per_page" value="100"/>
                             <param name="page_parameter" value="p"/>
                             <param name="properties" type="collection">
-                                <param name="image" value="excerpt.images"/>
+                                <param name="image" value="excerpt.image"/>
                                 <param name="article" value="article"/>
                                 <param name="url" value="url"/>
                                 <param name="excerptTitle" value="excerpt.title"/>
-                                <param name="excerptImages" value="excerpt.images"/>
+                                <param name="excerptImages" value="excerpt.image"/>
                                 <param name="excerptDescription" value="excerpt.description"/>
                                 <param name="seoDescription" value="seo.description"/>
                             </param>

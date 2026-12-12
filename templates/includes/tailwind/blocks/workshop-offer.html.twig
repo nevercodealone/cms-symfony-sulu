@@ -1,10 +1,8 @@
 <!-- workshop-offer.html.twig -->
 {% set offer = content.offer is defined ? content.offer : null %}
 {% if offer is not empty %}
-    {# Target unpublished -> render nothing (sulu_content_load resolves the published page only) #}
-    {% set target = offer.targetPage is defined and offer.targetPage is not empty
-        ? sulu_content_load(offer.targetPage, {'title': 'title'})
-        : null %}
+    {# Target unpublished -> render nothing (single_page_selection resolves the published page only) #}
+    {% set target = offer.targetPage.url|default('') is not empty ? offer.targetPage : null %}
     {% if target is not null %}
         {% set factsSnippet = sulu_snippet_load_by_area('workshop_facts') %}
         {% set facts = factsSnippet is not null ? factsSnippet.content : null %}
@@ -48,7 +46,8 @@
                 {% set contact = offer.contact is defined ? offer.contact : null %}
                 {% if contact is not null %}
                     <div class="flex items-center gap-4 mb-8 bg-gray-50 border border-gray-200 p-5">
-                        {% set avatar = sulu_resolve_media(contact.avatar, app.request.locale) %}
+                        {# the contact arrives serialized (see App\Sulu\Contact\SerializedContactResourceLoader) #}
+                        {% set avatar = contact.avatar|default(null) %}
                         {% if avatar is not null and avatar.thumbnails['400x400'] is defined and avatar.thumbnails['400x400'] is not empty %}
                             <img class="w-14 h-14 object-cover border border-gray-300 shrink-0"
                                  src="{{ avatar.thumbnails['400x400'] }}"
@@ -56,8 +55,8 @@
                         {% endif %}
                         <div class="min-w-0">
                             <div class="font-bold text-gray-900">{{ contact.fullName }}</div>
-                            {% if contact.position is not null and contact.position.position is not empty %}
-                                <div class="text-sm text-gray-600">{{ contact.position.position }}</div>
+                            {% if contact.positionName|default('') is not empty %}
+                                <div class="text-sm text-gray-600">{{ contact.positionName }}</div>
                             {% endif %}
                             {% if contact.mainEmail is not empty %}
                                 <a href="mailto:{{ contact.mainEmail }}"
@@ -67,11 +66,11 @@
                     </div>
                 {% endif %}
 
-                <sulu-link href="{{ offer.targetPage }}"
+                <a href="{{ sulu_content_path(target.url) }}"
                            class="cta cta-outline">
                     {{ offer.buttonText }}
                     <span class="material-symbols-outlined text-base">arrow_forward</span>
-                </sulu-link>
+                </a>
             </div>
 
             {# === RIGHT: workshop facts from the default snippet (only when assigned) === #}
@@ -101,16 +100,16 @@
                         {% endif %}
 
                         {% if facts.variants is defined and facts.variants is not empty %}
-                            {# page_selection items are resolved page arrays (uuid, path, title),
-                               already filtered to published pages — no sulu_content_load needed #}
+                            {# page_selection items are resolved page arrays (title, url),
+                               already filtered to published pages #}
                             <ul class="list-none p-0 m-0 mt-8 pt-6 border-t border-green-700/20 space-y-3">
                                 {% for variant in facts.variants %}
                                     <li>
-                                        <sulu-link href="{{ variant.uuid }}"
+                                        <a href="{{ sulu_content_path(variant.url|default('')) }}"
                                                    class="flex items-center gap-2 text-sm font-semibold text-green-700 hover:text-green-800 no-underline hover:underline">
                                             {{ variant.title }}
                                             <span class="material-symbols-outlined text-base">arrow_forward</span>
-                                        </sulu-link>
+                                        </a>
                                     </li>
                                 {% endfor %}
                             </ul>

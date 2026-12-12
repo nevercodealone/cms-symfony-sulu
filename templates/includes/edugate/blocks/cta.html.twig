@@ -7,8 +7,7 @@
             </div>
         </div>
         <div class="footer-top-right">
-            {% set page = sulu_content_load(content.buttonLink) %}
-            {% set target = sulu_content_path(page.content.url) %}
+            {% set target = sulu_content_path(content.buttonLink.url|default('')) %}
             <a href="{{ target }}" class="btn btn-blue btn-bold">
                 <span>{{ content.buttonText }}</span>
             </a>

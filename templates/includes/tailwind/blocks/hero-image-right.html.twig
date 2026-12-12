@@ -14,9 +14,9 @@
           {% for item in content.items %}
             {% if item.buttonText is defined and item.buttonText is not empty %}
               {% if item.buttonLink is defined and item.buttonLink is not empty %}
-                <sulu-link href="{{ item.buttonLink }}" class="cta cta-primary">
+                <a href="{{ sulu_content_path(item.buttonLink.url|default('')) }}" class="cta cta-primary">
                   {{ item.buttonText }}
-                </sulu-link>
+                </a>
               {% elseif item.url is defined and item.url is not empty and (item.url starts with 'http://' or item.url starts with 'https://') %}
                 <a href="{{ item.url }}" class="cta cta-primary">
                   {{ item.buttonText }}

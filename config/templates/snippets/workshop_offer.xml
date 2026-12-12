@@ -5,6 +5,15 @@
 
   <key>workshop_offer</key>
 
+  <areas>
+      <area key="workshop_offer">
+          <meta>
+              <title lang="en">Workshop Offer</title>
+              <title lang="de">Workshop Offer</title>
+          </meta>
+      </area>
+  </areas>
+
   <meta>
     <title lang="en">Workshop Offer</title>
     <title lang="de">Workshop-Angebot</title>

@@ -21,10 +21,7 @@
                     {% for link in column.links %}
                       <li class="mb-4">
                         {% if link.type == 'intern' %}
-                        {% set page = sulu_content_load(link.buttonLink, {
-                          'title': 'title'
-                        }) %}
-                          <sulu-link href="{{ link.buttonLink }}">{{ page.content.title }}</sulu-link>
+                          <a href="{{ sulu_content_path(link.buttonLink.url|default('')) }}">{{ link.buttonLink.title|default('') }}</a>
                         {% else %}
                           <a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.display }}</a>
                         {% endif %}

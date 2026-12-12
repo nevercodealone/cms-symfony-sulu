@@ -6,6 +6,15 @@
 
     <key>ethiccarousel</key>
 
+    <areas>
+        <area key="ethiccarousel">
+            <meta>
+                <title lang="en">Ethic Carousel</title>
+                <title lang="de">Ethic Carousel</title>
+            </meta>
+        </area>
+    </areas>
+
     <meta>
         <title lang="en">Ethic Carousel</title>
         <title lang="de">Ethic Carousel</title>

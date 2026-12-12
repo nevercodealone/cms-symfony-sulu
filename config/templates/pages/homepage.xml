@@ -70,7 +70,7 @@
                             <param name="url" value="url"/>
                             <param name="excerptTitle" value="excerpt.title"/>
                             <param name="excerptTags" value="excerpt.tags"/>
-                            <param name="excerptImages" value="excerpt.images"/>
+                            <param name="excerptImages" value="excerpt.image"/>
                             <param name="excerptDescription" value="excerpt.description"/>
                             <param name="blogLink" value="blogLink"/>
                             <param name="blogLinkText" value="blogLinkText"/>

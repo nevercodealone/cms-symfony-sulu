@@ -19,7 +19,8 @@
       </h2>
       <div class="grid gap-8 sm:-mx-6 sm:grid-cols-2 lg:grid-cols-3">
         {% for page in pages %}
-          {% if id is not defined or page.id != id %}
+          {# selection items no longer carry an id on Sulu 3: the current page is excluded by its URL #}
+          {% if pageUrl|default('') is empty or page.url|default('') != pageUrl %}
             {% set pageHasMatchingTag = false %}
             {% for tag in tags %}
               {% if tag in page.excerptTags %}
@@ -28,19 +29,18 @@
             {% endfor %}
 
             {% if notag is defined or pageHasMatchingTag %}
-              {% set seo = sulu_content_load(page.id).extension.seo %}
               {% set imageSrc = '' %}
               {% set imageAlt = '' %}
-              {% if page.excerptImages[0] is defined %}
-                {% set imageSrc = page.excerptImages[0].formats['related-content-by-page.webp'] %}
-                {% set imageAlt = page.excerptImages[0].title %}
+              {% if page.excerptImages is not empty %}
+                {% set imageSrc = page.excerptImages.formats['related-content-by-page.webp'] %}
+                {% set imageAlt = page.excerptImages.title %}
               {% endif %}
               {% include 'includes/tailwind/includes/article-card.html.twig' with {
                 'url': sulu_content_path(page.url),
                 'title': page.title,
                 'image_src': imageSrc,
                 'image_alt': imageAlt,
-                'description': seo.description
+                'description': page.seoDescription|default('')
               } only %}
             {% endif %}
           {% endif %}

@@ -48,9 +48,9 @@
     {% endif %}
     {% if content.coursesOverviewItems is not empty %}
       {% for item in content.coursesOverviewItems %}
-        {% if item.image|default and item.image[0]|default %}
-          {% set source = item.image[0].formats['tailwind-daisyui-training-overview-card'] %}
-          {% set title = item.image[0].title %}
+        {% if item.image|default %}
+          {% set source = item.image.formats['tailwind-daisyui-training-overview-card'] %}
+          {% set title = item.image.title %}
         {% else %}
           {% set source = '/uploads/media/tailwind-daisyui-training-overview-card/09/509-webdevelopment-training-never-code-alone.jpg' %}
           {% set title = item.title %}

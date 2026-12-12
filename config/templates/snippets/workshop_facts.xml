@@ -5,6 +5,15 @@
 
   <key>workshop_facts</key>
 
+  <areas>
+      <area key="workshop_facts">
+          <meta>
+              <title lang="en">Workshop Facts</title>
+              <title lang="de">Workshop Facts</title>
+          </meta>
+      </area>
+  </areas>
+
   <meta>
     <title lang="en">Workshop Facts</title>
     <title lang="de">Workshop-Fakten</title>

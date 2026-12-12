@@ -13,8 +13,8 @@
                     {% for key, eventCarouselItem in content.eventCarouselItems %}
 
                         {% if (
-                            eventCarouselItem.excerptImages[0].url is defined
-                            and eventCarouselItem.excerptImages[0].url
+                            eventCarouselItem.excerptImages.url is defined
+                            and eventCarouselItem.excerptImages.url
                            )
                         %}
                             {%
@@ -73,7 +73,7 @@
                                     {% if eventCarouselItem.imageSrc starts with ('https://secure.meetupstatic.com/photos') %}
                                         {% set source = eventCarouselItem.imageSrc %}
                                     {% else %}
-                                        {% set source = content.eventCarouselItems[eventCarouselItem.key].excerptImages['0'].formats['270x200'] %}
+                                        {% set source = content.eventCarouselItems[eventCarouselItem.key].excerptImages.formats['270x200'] %}
                                     {% endif %}
                                     <img src="{{ source }}" alt="{{ eventCarouselItem.title }}">
                                 </a>

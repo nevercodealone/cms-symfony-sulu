@@ -7,7 +7,7 @@
     <key>tailwindtrainingoverview</key>
 
     <view>pages/tailwind-training-overview</view>
-    <controller>Sulu\Bundle\HeadlessBundle\Controller\HeadlessWebsiteController::indexAction</controller>
+    <controller>App\Controller\Website\PageController::indexAction</controller>
     <cacheLifetime>604800</cacheLifetime>
 
     <meta>
@@ -104,7 +104,7 @@
                             <param name="seoDescription" value="seo.description"/>
                             <param name="trainerItems" value="trainerItems"/>
                             <param name="categories" value="excerpt.categories"/>
-                            <param name="image" value="excerpt.images"/>
+                            <param name="image" value="excerpt.image"/>
                         </param>
                     </params>
                 </property>

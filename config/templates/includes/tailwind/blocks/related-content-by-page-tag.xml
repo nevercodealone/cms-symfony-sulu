@@ -20,7 +20,7 @@
               <param name="loadExcerpt" value="true"/>
               <param name="excerptTitle" value="excerpt.title"/>
               <param name="excerptTags" value="excerpt.tags"/>
-              <param name="excerptImages" value="excerpt.images"/>
+              <param name="excerptImages" value="excerpt.image"/>
               <param name="excerptDescription" value="excerpt.description"/>
             </params>
           </property>

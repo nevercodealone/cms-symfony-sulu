@@ -5,7 +5,7 @@
        JSON-LD @graph of this page #}
     {% do schema_register_course(content, extension) %}
 
-    {% set image = extension.excerpt.images[0].formats['edugate-page-title'] is defined ? extension.excerpt.images[0].formats['edugate-page-title'] : '/img/nca-matrix-default.jpg' %}
+    {% set image = extension.excerpt.image.formats['edugate-page-title'] is defined ? extension.excerpt.image.formats['edugate-page-title'] : '/img/nca-matrix-default.jpg' %}
 
     <!-- Hero Section -->
     <section class="relative py-16 lg:py-24 mb-8">

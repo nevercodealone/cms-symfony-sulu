@@ -59,6 +59,8 @@ validate_schema_stage:
     - docker1
   variables:
     BASE_URL: https://nca:nca@nevercodealone.projects.nevercodealone.de
+    # The job runs without the entrypoint, so there is no .env to supply APP_URL.
+    APP_URL: https://nevercodealone.projects.nevercodealone.de
     # The validation only does HTTP. The dummy URL is never connected to: serverVersion
     # stops Doctrine from opening a connection to detect it while the kernel boots.
     DATABASE_URL: 'mysql://schema-validate@localhost:3306/unused?serverVersion=mariadb-10.11.0'

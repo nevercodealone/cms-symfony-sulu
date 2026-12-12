@@ -1,0 +1,17 @@
+# .env is not in the repository: defaults for every context without it (CI, image build).
+parameters:
+    env(SEAL_DSN): 'loupe://%kernel.project_dir%/var/indexes'
+
+cmsig_seal:
+    schemas:
+        default:
+            dir: '%kernel.project_dir%/config/schemas'
+            engine: default
+    engines:
+        default:
+            adapter: '%env(resolve:SEAL_DSN)%'
+
+when@test:
+    cmsig_seal:
+        # "TEST_TOKEN" is typically set by ParaTest
+        index_name_prefix: 'test_%env(default::TEST_TOKEN)%'

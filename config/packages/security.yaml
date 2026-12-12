@@ -9,12 +9,8 @@ security:
     providers:
         sulu:
             id: sulu_security.user_provider
-        mcp:
-            id: App\Security\McpUserProvider
 
     access_control:
-        - { path: ^/\.well-known/, roles: PUBLIC_ACCESS }
-        - { path: ^/oauth/, roles: PUBLIC_ACCESS }
         - { path: ^/admin/reset, roles: PUBLIC_ACCESS }
         - { path: ^/admin/security/reset, roles: PUBLIC_ACCESS }
         - { path: ^/admin/login$, roles: PUBLIC_ACCESS }
@@ -25,28 +21,25 @@ security:
         - { path: ^/admin$, roles: PUBLIC_ACCESS }
         - { path: ^/admin/$, roles: PUBLIC_ACCESS }
         - { path: ^/admin/p/, roles: PUBLIC_ACCESS }
+        - { path: ^/\.well-known/oauth-, roles: PUBLIC_ACCESS }
+        - { path: ^/admin/mcp/register$, roles: PUBLIC_ACCESS }
+        - { path: ^/admin/mcp/token$, roles: PUBLIC_ACCESS }
+        - { path: ^/admin/mcp/?$, roles: IS_AUTHENTICATED_FULLY }
         - { path: ^/admin, roles: ROLE_USER }
-        - { path: ^/mcp, roles: ROLE_MCP_ACCESS }
 
     firewalls:
         dev:
             pattern: ^/(_(profiler|wdt)|css|images|js)/
             security: false
 
-        discovery:
-            pattern: ^/\.well-known/
-            security: false
-
-        oauth:
-            pattern: ^/oauth/
-            security: false
-
+        # MCP transport of sulu/mcp-bundle: stateless, OAuth bearer token. Must stay above "admin"
+        # and anchored to the transport path, authorize/consent use the admin session.
         mcp:
-            pattern: ^/mcp
+            pattern: ^/admin/mcp/?$
+            provider: sulu
             stateless: true
-            provider: mcp
-            custom_authenticators:
-                - App\Security\McpTokenAuthenticator
+            entry_point: sulu_mcp.authentication_entry_point
+            oauth2: true
 
         admin:
             pattern: ^/admin(\/|$)
