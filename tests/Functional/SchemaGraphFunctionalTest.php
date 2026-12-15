@@ -172,6 +172,7 @@ class SchemaGraphFunctionalTest extends KernelTestCase
 
         $organization = $this->node($graph, 'https://nevercodealone.de/#organization');
         self::assertArrayNotHasKey('memberOf', $organization);
+        self::assertSame('NCA', $organization['alternateName']);
         self::assertSame(['@id' => 'https://nevercodealone.de/#roland-golla'], $organization['founder']);
         self::assertSame('Calaisplatz 5', $organization['address']['streetAddress']);
         self::assertNotCount(0, $organization['sameAs'] ?? []);

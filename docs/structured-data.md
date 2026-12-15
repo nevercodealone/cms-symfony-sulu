@@ -148,6 +148,13 @@ and all built in `SchemaGraphPageProvider::registerPersonNode()`:
   page (`/de/ueber-uns/nca-team/roland-golla`). Change the page text and the
   config together.
 
+## Brand short name "NCA" (2026-12-15)
+
+`organization.alternateName: 'NCA'` in `config/nca_schema.yaml` is rendered as
+`alternateName` on the Organization and the WebSite node, so "NCA" and
+"Never Code Alone" are one entity. It is `alternateName`, not `sameAs`
+(`sameAs` takes URLs only).
+
 ## Verification
 
 - Unit: `ddev exec composer test` (includes `tests/Unit/StructuredData/*`).

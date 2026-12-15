@@ -105,6 +105,7 @@ class SchemaGraphPageProviderTest extends TestCase
 
         $organization = $nodes['https://nevercodealone.de/#organization'];
         self::assertSame('Never Code Alone', $organization['name']);
+        self::assertSame('NCA', $organization['alternateName']);
         self::assertSame(['@id' => 'https://nevercodealone.de/#roland-golla'], $organization['founder']);
         self::assertSame('Calaisplatz 5', $organization['address']['streetAddress']);
         self::assertSame('DE', $organization['address']['addressCountry']);
@@ -114,6 +115,7 @@ class SchemaGraphPageProviderTest extends TestCase
         $website = $nodes['https://nevercodealone.de/#website'];
         self::assertSame(['@id' => 'https://nevercodealone.de/#organization'], $website['publisher']);
         self::assertSame('de-DE', $website['inLanguage']);
+        self::assertSame('NCA', $website['alternateName']);
 
         $person = $nodes['https://nevercodealone.de/#roland-golla'];
         self::assertSame('Roland Golla', $person['name']);

@@ -300,6 +300,7 @@ final class SchemaGraphPageProvider
             '@type' => 'Organization',
             '@id' => self::CANONICAL_BASE . '/#organization',
             'name' => self::stringOrNull($organization['name'] ?? null),
+            'alternateName' => self::stringOrNull($organization['alternateName'] ?? null),
             'url' => self::stringOrNull($organization['url'] ?? null) ?? $root,
             'logo' => $logo,
             'founder' => $this->builder->ref(self::CANONICAL_BASE . '/#roland-golla'),
@@ -312,6 +313,7 @@ final class SchemaGraphPageProvider
             '@id' => self::CANONICAL_BASE . '/#website',
             'url' => $root,
             'name' => self::stringOrNull($website['name'] ?? null) ?? self::stringOrNull($organization['name'] ?? null),
+            'alternateName' => self::stringOrNull($website['alternateName'] ?? null) ?? self::stringOrNull($organization['alternateName'] ?? null),
             'publisher' => $this->builder->ref(self::CANONICAL_BASE . '/#organization'),
             'inLanguage' => self::stringOrNull($config['language'] ?? null),
         ]));

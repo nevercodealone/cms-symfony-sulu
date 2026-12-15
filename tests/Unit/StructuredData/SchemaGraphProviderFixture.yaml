@@ -4,6 +4,7 @@ language: de-DE
 
 organization:
     name: 'Never Code Alone'
+    alternateName: 'NCA'
     url: 'https://nevercodealone.de/'
     logo: 'https://nevercodealone.de/img/logo.png'
     address:
