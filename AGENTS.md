@@ -11,7 +11,8 @@ AI Mate: project diagnostic tools, exposed through the `vendor/bin/mate` CLI.
 ## Git workflow
 
 - Commit only when the user asks; never push unless the user explicitly says "push". "Commit" alone means NO push.
-- Push only to `origin` (git.nevercodealone.de, GitLab). Never push to the `github` remote.
+- Push by default only to `origin` (git.nevercodealone.de, GitLab).
+- Push to the `github` remote (`rogoit/cms-symfony-sulu`, public fork) only when the user says so in that moment, and ask for confirmation before the push even then. The same holds for opening a pull request from `rogoit:main` to `nevercodealone/cms-symfony-sulu` `main`. A push to `origin` never includes GitHub.
 - Small tasks are always committed directly on `main`. Do not create or suggest a branch for them; a branch is only for large changes (such as `suluupdate`) or when the user asks for one.
 - Branch names: one lowercase word, no hyphens, no slashes, no prefix (`suluupdate`, `mcpbundle`). The CI job `deploy_branch` uses the branch name as database name (`<branch>_ncade`) and as preview host (`<branch>.nevercodealone.projects.nevercodealone.de`); a hyphen makes the database clone fail.
 - Every push of a branch re-clones the live database into the preview and empties its `var` volume.
