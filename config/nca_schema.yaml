@@ -73,14 +73,48 @@ persons:
         name: 'Roland Golla'
         url: 'https://nevercodealone.de/de/ueber-uns/nca-team/roland-golla'
         image: 'https://nevercodealone.de/uploads/media/400x400/07/137-php-trainer-roland-golla.jpg?v=1-0'
-        jobTitle: 'Gründer'
+        jobTitle: 'Founder'
+        # Roles as hasOccupation, without a seniority level ("Senior" is a
+        # level, not an occupation - and Roland dropped the title, see the
+        # Cypress Ambassador Spotlight below).
+        occupations:
+            - 'Software Developer'
+            - 'AI Engineer'
+            - 'QA Engineer (Test Automation)'
+            - 'Keynote Speaker'
+        # Only on the Person, never on the organization. Both URLs checked
+        # 2026-12-15: HTTP 200, no redirect, Roland is listed on /ambassadors.
+        memberOf:
+            programName: 'Cypress Ambassador Program'
+            url: 'https://www.cypress.io/ambassadors'
+            hostingOrganization:
+                name: 'Cypress.io'
+                url: 'https://www.cypress.io'
+        # subjectOf, not sameAs: an article about Roland, not a profile.
+        subjectOf:
+            headline: 'Cypress Ambassador Spotlight: Roland Golla'
+            url: 'https://www.cypress.io/blog/cypress-ambassador-spotlight-roland-golla'
+            datePublished: '2026-12-10'
+        # A string, or {name, sameAs} with a Wikidata URL (rendered as Thing).
+        # Wikidata looked up 2026-12-15; a topic without a clearly matching
+        # entity stays a plain string - never guess an id. Every topic must
+        # also be visible text on the profile page.
         knowsAbout:
-            - 'PHP'
-            - 'Symfony'
-            - 'Cypress'
-            - 'Testing'
-            - 'Refactoring'
+            - { name: 'PHP', sameAs: 'https://www.wikidata.org/wiki/Q59' }
+            - { name: 'Symfony', sameAs: 'https://www.wikidata.org/wiki/Q1322933' }
+            - { name: 'Cypress', sameAs: 'https://www.wikidata.org/wiki/Q115978662' }
+            - { name: 'Testing', sameAs: 'https://www.wikidata.org/wiki/Q188522' }
+            - { name: 'Refactoring', sameAs: 'https://www.wikidata.org/wiki/Q116877' }
             - 'Agentic Coding'
+            - { name: 'Vibe Coding', sameAs: 'https://www.wikidata.org/wiki/Q133150082' }
+            - { name: 'CI/CD', sameAs: 'https://www.wikidata.org/wiki/Q28136854' }
+            - { name: 'Testautomatisierung', sameAs: 'https://www.wikidata.org/wiki/Q1475717' }
+            - 'End-to-End Testing'
+            - 'AI Engineering'
+            - { name: 'Mentale Gesundheit', sameAs: 'https://www.wikidata.org/wiki/Q317309' }
+            - { name: 'Softwarequalität', sameAs: 'https://www.wikidata.org/wiki/Q1412670' }
+            - 'PHP Refactoring Updates'
+            - 'Astro Framework'
         sameAs:
             - 'https://www.linkedin.com/in/rolandgolla/'
             - 'https://github.com/rogoit'

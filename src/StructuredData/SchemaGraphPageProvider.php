@@ -353,9 +353,114 @@ final class SchemaGraphPageProvider
             'image' => self::stringOrNull($person['image'] ?? null),
             'jobTitle' => self::stringOrNull($person['jobTitle'] ?? null),
             'worksFor' => $this->builder->ref(self::CANONICAL_BASE . '/#organization'),
-            'knowsAbout' => self::stringList($person['knowsAbout'] ?? null),
+            'hasOccupation' => $this->occupationNodes($person),
+            'memberOf' => $this->programMembershipNode($person),
+            'subjectOf' => $this->subjectOfNode($person),
+            'knowsAbout' => $this->knowsAboutList($person),
             'sameAs' => self::stringList($person['sameAs'] ?? null),
         ]));
+    }
+
+    /**
+     * Roles of a person as Occupation nodes, without a seniority level
+     * ("Senior" is a level, not an occupation).
+     *
+     * @param array<int|string, mixed> $person
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function occupationNodes(array $person): array
+    {
+        $nodes = [];
+        foreach (self::stringList($person['occupations'] ?? null) as $name) {
+            $nodes[] = ['@type' => 'Occupation', 'name' => $name];
+        }
+
+        return $nodes;
+    }
+
+    /**
+     * Membership in a program (Cypress Ambassador Program). It belongs to
+     * the Person only and is never registered on the Organization.
+     *
+     * @param array<int|string, mixed> $person
+     *
+     * @return array<string, mixed>|null
+     */
+    private function programMembershipNode(array $person): ?array
+    {
+        $membership = self::arrayOrNull($person['memberOf'] ?? null);
+        $programName = self::stringOrNull($membership['programName'] ?? null);
+        if ($membership === null || $programName === null) {
+            return null;
+        }
+
+        $host = self::arrayOrNull($membership['hostingOrganization'] ?? null) ?? [];
+        $hostName = self::stringOrNull($host['name'] ?? null);
+
+        return self::filterEmpty([
+            '@type' => 'ProgramMembership',
+            'programName' => $programName,
+            'url' => self::stringOrNull($membership['url'] ?? null),
+            'hostingOrganization' => $hostName !== null ? self::filterEmpty([
+                '@type' => 'Organization',
+                'name' => $hostName,
+                'url' => self::stringOrNull($host['url'] ?? null),
+            ]) : null,
+        ]);
+    }
+
+    /**
+     * An article about the person (subjectOf, not sameAs: the article is a
+     * source about the person, not a profile of the person).
+     *
+     * @param array<int|string, mixed> $person
+     *
+     * @return array<string, mixed>|null
+     */
+    private function subjectOfNode(array $person): ?array
+    {
+        $article = self::arrayOrNull($person['subjectOf'] ?? null);
+        $url = self::stringOrNull($article['url'] ?? null);
+        if ($article === null || $url === null) {
+            return null;
+        }
+
+        return self::filterEmpty([
+            '@type' => 'BlogPosting',
+            'headline' => self::stringOrNull($article['headline'] ?? null),
+            'url' => $url,
+            'datePublished' => self::stringOrNull($article['datePublished'] ?? null),
+        ]);
+    }
+
+    /**
+     * knowsAbout entries: a plain string stays a string, a map with "name"
+     * and "sameAs" (Wikidata/Wikipedia URL) becomes a Thing.
+     *
+     * @param array<int|string, mixed> $person
+     *
+     * @return list<string|array<string, mixed>>
+     */
+    private function knowsAboutList(array $person): array
+    {
+        $topics = [];
+        foreach (self::arrayOrNull($person['knowsAbout'] ?? null) ?? [] as $topic) {
+            if (is_string($topic) && $topic !== '') {
+                $topics[] = $topic;
+                continue;
+            }
+
+            $name = is_array($topic) ? self::stringOrNull($topic['name'] ?? null) : null;
+            if ($name === null) {
+                continue;
+            }
+
+            $sameAs = self::stringOrNull($topic['sameAs'] ?? null);
+            $topics[] = $sameAs !== null ? ['@type' => 'Thing', 'name' => $name, 'sameAs' => $sameAs] : $name;
+        }
+
+        return $topics;
     }
 
     /**

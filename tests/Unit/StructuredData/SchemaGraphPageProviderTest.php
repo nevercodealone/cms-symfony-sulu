@@ -117,12 +117,66 @@ class SchemaGraphPageProviderTest extends TestCase
 
         $person = $nodes['https://nevercodealone.de/#roland-golla'];
         self::assertSame('Roland Golla', $person['name']);
-        self::assertSame('Gründer', $person['jobTitle']);
+        self::assertSame('Founder', $person['jobTitle']);
         self::assertSame(['@id' => 'https://nevercodealone.de/#organization'], $person['worksFor']);
-        self::assertSame(['PHP', 'Symfony'], $person['knowsAbout']);
         self::assertSame(['https://rolandgolla.de/'], $person['sameAs']);
 
         self::assertSame([], SchemaGraphBuilder::collectDanglingIds($graph));
+    }
+
+    public function test_founderCarriesOccupationsAmbassadorMembershipAndSpotlight(): void
+    {
+        $this->pageFacts->method('breadcrumb')->willReturn([]);
+        $nodes = $this->nodesById($this->render('/de/some-page'));
+
+        $person = $nodes['https://nevercodealone.de/#roland-golla'];
+
+        self::assertSame([
+            ['@type' => 'Occupation', 'name' => 'Software Developer'],
+            ['@type' => 'Occupation', 'name' => 'Keynote Speaker'],
+        ], $person['hasOccupation']);
+
+        self::assertSame([
+            '@type' => 'ProgramMembership',
+            'programName' => 'Cypress Ambassador Program',
+            'url' => 'https://www.cypress.io/ambassadors',
+            'hostingOrganization' => [
+                '@type' => 'Organization',
+                'name' => 'Cypress.io',
+                'url' => 'https://www.cypress.io',
+            ],
+        ], $person['memberOf']);
+
+        self::assertSame([
+            '@type' => 'BlogPosting',
+            'headline' => 'Cypress Ambassador Spotlight: Roland Golla',
+            'url' => 'https://www.cypress.io/blog/cypress-ambassador-spotlight-roland-golla',
+            'datePublished' => '2026-12-10',
+        ], $person['subjectOf']);
+
+        // a map with sameAs becomes a Thing, a plain string stays a string
+        self::assertSame([
+            ['@type' => 'Thing', 'name' => 'PHP', 'sameAs' => 'https://www.wikidata.org/wiki/Q59'],
+            'Symfony',
+        ], $person['knowsAbout']);
+    }
+
+    public function test_ambassadorMembershipIsOnlyOnThePerson(): void
+    {
+        $this->pageFacts->method('breadcrumb')->willReturn([]);
+        $this->pageFacts->method('find')->willReturn(null);
+        $nodes = $this->nodesById($this->render('/de/ueber-uns/nca-team/alexander-keil'));
+
+        $organization = $nodes['https://nevercodealone.de/#organization'];
+        self::assertArrayNotHasKey('memberOf', $organization);
+        self::assertSame(['@id' => 'https://nevercodealone.de/#roland-golla'], $organization['founder']);
+        self::assertStringNotContainsString('Ambassador', (string) json_encode($organization));
+
+        // team members without the new config keys get none of the properties
+        $colleague = $nodes['https://nevercodealone.de/#alexander-keil'];
+        foreach (['hasOccupation', 'memberOf', 'subjectOf', 'knowsAbout'] as $property) {
+            self::assertArrayNotHasKey($property, $colleague);
+        }
     }
 
     public function test_genericPageGetsWebPageHubWithoutAbout(): void

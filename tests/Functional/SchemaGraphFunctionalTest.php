@@ -159,7 +159,19 @@ class SchemaGraphFunctionalTest extends KernelTestCase
         self::assertNotCount(0, $person['sameAs'] ?? []);
         self::assertContains('https://rolandgolla.de/', $person['sameAs']);
 
+        // founder roles and Cypress Ambassador (OpenSpec add-founder-expertise-schema)
+        self::assertSame('Founder', $person['jobTitle']);
+        self::assertSame(
+            ['Software Developer', 'AI Engineer', 'QA Engineer (Test Automation)', 'Keynote Speaker'],
+            array_column($person['hasOccupation'], 'name'),
+        );
+        self::assertSame('ProgramMembership', $person['memberOf']['@type']);
+        self::assertSame('Cypress Ambassador Program', $person['memberOf']['programName']);
+        self::assertSame('BlogPosting', $person['subjectOf']['@type']);
+        self::assertCount(15, $person['knowsAbout']);
+
         $organization = $this->node($graph, 'https://nevercodealone.de/#organization');
+        self::assertArrayNotHasKey('memberOf', $organization);
         self::assertSame(['@id' => 'https://nevercodealone.de/#roland-golla'], $organization['founder']);
         self::assertSame('Calaisplatz 5', $organization['address']['streetAddress']);
         self::assertNotCount(0, $organization['sameAs'] ?? []);

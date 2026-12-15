@@ -34,9 +34,23 @@ persons:
         name: 'Roland Golla'
         url: 'https://nevercodealone.de/de/ueber-uns/nca-team/roland-golla'
         image: 'https://nevercodealone.de/uploads/media/400x400/07/137.jpg'
-        jobTitle: 'Gründer'
+        jobTitle: 'Founder'
+        occupations:
+            - 'Software Developer'
+            - 'Keynote Speaker'
+        memberOf:
+            programName: 'Cypress Ambassador Program'
+            url: 'https://www.cypress.io/ambassadors'
+            hostingOrganization:
+                name: 'Cypress.io'
+                url: 'https://www.cypress.io'
+        subjectOf:
+            headline: 'Cypress Ambassador Spotlight: Roland Golla'
+            url: 'https://www.cypress.io/blog/cypress-ambassador-spotlight-roland-golla'
+            datePublished: '2026-12-10'
         knowsAbout:
-            - 'PHP'
+            - name: 'PHP'
+              sameAs: 'https://www.wikidata.org/wiki/Q59'
             - 'Symfony'
         sameAs:
             - 'https://rolandgolla.de/'
