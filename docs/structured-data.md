@@ -125,6 +125,36 @@ block plain HTTP clients with login walls / bot blocks (see the comment in
 `config/nca_schema.yaml`) - those were verified manually when the list was
 curated on 2026-12-01 and should be re-checked by a human before the merge.
 
+## Founder roles, Cypress Ambassador and expertise (2026-12-15)
+
+OpenSpec change `add-founder-expertise-schema`. The Person node of a
+config person can carry four more things, all from `config/nca_schema.yaml`
+and all built in `SchemaGraphPageProvider::registerPersonNode()`:
+
+| Config key | JSON-LD | Rule |
+|---|---|---|
+| `occupations` | `hasOccupation` (list of `Occupation`) | no seniority level; `jobTitle` stays the one title ("Founder") |
+| `memberOf` | `memberOf` (`ProgramMembership` + `hostingOrganization`) | only on the Person, never on the Organization |
+| `subjectOf` | `subjectOf` (`BlogPosting`) | an article about the person is `subjectOf`, not `sameAs` |
+| `knowsAbout` | string, or `Thing` with `sameAs` for a `{name, sameAs}` entry | `sameAs` only for a Wikidata entity that clearly matches |
+
+- The founder keeps the one `@id` `https://nevercodealone.de/#roland-golla`;
+  `Organization.founder` and `Person.worksFor` reference each other by `@id`.
+- Checked 2026-12-15: `cypress.io/ambassadors` and the Spotlight article
+  answer 200 without redirect; headline and date are taken from the article.
+- No Wikidata match, so plain strings: Agentic Coding, End-to-End Testing,
+  AI Engineering, PHP Refactoring Updates, Astro Framework.
+- Every value in the Person node must also be visible text on the profile
+  page (`/de/ueber-uns/nca-team/roland-golla`). Change the page text and the
+  config together.
+
+## Brand short name "NCA" (2026-12-15)
+
+`organization.alternateName: 'NCA'` in `config/nca_schema.yaml` is rendered as
+`alternateName` on the Organization and the WebSite node, so "NCA" and
+"Never Code Alone" are one entity. It is `alternateName`, not `sameAs`
+(`sameAs` takes URLs only).
+
 ## Verification
 
 - Unit: `ddev exec composer test` (includes `tests/Unit/StructuredData/*`).

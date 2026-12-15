@@ -90,6 +90,15 @@ services:
     App\Sulu\Service\LatestArticlesService:
         public: true
 
+    # Purges the startpage from the HTTP cache whenever a page is (un)published:
+    # publishing a new page purges only its own tag, which is not part of the cached
+    # startpage response tags, so the latest-articles list would stay stale for the
+    # 7 day cache lifetime of the tailwind template. The cache manager service only
+    # exists in environments with a configured proxy client (prod/stage).
+    App\EventSubscriber\StartpageCacheInvalidationSubscriber:
+        arguments:
+            $cacheManager: '@?sulu_http_cache.cache_manager'
+
     # JSON-LD schema graph - entity data parsed from config/nca_schema.yaml
     # (not config/packages/: that dir is reserved for DI extension configs).
     # The builder is the request scoped collector, the provider registers the
