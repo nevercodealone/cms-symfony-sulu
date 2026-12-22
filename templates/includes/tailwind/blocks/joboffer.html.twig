@@ -7,17 +7,25 @@
           {{ content.subline }}
         </h3>
       {% endif %}
-      <h1 class="mt-2 text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl">
-        {{ content.headline }}
-      </h1>
+      {% if isFirstHeadline %}
+        <h1 class="mt-2 text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl">
+          {{ content.headline }}
+        </h1>
+      {% else %}
+        <h2 class="mt-2 text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl">
+          {{ content.headline }}
+        </h2>
+      {% endif %}
       <div class="mt-6 space-y-6 text-lg leading-8 text-gray-600">
         {{ content.description|raw }}
       </div>
       {% if content.jobtype is defined and content.jobtype is not empty %}
         <div class="mt-10 flex items-center gap-x-6">
-          <a href="{{ content.applicationUrl }}" class="cta cta-primary">
-            {{ content.applicationButton }}
-          </a>
+          {% include 'includes/tailwind/includes/cta.html.twig' with {
+            text: content.applicationButton,
+            url: content.applicationUrl,
+            trackCategory: 'joboffer'
+          } only %}
           {% if content.jobtype == 'Remote' %}
             <span class="flex items-center gap-x-1 rounded-md bg-green-700 px-3 py-1 text-sm font-semibold text-white shadow-sm">
               <svg class="-ml-0.5 h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">

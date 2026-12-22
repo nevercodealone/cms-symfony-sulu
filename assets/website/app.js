@@ -28,3 +28,25 @@ document.addEventListener('DOMContentLoaded', function() {
     initCarousels();
   }, 100);
 });
+
+// CTA event tracking: every link rendered by
+// templates/includes/tailwind/includes/cta.html.twig carries data-cta
+// (Matomo category) and data-cta-label (Matomo action). The page path is the
+// event name. Production host only
+// (openspec/changes/add-excerpt-hero-event-tracking).
+document.addEventListener('click', function (event) {
+    var link = event.target.closest('[data-cta]');
+    if (!link) {
+        return;
+    }
+    if (window.location.hostname !== 'nevercodealone.de' || window.location.pathname.indexOf('/admin') === 0) {
+        return;
+    }
+    window._paq = window._paq || [];
+    window._paq.push([
+        'trackEvent',
+        link.dataset.cta,
+        link.dataset.ctaLabel,
+        window.location.pathname
+    ]);
+});

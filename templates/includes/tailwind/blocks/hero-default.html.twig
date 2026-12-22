@@ -7,21 +7,31 @@
           {{ content.subline }}
         </h3>
       {% endif %}
-      <h1 class="mt-2 text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl">
-        {{ content.headline }}
-      </h1>
+      {% if isFirstHeadline %}
+        <h1 class="mt-2 text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl">
+          {{ content.headline }}
+        </h1>
+      {% else %}
+        <h2 class="mt-2 text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl">
+          {{ content.headline }}
+        </h2>
+      {% endif %}
       <div class="mt-6 text-lg leading-8 text-gray-800">
         {{ content.description|raw }}
       </div>
       {% if content.actionText %}
         <div class="mt-10 flex items-center justify-center gap-x-6">
-          <a href="{{ content.url }}" class="cta cta-primary">
-            {{ content.actionText }}
-          </a>
+          {% include 'includes/tailwind/includes/cta.html.twig' with {
+            text: content.actionText,
+            url: content.url,
+            trackCategory: 'hero-default'
+          } only %}
           {% if content.actionText2 %}
-            <a href="{{ content.url2 }}" class="text-sm font-semibold leading-6 text-gray-900">
-              {{ content.actionText2 }} <span aria-hidden="true">→</span>
-            </a>
+            {% include 'includes/tailwind/includes/cta.html.twig' with {
+              text: content.actionText2,
+              url: content.url2,
+              trackCategory: 'hero-default'
+            } only %}
           {% endif %}
         </div>
       {% endif %}

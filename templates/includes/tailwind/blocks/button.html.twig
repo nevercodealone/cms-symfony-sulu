@@ -1,8 +1,10 @@
 <!-- button.html.twig -->
 <div class="text-center">
-  <a class="cta cta-primary"
-     href="{{ content.url }}" target="_blank" rel="noopener" title="Link zu {{ content.buttonText }}">
-    {{ content.buttonText }}
-  </a>
+  {% include 'includes/tailwind/includes/cta.html.twig' with {
+    text: content.buttonText,
+    url: content.url,
+    title: 'Link zu ' ~ content.buttonText,
+    trackCategory: 'button'
+  } only %}
 </div>
 <!-- end button.html.twig -->

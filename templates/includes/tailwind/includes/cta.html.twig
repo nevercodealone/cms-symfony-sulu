@@ -1,0 +1,49 @@
+<!-- cta.html.twig -->
+{# The one CTA of the tailwind blocks: a link that looks like a button.
+   Every block renders its CTA links through this include, so style and
+   Matomo tracking are the same everywhere.
+
+   text          button text; nothing is rendered without it
+   pageId        uuid of an internal page: rendered as sulu-link, which the
+                 MarkupBundle turns into an anchor in the response
+   url           any other target (http, mailto, resolved path): a real a
+                 tag; used when pageId is empty. Other hosts open a new tab.
+   icon          Material Symbols name, optional
+   iconClass     classes of the icon, default text-base
+   class         extra layout classes (w-full, mt-8, shrink-0)
+   styleClass    replaces cta-outline, only for special cases
+   title         title attribute, optional
+   trackCategory Matomo event category, the block type
+   trackPosition optional prefix of the Matomo action (primary, secondary)
+
+   The click listener in assets/website/app.js reads data-cta and
+   data-cta-label. The label is a data attribute because textContent would
+   include the icon ligature. #}
+{% set ctaText = text|default('')|trim %}
+{% set ctaPageId = pageId|default('') %}
+{% set ctaUrl = url|default('') %}
+{% if ctaText is not empty and (ctaPageId is not empty or ctaUrl is not empty) %}
+  {% set ctaLabel = trackPosition|default('') is not empty ? trackPosition ~ ': ' ~ ctaText : ctaText %}
+  {% set ctaClass = ('cta ' ~ styleClass|default('cta-outline') ~ ' ' ~ class|default(''))|trim %}
+  {% set ctaInner %}
+    <span>{{ ctaText }}</span>
+    {% if icon|default('') is not empty %}
+      <span class="material-symbols-outlined {{ iconClass|default('text-base') }}" aria-hidden="true">{{ icon }}</span>
+    {% endif %}
+  {% endset %}
+  {% if ctaPageId is not empty %}
+    <sulu-link href="{{ ctaPageId }}" provider="page"
+               data-cta="{{ trackCategory|default('cta') }}" data-cta-label="{{ ctaLabel }}"
+               {% if title|default('') is not empty %}title="{{ title }}"{% endif %}
+               class="{{ ctaClass }}">{{ ctaInner }}</sulu-link>
+  {% else %}
+    {% set ctaHost = (ctaUrl starts with 'http://' or ctaUrl starts with 'https://') ? ctaUrl|split('/')[2]|default('') : '' %}
+    {% set ctaExternal = ctaHost is not empty and ctaHost not in ['nevercodealone.de', 'www.nevercodealone.de', app.request.host] %}
+    <a href="{{ ctaUrl }}"
+       data-cta="{{ trackCategory|default('cta') }}" data-cta-label="{{ ctaLabel }}"
+       {% if title|default('') is not empty %}title="{{ title }}"{% endif %}
+       {% if ctaExternal %}target="_blank" rel="noopener"{% endif %}
+       class="{{ ctaClass }}">{{ ctaInner }}</a>
+  {% endif %}
+{% endif %}
+<!-- end cta.html.twig -->

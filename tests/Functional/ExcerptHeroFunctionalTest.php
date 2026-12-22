@@ -93,13 +93,15 @@ class ExcerptHeroFunctionalTest extends KernelTestCase
     {
         $xpath = $this->requestPage();
         $hero = '//div[starts-with(@aria-labelledby, "hero-heading")]';
-        // token-exact matching: hover:bg-light-* variants must not count
+        // token-exact class matching: substring lookalikes must not count
         $has = static fn (string $token) => sprintf(
             'contains(concat(" ", normalize-space(@class), " "), " %s ")',
             $token,
         );
 
-        $primary = $xpath->query($hero . '//a[' . $has('bg-green-700') . ']');
+        // both buttons are the cta-outline component, the tracking
+        // attributes tell them apart (add-excerpt-hero-event-tracking)
+        $primary = $xpath->query($hero . '//a[@data-cta="Excerpt Hero" and starts-with(@data-cta-label, "primary: ") and ' . $has('cta-outline') . ']');
         self::assertSame(1, $primary->length);
         $first = $primary->item(0);
         self::assertNotSame('', (string) $first->getAttribute('href'));
@@ -108,10 +110,8 @@ class ExcerptHeroFunctionalTest extends KernelTestCase
             'Erstgespräch buchen',
             \trim((string) $first->getElementsByTagName('span')->item(0)->textContent),
         );
-        self::assertStringContainsString('py-3', (string) $first->getAttribute('class'));
-        self::assertStringContainsString('no-underline', (string) $first->getAttribute('class'));
 
-        $secondary = $xpath->query($hero . '//a[' . $has('bg-white') . ']');
+        $secondary = $xpath->query($hero . '//a[@data-cta="Excerpt Hero" and starts-with(@data-cta-label, "secondary: ") and ' . $has('cta-outline') . ']');
         self::assertSame(1, $secondary->length);
         $second = $secondary->item(0);
         self::assertSame(

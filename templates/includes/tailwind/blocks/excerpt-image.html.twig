@@ -64,25 +64,29 @@
           </ul>
         </div>
 
-        {# CTAs: stacked below sm, equal width from sm. Sized via py-3 —
-           spacing-scale min-h-* utilities do not exist in Tailwind 3.3.
-           The arrow needs !hidden: app.css sets .material-symbols-outlined
-           display:inline-block after the utilities layer, which beats the
-           plain hidden utility. #}
+        {# CTAs: stacked below sm, equal width from sm, through the central
+           cta include. The page uuid comes from the block view, so both
+           are sulu-link tags. The arrow needs !hidden: app.css sets
+           .material-symbols-outlined display:inline-block after the
+           utilities layer, which beats the plain hidden utility. #}
         <div class="flex flex-col gap-3 sm:flex-row">
-          {# COMPONENT: button-with-icon #}
-          <a href="{{ sulu_content_path(hero.primaryUrl) }}"
-             class="inline-flex w-full sm:flex-1 items-center justify-center gap-2 rounded-md border border-green-700 bg-green-700 px-2 min-[360px]:px-4 py-3 text-sm min-[360px]:text-base font-semibold leading-6 text-center whitespace-nowrap text-white no-underline hover:bg-green-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700">
-            <span>{{ hero.primaryText }}</span>
-            <span class="material-symbols-outlined !hidden min-[360px]:!block h-5 w-5 shrink-0"
-                  aria-hidden="true">arrow_forward</span>
-          </a>
+          {% include 'includes/tailwind/includes/cta.html.twig' with {
+            text: hero.primaryText,
+            pageId: view.heroPrimaryPage.id,
+            class: 'w-full sm:flex-1 whitespace-nowrap',
+            icon: 'arrow_forward',
+            iconClass: '!hidden min-[360px]:!block h-5 w-5 shrink-0',
+            trackCategory: 'Excerpt Hero',
+            trackPosition: 'primary'
+          } only %}
 
-          {# COMPONENT: button-secondary #}
-          <a href="{{ sulu_content_path(hero.secondaryUrl) }}"
-             class="inline-flex w-full sm:flex-1 items-center justify-center gap-2 rounded-md border border-green-700 bg-white px-2 min-[360px]:px-4 py-3 text-sm min-[360px]:text-base font-semibold leading-6 text-center whitespace-nowrap text-green-700 no-underline hover:bg-green-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700">
-            <span>{{ hero.secondaryText }}</span>
-          </a>
+          {% include 'includes/tailwind/includes/cta.html.twig' with {
+            text: hero.secondaryText,
+            pageId: view.heroSecondaryPage.id,
+            class: 'w-full sm:flex-1 whitespace-nowrap',
+            trackCategory: 'Excerpt Hero',
+            trackPosition: 'secondary'
+          } only %}
         </div>
 
       </div>

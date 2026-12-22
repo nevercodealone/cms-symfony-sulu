@@ -27,4 +27,11 @@
 - [x] 4.2 Create the initial snippets as drafts through the MCP on the local clone (17 drafts; 3 trust + 1 why published locally with the page, 13 trust drafts await Roland's approval)
 - [x] 4.3 Complete `glossare/nca-glossar-ki-in-cms-2026/sulu-cms-ai-features-php-entwickler-2026` locally through the MCP (mockup copy verbatim) and publish it locally — live page shows the hero, H1 rule verified
 
+## 5. Headline counting (2026-12-22)
+
+- [x] 5.1 Wire the 11 headline-bearing tailwind blocks to the existing `isFirstHeadline` flag (9 tag switches; `hero` and `image-with-flags` AND the flag into `loopIndex == 1`)
+- [x] 5.2 Fix the pre-existing `listwithimages` item image crash (array-to-string on any content, 0 live usages) so the block renders
+- [x] 5.3 Create the two local rehearsal pages (hero first / hero last, all 11 blocks) via `bin/adminconsole app:headline-test-pages:create` — both published locally
+- [x] 5.4 `ExcerptHeroHeadlineCountingFunctionalTest`: single H1 and all 11 block headlines H2 on both pages; control `nca-ai-cms` unchanged; `php-update` heroslider now H2 (4 tests, 59 assertions, green)
+
 No commits, no pushes, no live changes (Roland's instruction, 2026-12-22). All deployment gates pass locally (phpstan, 118 unit tests, 16+7 functional tests, schema validate, container lint both contexts, smoke check).

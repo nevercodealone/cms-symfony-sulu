@@ -1,9 +1,11 @@
 <!-- contact.html.twig -->
 {% if content.snippets is defined and content.snippets is not empty %}
   {% set snippet = content.snippets[0] %}
+  {% set snippetView = view.snippets[0]|default({}) %}
 {% else %}
   {% set snippets = sulu_snippet_load_by_area('contact') %}
   {% set snippet = snippets.content %}
+  {% set snippetView = snippets.view|default({}) %}
 {% endif %}
 
 {% set organisation = snippet.organisation  %}
@@ -35,20 +37,19 @@
       </div>
       <div class="mt-5 flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-4">
         {% if snippet.buttonText and snippet.buttonLink %}
-          <a
-            href="{{ sulu_content_path(snippet.buttonLink.url|default('')) }}"
-            class="text-black bg-gray-100 border-2 border-green-700 hover:text-white hover:bg-green-700 focus:text-white focus:bg-green-700 focus:outline-none focus:ring-2 focus:ring-white font-medium rounded-lg text-sm px-5 py-2.5 transition-all duration-300"
-          >
-            {{ snippet.buttonText }}
-          </a>
+          {% include 'includes/tailwind/includes/cta.html.twig' with {
+            text: snippet.buttonText,
+            pageId: snippetView.buttonLink.id|default(''),
+            url: sulu_content_path(snippet.buttonLink.url|default('')),
+            trackCategory: 'contact'
+          } only %}
         {% endif %}
         {% if snippet.linkDisplay and snippet.url %}
-          <a
-            href="{{ snippet.url }}"
-            class="text-black bg-gray-100 border-2 border-green-700 hover:text-white hover:bg-green-700 focus:text-white focus:bg-green-700 focus:outline-none focus:ring-2 focus:ring-white font-medium rounded-lg text-sm px-5 py-2.5 transition-all duration-300"
-          >
-            {{ snippet.linkDisplay }}
-          </a>
+          {% include 'includes/tailwind/includes/cta.html.twig' with {
+            text: snippet.linkDisplay,
+            url: snippet.url,
+            trackCategory: 'contact'
+          } only %}
         {% endif %}
       </div>
     </div>

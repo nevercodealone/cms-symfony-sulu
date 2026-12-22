@@ -18,7 +18,7 @@
 
       <div class="bg-white pt-16 lg:col-span-7 lg:bg-transparent lg:pt-0 lg:pl-16 xl:pl-20">
         <div class="mx-auto max-w-screen-lg">
-          {% if loopIndex == 1 %}
+          {% if loopIndex == 1 and isFirstHeadline %}
             <h1 class="font-display text-4xl font-extrabold text-slate-900 sm:text-6xl">
               {{ content.headline }}
             </h1>
@@ -31,10 +31,11 @@
             {{ content.description|raw }}
           </div>
           <div class="mt-8 flex gap-4">
-            <a class="cta cta-primary"
-               href="{{ content.url }}" target="_blank" rel="noopener">
-              {{ content.buttonText }}
-            </a>
+            {% include 'includes/tailwind/includes/cta.html.twig' with {
+              text: content.buttonText,
+              url: content.url,
+              trackCategory: 'hero'
+            } only %}
           </div>
         </div>
       </div>

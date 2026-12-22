@@ -5,8 +5,24 @@ The public website nevercodealone.de, run on Sulu CMS. This glossary fixes the l
 ## Language
 
 **Hero**:
-The opening section of a glossary page: headline, three **Trust-Punkte**, the **Einsatz-Zeile**, the **Warum-wir-Zeile** and two buttons, next to the excerpt image.
+The lead section of a page: headline, three **Trust-Punkte**, the **Einsatz-Zeile**, the **Warum-wir-Zeile** and two **Hero-Buttons**, next to the excerpt image. Its place in the content block list is free, and while it is shown it owns the page's only H1 — every other block headline on the page is an H2. A page has at most one Hero.
 _Avoid_: header, banner, slider (the heroslider is a different element on product pages)
+
+**Hero-Button**:
+One of the two links of a **Hero**: the primary (Beratung route) and the secondary (Workshop route). Their texts are per-page fields.
+_Avoid_: CTA, call to action
+
+**Quellseite**:
+The page a **Hero-Button** was clicked on. It is the event name of the hero tracking in Matomo.
+_Avoid_: origin page, source page, landing page
+
+**Zielseite**:
+The page a **Hero-Button** links to.
+_Avoid_: target page
+
+**Complete**:
+The state of a **Hero** with every field filled and every selected reference published. Only a complete Hero is shown. Editors say "filled"; this is the canonical word.
+_Avoid_: filled, valid, ready
 
 **Trust-Punkt**:
 A short credibility badge shown in the **Hero**. It is maintained once globally as a snippet and only selected per page; exactly three appear.
