@@ -28,3 +28,21 @@ document.addEventListener('DOMContentLoaded', function() {
     initCarousels();
   }, 100);
 });
+
+// Excerpt hero event tracking (openspec/changes/add-excerpt-hero-event-tracking)
+document.addEventListener('click', function (event) {
+    var link = event.target.closest('[data-hero-cta]');
+    if (!link) {
+        return;
+    }
+    if (window.location.hostname !== 'nevercodealone.de' || window.location.pathname.indexOf('/admin') === 0) {
+        return;
+    }
+    window._paq = window._paq || [];
+    window._paq.push([
+        'trackEvent',
+        'Excerpt Hero',
+        link.dataset.heroCta + ': ' + link.dataset.heroLabel,
+        window.location.pathname
+    ]);
+});
