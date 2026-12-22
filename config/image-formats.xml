@@ -282,6 +282,24 @@
         </meta>
         <scale x="1080"/>
     </format>
+    <format key="excerpt-full">
+        <meta>
+            <title lang="en">Excerpt Full</title>
+        </meta>
+        <scale x="1408"/>
+    </format>
+    <format key="excerpt-hero">
+        <meta>
+            <title lang="en">Excerpt Hero</title>
+        </meta>
+        <scale x="928" y="696"/>
+    </format>
+    <format key="excerpt-hero-mobile">
+        <meta>
+            <title lang="en">Excerpt Hero Mobile</title>
+        </meta>
+        <scale x="780" y="390"/>
+    </format>
     <format key="tailwind-training-overview-header">
         <meta>
             <title lang="en">Tailwind Training overview header</title>
