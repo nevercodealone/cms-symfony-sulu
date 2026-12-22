@@ -8,15 +8,71 @@
       <type name="excerpt-image">
         <meta>
           <title>Excerpt Image</title>
+          <info_text>Öffnung einer Glossar-Seite. Der Hero erscheint erst, wenn ALLE Hero-Felder gefüllt sind — sonst das volle Excerpt-Bild.</info_text>
         </meta>
         <properties>
           <property name="headline" type="text_line">
             <meta>
               <title>Überschrift</title>
+              <info_text>Legacy-Feld: wird nicht angezeigt und löst den Hero nicht aus.</info_text>
             </meta>
             <params>
               <param name="headline" value="true"/>
             </params>
+          </property>
+          <property name="heroHeadline" type="text_line">
+            <meta>
+              <title>Hero-Überschrift</title>
+              <info_text>Max. 60 Zeichen. Ist der Hero aktiv, ist dies die einzige H1 der Seite.</info_text>
+            </meta>
+          </property>
+          <property name="heroTrust" type="snippet_selection">
+            <meta>
+              <title>Hero-Trust-Punkte</title>
+              <info_text>Genau 3 veröffentlichte Trust-Punkte. Weniger oder mehr: die Seite zeigt stattdessen das Excerpt-Bild.</info_text>
+            </meta>
+            <params>
+              <param name="templateKeys" value="hero_trust"/>
+            </params>
+          </property>
+          <property name="heroUse" type="text_line">
+            <meta>
+              <title>Hero-Einsatz-Zeile</title>
+              <info_text>Max. 70 Zeichen, nur der Satz selbst — das "Einsatz:" davor rendert das Template.</info_text>
+            </meta>
+          </property>
+          <property name="heroWhy" type="single_snippet_selection">
+            <meta>
+              <title>Hero-Warum-wir-Snippet</title>
+              <info_text>Ein veröffentlichtes Warum-wir-Snippet.</info_text>
+            </meta>
+            <params>
+              <param name="templateKeys" value="hero_why"/>
+            </params>
+          </property>
+          <property name="heroPrimaryText" type="text_line">
+            <meta>
+              <title>Hero-Button 1: Text</title>
+              <info_text>Max. 24 Zeichen.</info_text>
+            </meta>
+          </property>
+          <property name="heroPrimaryPage" type="single_page_selection">
+            <meta>
+              <title>Hero-Button 1: Seite</title>
+              <info_text>Veröffentlichte Seite — eine unveröffentlichte Seite schaltet den Hero ab.</info_text>
+            </meta>
+          </property>
+          <property name="heroSecondaryText" type="text_line">
+            <meta>
+              <title>Hero-Button 2: Text</title>
+              <info_text>Max. 24 Zeichen.</info_text>
+            </meta>
+          </property>
+          <property name="heroSecondaryPage" type="single_page_selection">
+            <meta>
+              <title>Hero-Button 2: Seite</title>
+              <info_text>Veröffentlichte Seite — eine unveröffentlichte Seite schaltet den Hero ab.</info_text>
+            </meta>
           </property>
         </properties>
       </type>
