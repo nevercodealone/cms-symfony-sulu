@@ -1,6 +1,99 @@
 <!-- excerpt-image.html.twig -->
-{% if extension.excerpt.image is defined and extension.excerpt.image is not empty %}
-  {% set source = extension.excerpt.image.thumbnails['content-full.webp'] %}
+{# Hero: rendered only when every hero field is complete. The backend decides
+   once (design D2) — hero is null for the fallback. One utility-class,
+   mobile-first markup: stacked below lg, two columns from lg
+   (openspec/changes/add-excerpt-hero-layout, design D8). #}
+{% if hero is defined and hero is not empty %}
+  <div aria-labelledby="hero-heading-{{ loopIndex|default(1) }}"
+       class="w-full max-w-[1216px] mx-auto bg-light-surface-container-low border-y border-light-outline-variant px-4 py-4 lg:rounded-[12px] lg:border lg:px-8 lg:py-6">
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_29rem] lg:gap-10 lg:items-center">
+
+      {# Visual: above the text on mobile (2:1), right column from lg (4:3) #}
+      <figure class="order-first lg:order-last w-full aspect-[2/1] lg:aspect-[4/3] overflow-hidden rounded-2xl border border-light-outline-variant bg-light-inverse-surface">
+        <picture>
+          <source media="(min-width: 1024px)"
+                  srcset="{{ extension.excerpt.image.thumbnails['excerpt-hero.webp']|default('') }}">
+          <img src="{{ extension.excerpt.image.thumbnails['excerpt-hero-mobile.webp']|default('') }}"
+               alt="{{ extension.excerpt.image.title|default('') }}"
+               class="h-full w-full object-cover object-center">
+        </picture>
+      </figure>
+
+      {# Headline, trust points, Einsatz/Warum wir, CTAs #}
+      <div class="min-w-0 w-full flex flex-col gap-4 lg:gap-5">
+
+        <div class="flex flex-col gap-4">
+          {# COMPONENT: typography-display #}
+          {% if heroRenderH1|default(false) %}
+            <h1 id="hero-heading-{{ loopIndex|default(1) }}"
+                class="font-display text-2xl min-[360px]:text-[1.75rem] sm:text-4xl lg:text-5xl font-bold leading-tight text-light-on-surface [text-wrap:balance]">{{ hero.headline }}</h1>
+          {% else %}
+            <h2 id="hero-heading-{{ loopIndex|default(1) }}"
+                class="font-display text-2xl min-[360px]:text-[1.75rem] sm:text-4xl lg:text-5xl font-bold leading-tight text-light-on-surface [text-wrap:balance]">{{ hero.headline }}</h2>
+          {% endif %}
+
+          {# Trust points: chips on mobile, plain row from lg #}
+          <ul class="list-none pl-0 flex flex-wrap items-center gap-1.5 lg:gap-x-gutter-md lg:gap-y-gutter-xs"
+              aria-label="Vertrauensmerkmale">
+            {% for point in hero.trust %}
+              <li class="my-0 inline-flex items-center gap-1 lg:gap-gutter-xs rounded-full border border-light-primary/20 bg-light-primary-container px-2.5 py-0.5 font-label text-xs lg:text-sm whitespace-nowrap text-light-on-primary-container tabular-nums lg:rounded-none lg:border-0 lg:bg-transparent lg:px-0 lg:py-0 lg:text-light-on-surface">
+                <span class="material-symbols-outlined text-body-sm lg:text-title-md text-light-on-primary-container lg:text-light-primary shrink-0"
+                      aria-hidden="true">{{ point.icon }}</span>
+                <span>{{ point.label }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        {# Einsatz & Warum wir: open list on mobile, box from lg.
+           The "Einsatz:" / "Warum wir:" labels are rendered here, the stored
+           texts are the bare sentences (design D5). #}
+        <div class="lg:rounded-[12px] lg:border lg:border-light-outline-variant lg:bg-light-secondary-container lg:p-gutter-md">
+          <ul class="list-none pl-0 flex flex-col gap-gutter-xs pt-gutter-xs lg:pt-0"
+              aria-label="Einsatz und Hintergrund">
+            <li class="my-0 flex items-start gap-gutter-sm text-black">
+              <span class="material-symbols-outlined text-title-md text-green-700 shrink-0 mt-0.5"
+                    aria-hidden="true">layers</span>
+              <span class="font-body text-sm leading-6 lg:text-base">Einsatz: {{ hero.use }}</span>
+            </li>
+            <li class="my-0 flex items-start gap-gutter-sm text-black">
+              <span class="material-symbols-outlined text-title-md text-green-700 shrink-0 mt-0.5"
+                    aria-hidden="true">check_circle</span>
+              <span class="font-body text-sm leading-6 lg:text-base">Warum wir: {{ hero.why }}</span>
+            </li>
+          </ul>
+        </div>
+
+        {# CTAs: stacked below sm, equal width from sm. Sized via py-3 —
+           spacing-scale min-h-* utilities do not exist in Tailwind 3.3.
+           The arrow needs !hidden: app.css sets .material-symbols-outlined
+           display:inline-block after the utilities layer, which beats the
+           plain hidden utility. #}
+        <div class="flex flex-col gap-3 sm:flex-row">
+          {# COMPONENT: button-with-icon #}
+          <a href="{{ sulu_content_path(hero.primaryUrl) }}"
+             class="inline-flex w-full sm:flex-1 items-center justify-center gap-2 rounded-md border border-green-700 bg-green-700 px-2 min-[360px]:px-4 py-3 text-sm min-[360px]:text-base font-semibold leading-6 text-center whitespace-nowrap text-white no-underline hover:bg-green-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700">
+            <span>{{ hero.primaryText }}</span>
+            <span class="material-symbols-outlined !hidden min-[360px]:!block h-5 w-5 shrink-0"
+                  aria-hidden="true">arrow_forward</span>
+          </a>
+
+          {# COMPONENT: button-secondary #}
+          <a href="{{ sulu_content_path(hero.secondaryUrl) }}"
+             class="inline-flex w-full sm:flex-1 items-center justify-center gap-2 rounded-md border border-green-700 bg-white px-2 min-[360px]:px-4 py-3 text-sm min-[360px]:text-base font-semibold leading-6 text-center whitespace-nowrap text-green-700 no-underline hover:bg-green-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700">
+            <span>{{ hero.secondaryText }}</span>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+{% elseif extension.excerpt.image is defined and extension.excerpt.image is not empty %}
+  {# === Fallback: the full width excerpt image (keeps caption, headings and
+     share data attributes). Legacy headline and orphaned items are never
+     rendered. #}
+  {% set source = extension.excerpt.image.thumbnails['excerpt-full.webp'] %}
   {% set sourceMeta = extension.excerpt.image.thumbnails['800x800.jpg']|split('?')[0] %}
   {% set sourcePinterest = extension.excerpt.image.thumbnails['pinterest.jpg']|split('?')[0] %}
   {% set sourceMastrodon = extension.excerpt.image.thumbnails['mastrodon.jpg']|split('?')[0] %}

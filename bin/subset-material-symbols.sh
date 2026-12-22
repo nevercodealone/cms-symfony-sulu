@@ -17,6 +17,8 @@
 #   card-trio icons are inline SVGs and do NOT use this font.
 # - A new icon name is added to templates/includes/tailwind/blocks/*.html.twig
 #   (e.g. hockenheim.html.twig).
+# - A new icon value is added to the icon single_select in
+#   config/templates/snippets/hero_trust.xml.
 # - The font itself is updated to a new Google Fonts version (re-check the
 #   codepoints when bumping the version).
 #
@@ -38,6 +40,7 @@ TARGET="assets/website/fonts/material-symbols-outlined.woff2"
 #   templates/components/qualified-contact.html.twig
 #   src/ContactForm/QuestionTree.php
 #   templates/includes/tailwind/blocks/hockenheim.html.twig
+#   config/templates/snippets/hero_trust.xml (icon single_select)
 ICONS=(
     "accessibility_new e92c"
     "analytics ef3e"
@@ -50,19 +53,33 @@ ICONS=(
     "chevron_left e5cb"
     "chevron_right e5cc"
     "close e5cd"
+    "code e86f"
+    "co_present eaf0"
+    "corporate_fare f1d0"
     "emoji_events ea23"
     "expand_more e5cf"
+    "extension e87b"
+    "fact_check f0c5"
     "flag f0c6"
+    "handshake ebcb"
     "hotel e549"
+    "layers e53b"
+    "memory e322"
+    "monitoring f190"
     "psychology ea4a"
+    "published_with_changes f232"
+    "record_voice_over e91f"
     "restart_alt f053"
     "rocket_launch eb9b"
     "schedule efd6"
     "send e163"
+    "shield_lock f686"
+    "smart_toy f06c"
     "speed e9e4"
     "sports_motorsports ea2d"
     "terminal eb8e"
     "tour ef75"
+    "verified ef76"
     "view_in_ar efc9"
     "wb_twilight e1c6"
 )

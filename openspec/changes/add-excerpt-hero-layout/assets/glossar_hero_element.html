@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="de"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glossar Hero Element — Never Code Alone</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#15803D',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'error': '#BA1A1A',
+        'light-primary': '#15803D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCFCE7',
+        'light-on-primary-container': '#14532D',
+        'light-secondary': '#166534',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F0FDF4',
+        'light-on-secondary-container': '#14532D',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#334155',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'dark-primary': '#4ADE80',
+        'dark-on-primary': '#052E16',
+        'dark-primary-container': '#166534',
+        'dark-on-primary-container': '#DCFCE7',
+        'dark-secondary': '#86EFAC',
+        'dark-on-secondary': '#052E16',
+        'dark-secondary-container': '#14532D',
+        'dark-on-secondary-container': '#DCFCE7',
+        'dark-background': '#0B131E',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0B131E',
+        'dark-surface-container-low': '#111A29',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#334155',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <section class="bg-light-surface-container-low border-y border-light-outline-variant py-gutter-xl px-page-margin">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+
+        <!-- Linke Seite: Headline, Summary, Einsatz / Warum wir, 2 CTAs -->
+        <div class="lg:col-span-7 flex flex-col items-start gap-gutter-md">
+
+          <div class="flex flex-col gap-gutter-xs">
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">AI CMS: Website pflegen ohne Backend</h1>
+
+            <!-- Trust Element -->
+            <div class="flex flex-wrap items-center gap-x-gutter-md gap-y-gutter-xs text-light-on-surface-variant">
+              <span class="inline-flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">verified</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">20+ Jahre</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">terminal</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Echte Profis</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">shield_lock</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Hosting in Deutschland</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Einsatz & Warum wir (sachlich nach Vorgabe) -->
+          <div class="w-full max-w-prose rounded-lg border border-light-outline-variant bg-light-secondary-container p-gutter-md flex flex-col gap-gutter-xs">
+            <ul class="flex flex-col gap-gutter-xs">
+              <li class="flex items-start gap-gutter-sm text-light-on-secondary-container">
+                <span class="material-symbols-outlined text-title-md shrink-0 mt-0.5" aria-hidden="true">layers</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Einsatz: Bestehende Websites 1:1 übernehmen und per Mail oder ChatGPT pflegen.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm text-light-on-secondary-container">
+                <span class="material-symbols-outlined text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Warum wir: Über 20 Jahre Entwickler-Praxis — direkt ohne Agentur-Floskeln.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 2 gleich große CTAs mit invertiertem Hover -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm w-full max-w-lg">
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm rounded border border-light-primary bg-light-primary text-light-on-primary px-gutter-md py-2.5 font-label transition-colors duration-state-change ease-state-change hover:bg-light-surface hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">Erstgespräch buchen</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm rounded border border-light-primary bg-light-surface text-light-primary px-gutter-md py-2.5 font-label transition-colors duration-state-change ease-state-change hover:bg-light-primary hover:text-light-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">Praxisbeispiel ansehen</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Rechte Seite: Image -->
+        <div class="lg:col-span-5">
+          <figure class="rounded-xl border border-light-outline-variant bg-light-inverse-surface overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB29au41AeLKdcSZrwb339qn4HxNqOB-J4AuZnayvdcCShdJJV4EgVbDL_dYQ0nimhFCuNQTJ68UKLffMBhyDDp2mDsJgfyLdFyFtHwAkb3oLcfl9V_lhVgcoeTc1NwQOpc8Ed7syjQ_-lDclB_WOFlCRg-4B5KSDOp32fFaCk6sT-B5NkU3de_TlNlng5V0QcQxQz7_FrAR30RCWAtbtffmDzPjY_wcOlfvT9Ktl_gI6JHDDjnxFdbEwx7jmg" alt="Isometrische Darstellung von NCA AI CMS: Website-Karte verbunden mit sicherem Server-Monolith" class="w-full aspect-[4/3] object-cover">
+          </figure>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+</body></html>

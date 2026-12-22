@@ -1,0 +1,128 @@
+<?xml version="1.0" ?>
+<template xmlns="http://schemas.sulu.io/template/template"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
+
+  <key>hero_trust</key>
+
+  <meta>
+    <title lang="en">Hero Trust Point</title>
+    <title lang="de">Hero-Trust-Punkt</title>
+  </meta>
+
+  <properties>
+    <property name="title" type="text_line" mandatory="true">
+      <meta>
+        <title lang="en">Title</title>
+        <title lang="de">Titel</title>
+      </meta>
+      <tag name="sulu.node.name"/>
+    </property>
+    <property name="label" type="text_line" mandatory="true">
+      <meta>
+        <title lang="en">Label</title>
+        <title lang="de">Label</title>
+        <info_text>Max. 20 Zeichen. Wird im Hero angezeigt.</info_text>
+      </meta>
+    </property>
+    <property name="icon" type="single_select">
+      <meta>
+        <title lang="en">Icon</title>
+        <title lang="de">Icon</title>
+        <info_text>Material-Symbols-Name. Ein neuer Name braucht einen Eintrag in bin/subset-material-symbols.sh und einen Re-Run.</info_text>
+      </meta>
+      <params>
+        <param name="default_value" value="verified"/>
+        <param name="values" type="collection">
+          <param name="code">
+            <meta>
+              <title>Code</title>
+            </meta>
+          </param>
+          <param name="co_present">
+            <meta>
+              <title>Co Present</title>
+            </meta>
+          </param>
+          <param name="corporate_fare">
+            <meta>
+              <title>Corporate Fare</title>
+            </meta>
+          </param>
+          <param name="emoji_events">
+            <meta>
+              <title>Emoji Events</title>
+            </meta>
+          </param>
+          <param name="extension">
+            <meta>
+              <title>Extension</title>
+            </meta>
+          </param>
+          <param name="fact_check">
+            <meta>
+              <title>Fact Check</title>
+            </meta>
+          </param>
+          <param name="handshake">
+            <meta>
+              <title>Handshake</title>
+            </meta>
+          </param>
+          <param name="memory">
+            <meta>
+              <title>Memory</title>
+            </meta>
+          </param>
+          <param name="monitoring">
+            <meta>
+              <title>Monitoring</title>
+            </meta>
+          </param>
+          <param name="psychology">
+            <meta>
+              <title>Psychology</title>
+            </meta>
+          </param>
+          <param name="published_with_changes">
+            <meta>
+              <title>Published With Changes</title>
+            </meta>
+          </param>
+          <param name="record_voice_over">
+            <meta>
+              <title>Record Voice Over</title>
+            </meta>
+          </param>
+          <param name="shield_lock">
+            <meta>
+              <title>Shield Lock</title>
+            </meta>
+          </param>
+          <param name="smart_toy">
+            <meta>
+              <title>Smart Toy</title>
+            </meta>
+          </param>
+          <param name="terminal">
+            <meta>
+              <title>Terminal</title>
+            </meta>
+          </param>
+          <param name="verified">
+            <meta>
+              <title>Verified</title>
+            </meta>
+          </param>
+        </param>
+      </params>
+    </property>
+    <property name="proof" type="text_line">
+      <meta>
+        <title lang="en">Proof (internal)</title>
+        <title lang="de">Beleg (intern)</title>
+        <info_text>Wird nie angezeigt. Interner Beleg für diesen Trust-Punkt.</info_text>
+      </meta>
+    </property>
+  </properties>
+</template>
