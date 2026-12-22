@@ -1,13 +1,17 @@
 {
-  "build/website/app.js": "/build/website/app.98ccd95e.js",
+  "build/website/app.js": "/build/website/app.9b611c29.js",
   "build/website/chat.js": "/build/website/chat.7f31aaa4.js",
   "build/website/runtime.js": "/build/website/runtime.fcc8f0f5.js",
   "build/website/153.1b293c5a.js": "/build/website/153.1b293c5a.js",
   "build/website/184.68be8fc6.js": "/build/website/184.68be8fc6.js",
   "build/website/861.b5287563.js": "/build/website/861.b5287563.js",
   "build/website/6.1bbd92a6.js": "/build/website/6.1bbd92a6.js",
-  "build/website/230.8a5b7858.css": "/build/website/230.8a5b7858.css",
+  "build/website/230.67c1a562.css": "/build/website/230.67c1a562.css",
   "build/website/fonts/inter-latin-ext.woff2": "/build/website/fonts/inter-latin-ext.8bff79fb.woff2",
   "build/website/fonts/inter-latin.woff2": "/build/website/fonts/inter-latin.4f2981d8.woff2",
-  "build/website/fonts/material-symbols-outlined.woff2": "/build/website/fonts/material-symbols-outlined.67b0c243.woff2"
+  "build/website/fonts/red-hat-text-latin.woff2": "/build/website/fonts/red-hat-text-latin.7fcfd274.woff2",
+  "build/website/fonts/instrument-sans-latin.woff2": "/build/website/fonts/instrument-sans-latin.179d25e2.woff2",
+  "build/website/fonts/material-symbols-outlined.woff2": "/build/website/fonts/material-symbols-outlined.e14bdf28.woff2",
+  "build/website/fonts/red-hat-text-latin-ext.woff2": "/build/website/fonts/red-hat-text-latin-ext.0a99b733.woff2",
+  "build/website/fonts/instrument-sans-latin-ext.woff2": "/build/website/fonts/instrument-sans-latin-ext.39c03978.woff2"
 }
