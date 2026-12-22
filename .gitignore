@@ -181,6 +181,7 @@ phpstan.neon
 docs/*
 !docs/structured-data.md
 !docs/sulu3-migration-runbook.md
+!docs/cta-links.md
 
 ###> league/oauth2-server-bundle ###
 /config/jwt/*.pem

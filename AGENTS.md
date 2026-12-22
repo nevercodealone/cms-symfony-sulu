@@ -23,3 +23,8 @@ AI Mate: project diagnostic tools, exposed through the `vendor/bin/mate` CLI.
 - Functional tests run against the real ddev database and read published pages; they need migrated Sulu 3 content.
 - After importing a live dump taken before the Sulu 3 switch, run the steps of `docs/sulu3-migration-runbook.md` (schema, content, search index) before running or judging tests.
 - Full verification gate (also see `docs/testing.md`): `vendor/bin/phpstan analyse`, `composer test`, the Functional files, `bin/adminconsole doctrine:schema:validate`, `bin/websiteconsole lint:container`. NEVER deploy to live while any gate step fails.
+
+## CTA links
+
+- Every CTA link in a tailwind block is rendered through `templates/includes/tailwind/includes/cta.html.twig`, which sets the one button style and the Matomo tracking attributes. Never write an `<a class="cta ...">` by hand.
+- Parameters, link targets (`pageId` for internal pages, `url` for `http`, `mailto`, `tel`) and the tracking schema are in `docs/cta-links.md`.
