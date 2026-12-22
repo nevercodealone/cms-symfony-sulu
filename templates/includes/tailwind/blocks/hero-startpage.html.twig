@@ -6,9 +6,15 @@
         {% set source = content.image[0].formats['hero-startpage']|default(content.image[0].formats['content-full.webp']|default('')) %}
         <img src="{{ source }}" alt="{{ content.image[0].title }}" class="mx-auto mb-8 rounded-xl shadow-lg">
       {% endif %}
-      <h1 class="text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl">
-        {{ content.textone }} {{ content.texttwo }}
-      </h1>
+      {% if isFirstHeadline %}
+        <h1 class="text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl">
+          {{ content.textone }} {{ content.texttwo }}
+        </h1>
+      {% else %}
+        <h2 class="text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl">
+          {{ content.textone }} {{ content.texttwo }}
+        </h2>
+      {% endif %}
       <div class="mt-6 text-lg leading-8 text-gray-800">
         {{ content.description|raw }}
       </div>
