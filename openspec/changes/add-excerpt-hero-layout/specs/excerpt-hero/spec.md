@@ -7,6 +7,18 @@ The block SHALL activate the hero only when the page has an excerpt image and `h
 - **WHEN** every hero field is valid and an excerpt image exists
 - **THEN** the hero is shown and `heroHeadline` is the only H1
 
+#### Scenario: Every headline block counts up
+- **WHEN** the hero is active and the page contains any headline-bearing block (list, kudos, joboffer, listwithimages, pricing, overview-table, heroslider, hero-startpage, hero-default, hero, image-with-flags)
+- **THEN** every one of those headlines renders as an H2, whatever position the block sits at
+
+#### Scenario: First position with an active hero
+- **WHEN** a `hero` or `image-with-flags` block is the first block of the page and the hero is active elsewhere in the block list
+- **THEN** the block headline renders as an H2, not as an H1
+
+#### Scenario: Pages without a hero keep their markup
+- **WHEN** the hero is not active
+- **THEN** a headline block before any text block keeps its H1, and a headline block after a text block counts up to H2 as the text blocks always did
+
 #### Scenario: One field missing
 - **WHEN** any single hero field is empty
 - **THEN** the fallback is shown without any hero content

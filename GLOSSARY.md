@@ -5,8 +5,12 @@ The public website nevercodealone.de, run on Sulu CMS. This glossary fixes the l
 ## Language
 
 **Hero**:
-The opening section of a glossary page: headline, three **Trust-Punkte**, the **Einsatz-Zeile**, the **Warum-wir-Zeile** and two buttons, next to the excerpt image.
+The lead section of a page: headline, three **Trust-Punkte**, the **Einsatz-Zeile**, the **Warum-wir-Zeile** and two buttons, next to the excerpt image. Its place in the content block list is free, and while it is shown it owns the page's only H1 — every other block headline on the page is an H2.
 _Avoid_: header, banner, slider (the heroslider is a different element on product pages)
+
+**Complete**:
+The state of a **Hero** with every field filled and every selected reference published. Only a complete Hero is shown. Editors say "filled"; this is the canonical word.
+_Avoid_: filled, valid, ready
 
 **Trust-Punkt**:
 A short credibility badge shown in the **Hero**. It is maintained once globally as a snippet and only selected per page; exactly three appear.

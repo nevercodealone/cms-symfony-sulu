@@ -75,6 +75,8 @@ Confirm the last three with Conversis before publishing.
 ### D4 Headings
 With an active hero, `heroHeadline` is the H1 and the first text block headline becomes an H2 — wherever the hero sits in the block list, so the page keeps exactly one H1. In the fallback nothing changes.
 
+Extension (2026-12-22, headline counting): every headline-bearing tailwind block reads the existing `isFirstHeadline` flag of `blocks.html.twig` — with an active hero all of them render H2 (list, kudos, joboffer, listwithimages, pricing, overview-table, heroslider, hero-startpage, hero-default unconditionally; hero and image-with-flags in addition to their `loopIndex == 1` check). The blocks read the flag but do not consume it: pages without a hero keep their previous markup, with one exception — a special block that follows a text block now counts up to H2 the way text blocks always did (php-update and php-refactoring lose their second H1). Pages whose special block sits before any text block (nca-ai-cms) stay unchanged by decision.
+
 ### D5 Label prefixes are rendered
 `heroUse` and `heroWhy` store the bare sentence. The "Einsatz:" and "Warum wir:" labels are rendered by the template, so every page shows them consistently and the mockup texts fit the limits (69 and 63 characters).
 
