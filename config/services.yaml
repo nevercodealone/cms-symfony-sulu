@@ -33,7 +33,22 @@ services:
     # this creates a service per class whose id is the fully-qualified class name
     App\:
         resource: '../src/*'
-        exclude: '../src/{DependencyInjection,Entity,Migrations,Tests,Kernel.php,Sulu/Contact/SerializedContactResourceLoader.php}'
+        exclude: '../src/{DependencyInjection,Entity,Migrations,Tests,Kernel.php,Sulu/Contact/SerializedContactResourceLoader.php,Sulu/Mcp}'
+
+    # Sulu MCP: the bundle's FieldNormalizer drops the allowed values of
+    # single_select/select fields, so sulu_get_context and sulu://templates
+    # cannot tell a client which icon keys hero_trust allows (task 3.4 of
+    # openspec/changes/add-excerpt-hero-layout). These definitions replace
+    # the bundle's resources with value-aware subclasses. The namespace is
+    # excluded from the App\ resource scan above to keep every resource
+    # registered exactly once. Remove when the bundle emits the values.
+    Sulu\Mcp\UserInterface\Mcp\Resource\TemplatesResource:
+        class: App\Sulu\Mcp\TemplatesResourceWithSelectValues
+        autowire: true
+        arguments:
+            $formMetadataProvider: '@sulu_admin.form_metadata_provider'
+
+    App\Sulu\Mcp\FieldNormalizerWithValues: ~
 
     # controllers are imported separately to make sure services can be injected
     # as action arguments even if you don't extend any base controller class
