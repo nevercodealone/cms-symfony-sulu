@@ -2,7 +2,6 @@
 {% set seo = (extension.seo is defined) ? extension.seo : [] %}
 {% if content.blocks|default([])|length %}
 {% set headlines = [] %}
-{% set isFirstHeadline = true %}
 {% set headlineNumber = 0 %}
 
 {% for block in content.blocks %}
@@ -11,11 +10,23 @@
   {% endif %}
 {% endfor %}
 
+{# An active excerpt hero owns the only H1 of the page: no headline-paragraph
+   renders an h1 then, wherever the hero sits in the block list
+   (openspec/changes/add-excerpt-hero-layout, design D4). #}
+{% set firstHeroIndex = null %}
+{% for block in content.blocks %}
+  {% if block.type == 'excerpt-image' and firstHeroIndex is null and excerpt_hero(block, extension.excerpt|default(null)) is not null %}
+    {% set firstHeroIndex = loop.index %}
+  {% endif %}
+{% endfor %}
+{% set isFirstHeadline = firstHeroIndex is null %}
+
 {% for block in content.blocks %}
 {% if block.type == 'headline-paragraphs' and block.headline|default('') is not empty %}
     {% set headlineNumber = headlineNumber + 1 %}
 {% endif %}
-<section class="pt-4 pb-2 sm:pt-8 sm:pb-4">
+{% set hero = block.type == 'excerpt-image' ? excerpt_hero(block, extension.excerpt|default(null)) : null %}
+<section class="{{ hero is not empty ? 'pt-4 pb-2 sm:pt-8 sm:pb-4 lg:pt-0 lg:pb-0' : 'pt-4 pb-2 sm:pt-8 sm:pb-4' }}">
   {% include 'includes/tailwind/blocks/' ~ block.type ~ '.html.twig' with {
               content: block,
               headlines: headlines,
@@ -25,7 +36,9 @@
               seo: seo,
               loopIndex: loop.index,
               isFirstHeadline: isFirstHeadline,
-              headlineNumber: headlineNumber
+              headlineNumber: headlineNumber,
+              hero: hero,
+              heroRenderH1: loop.index == firstHeroIndex
   } only %}
 
           {# latest-articles renders its (non-empty) headline through the same
