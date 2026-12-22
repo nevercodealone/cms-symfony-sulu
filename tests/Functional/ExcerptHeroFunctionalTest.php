@@ -101,7 +101,7 @@ class ExcerptHeroFunctionalTest extends KernelTestCase
 
         // both buttons are the cta-outline component, the tracking
         // attributes tell them apart (add-excerpt-hero-event-tracking)
-        $primary = $xpath->query($hero . '//a[@data-hero-cta="primary" and ' . $has('cta-outline') . ']');
+        $primary = $xpath->query($hero . '//a[@data-cta="Excerpt Hero" and starts-with(@data-cta-label, "primary: ") and ' . $has('cta-outline') . ']');
         self::assertSame(1, $primary->length);
         $first = $primary->item(0);
         self::assertNotSame('', (string) $first->getAttribute('href'));
@@ -111,7 +111,7 @@ class ExcerptHeroFunctionalTest extends KernelTestCase
             \trim((string) $first->getElementsByTagName('span')->item(0)->textContent),
         );
 
-        $secondary = $xpath->query($hero . '//a[@data-hero-cta="secondary" and ' . $has('cta-outline') . ']');
+        $secondary = $xpath->query($hero . '//a[@data-cta="Excerpt Hero" and starts-with(@data-cta-label, "secondary: ") and ' . $has('cta-outline') . ']');
         self::assertSame(1, $secondary->length);
         $second = $secondary->item(0);
         self::assertSame(

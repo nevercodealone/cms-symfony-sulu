@@ -30,6 +30,12 @@ This ensures proper global gitignore rules and local git configuration are respe
 - No custom `@media` queries for responsive visibility — always use Tailwind responsive utilities
 - Custom CSS is only for animations, transitions, and complex effects that Tailwind cannot express
 
+## CTA Links
+
+- Every CTA link in a tailwind block is rendered through `templates/includes/tailwind/includes/cta.html.twig`; never write an `<a class="cta ...">` by hand. The include sets the one button style (`cta cta-outline`) and the Matomo attributes `data-cta` (category, the block type) and `data-cta-label` (action).
+- Internal pages: pass the page uuid as `pageId` (from the block view, `view.<field>.id`); it is rendered as `<sulu-link>`. `http`, `mailto` and `tel` targets go in `url` and become real `<a>` tags; other hosts open in a new tab.
+- `<button>` elements (forms, slide navigation) are not CTA links and stay outside the include.
+
 ## Sulu 3 Content
 
 The site runs Sulu 3.0: content lives in Doctrine tables (`pa_*` pages, `sn_*` snippets, `ro_routes`), not in PHPCR.

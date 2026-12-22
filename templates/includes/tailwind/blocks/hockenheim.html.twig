@@ -99,10 +99,12 @@
                 </div>
 
                 <div class="flex flex-wrap items-center gap-4 pt-4">
-                    <a href="{{ ctaHref }}" class="cta cta-primary">
-                        {{ ctaLabel }}
-                        <span class="material-symbols-outlined text-base">arrow_forward</span>
-                    </a>
+                    {% include 'includes/tailwind/includes/cta.html.twig' with {
+                      text: ctaLabel,
+                      url: ctaHref,
+                      icon: 'arrow_forward',
+                      trackCategory: 'hockenheim'
+                    } only %}
                     <button type="button" data-action="slide-deck#next" class="cta cta-outline">
                         Die Herausforderung
                         <span class="material-symbols-outlined text-base">chevron_right</span>
@@ -205,10 +207,14 @@
                 <span class="w-3 h-3 rounded-full bg-green-400 shadow-[0_0_8px_rgba(74,222,128,0.9)] shrink-0"></span>
                 <p class="text-sm font-medium">Lösung: Gemeinsames Praxistraining an einem neutralen Ort mit klaren Rollen.</p>
             </div>
-            <a href="{{ ctaHref }}" class="cta bg-white text-green-800 hover:bg-green-50 hover:text-green-900 shrink-0">
-                {{ ctaLabel }}
-                <span class="material-symbols-outlined text-base">arrow_forward</span>
-            </a>
+            {% include 'includes/tailwind/includes/cta.html.twig' with {
+              text: ctaLabel,
+              url: ctaHref,
+              icon: 'arrow_forward',
+              styleClass: 'bg-white text-green-800 hover:bg-green-50 hover:text-green-900',
+              class: 'shrink-0',
+              trackCategory: 'hockenheim'
+            } only %}
         </div>
 
         <div class="mt-6 pt-4 border-t border-gray-200 flex items-center justify-between gap-4 text-xs text-gray-500 font-mono">
@@ -277,10 +283,13 @@
                         </div>
                     </div>
                 </div>
-                <a href="{{ ctaHref }}" class="cta cta-outline w-full">
-                    {{ ctaLabel }}
-                    <span class="material-symbols-outlined text-base">arrow_forward</span>
-                </a>
+                {% include 'includes/tailwind/includes/cta.html.twig' with {
+                  text: ctaLabel,
+                  url: ctaHref,
+                  icon: 'arrow_forward',
+                  class: 'w-full',
+                  trackCategory: 'hockenheim'
+                } only %}
             </div>
 
             {# RAUM 2 #}
@@ -311,10 +320,13 @@
                         </div>
                     </div>
                 </div>
-                <a href="{{ ctaHref }}" class="cta cta-outline w-full">
-                    {{ ctaLabel }}
-                    <span class="material-symbols-outlined text-base">arrow_forward</span>
-                 </a>
+                {% include 'includes/tailwind/includes/cta.html.twig' with {
+                  text: ctaLabel,
+                  url: ctaHref,
+                  icon: 'arrow_forward',
+                  class: 'w-full',
+                  trackCategory: 'hockenheim'
+                } only %}
              </div>
          </div>
 
@@ -396,10 +408,14 @@
                 <h3 class="text-base font-bold">Sichert euch eure Wunschwoche am Hockenheimring</h3>
                 <p class="text-xs text-gray-200 mt-1">Exklusiv für euer Unternehmen, max. 40 Personen zeitgleich.</p>
             </div>
-            <a href="{{ ctaHref }}" class="cta bg-white text-green-800 hover:bg-green-50 hover:text-green-900 shrink-0">
-                {{ ctaLabel }}
-                <span class="material-symbols-outlined text-base">arrow_forward</span>
-            </a>
+            {% include 'includes/tailwind/includes/cta.html.twig' with {
+              text: ctaLabel,
+              url: ctaHref,
+              icon: 'arrow_forward',
+              styleClass: 'bg-white text-green-800 hover:bg-green-50 hover:text-green-900',
+              class: 'shrink-0',
+              trackCategory: 'hockenheim'
+            } only %}
         </div>
 
         <div class="mt-6 pt-4 border-t border-gray-200 flex items-center justify-between gap-4 text-xs text-gray-500 font-mono">
@@ -490,10 +506,14 @@
 
         <div class="mt-8 p-6 rounded-xl bg-green-800 text-white flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-sm font-semibold">Ihr wollt messbare Resultate ab dem ersten Tag?</p>
-            <a href="{{ ctaHref }}" class="cta bg-white text-green-800 hover:bg-green-50 hover:text-green-900 shrink-0">
-                {{ ctaLabel }}
-                <span class="material-symbols-outlined text-base">arrow_forward</span>
-            </a>
+            {% include 'includes/tailwind/includes/cta.html.twig' with {
+              text: ctaLabel,
+              url: ctaHref,
+              icon: 'arrow_forward',
+              styleClass: 'bg-white text-green-800 hover:bg-green-50 hover:text-green-900',
+              class: 'shrink-0',
+              trackCategory: 'hockenheim'
+            } only %}
         </div>
 
         <div class="mt-6 pt-4 border-t border-gray-200 flex items-center justify-between gap-4 text-xs text-gray-500 font-mono">
@@ -553,10 +573,13 @@
                     Kein Verkaufsdruck. Kein Paket von der Stange.
                 </div>
 
-                <a href="{{ ctaHref }}" class="cta cta-primary w-full">
-                    {{ ctaLabel }}
-                    <span class="material-symbols-outlined text-base">arrow_forward</span>
-                </a>
+                {% include 'includes/tailwind/includes/cta.html.twig' with {
+                  text: ctaLabel,
+                  url: ctaHref,
+                  icon: 'arrow_forward',
+                  class: 'w-full',
+                  trackCategory: 'hockenheim'
+                } only %}
             </div>
 
             {# FAQ #}

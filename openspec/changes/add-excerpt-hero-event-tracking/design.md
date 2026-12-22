@@ -66,14 +66,26 @@ The rule that a page has at most one hero is editorial practice, not enforced by
 
 ### Reference implementation
 
+Since 2026-12-22 the hero buttons are rendered by the central CTA include (`templates/includes/tailwind/includes/cta.html.twig`), which every tailwind block uses for its CTA links. The include writes `data-cta` (category) and `data-cta-label` (action); the hero events are unchanged.
+
 ```twig
-<a href="{{ sulu_content_path(hero.primaryUrl) }}" data-hero-cta="primary" data-hero-label="{{ hero.primaryText }}" ...>
-<a href="{{ sulu_content_path(hero.secondaryUrl) }}" data-hero-cta="secondary" data-hero-label="{{ hero.secondaryText }}" ...>
+{% include 'includes/tailwind/includes/cta.html.twig' with {
+  text: hero.primaryText,
+  pageId: view.heroPrimaryPage.id,
+  trackCategory: 'Excerpt Hero',
+  trackPosition: 'primary'
+} only %}
+```
+
+renders
+
+```html
+<a href="..." data-cta="Excerpt Hero" data-cta-label="primary: Erstgespräch buchen" class="cta cta-outline ...">
 ```
 
 ```js
 document.addEventListener('click', function (event) {
-    var link = event.target.closest('[data-hero-cta]');
+    var link = event.target.closest('[data-cta]');
     if (!link) {
         return;
     }
@@ -83,8 +95,8 @@ document.addEventListener('click', function (event) {
     window._paq = window._paq || [];
     window._paq.push([
         'trackEvent',
-        'Excerpt Hero',
-        link.dataset.heroCta + ': ' + link.dataset.heroLabel,
+        link.dataset.cta,
+        link.dataset.ctaLabel,
         window.location.pathname
     ]);
 });

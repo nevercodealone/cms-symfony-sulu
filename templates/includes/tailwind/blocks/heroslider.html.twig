@@ -26,14 +26,18 @@
       </div>
       <div class="mt-10 flex items-center justify-center gap-x-6">
         {% if content.pageurl1 is defined and content.pageurl1 is not empty %}
-          <a href="{{ sulu_content_path(content.pageurl1[0].url|default(content.pageurl1)) }}" class="cta cta-primary">
-            {{ content.pageurl1[0].title|default('Mehr erfahren') }}
-          </a>
+          {% include 'includes/tailwind/includes/cta.html.twig' with {
+            text: content.pageurl1[0].title|default('Mehr erfahren'),
+            url: sulu_content_path(content.pageurl1[0].url|default(content.pageurl1)),
+            trackCategory: 'heroslider'
+          } only %}
         {% endif %}
         {% if content.pageurl2 is defined and content.pageurl2 is not empty %}
-          <a href="{{ sulu_content_path(content.pageurl2[0].url|default(content.pageurl2)) }}" class="text-sm font-semibold leading-6 text-gray-900">
-            {{ content.pageurl2[0].title|default('') }} <span aria-hidden="true">→</span>
-          </a>
+          {% include 'includes/tailwind/includes/cta.html.twig' with {
+            text: content.pageurl2[0].title|default(''),
+            url: sulu_content_path(content.pageurl2[0].url|default(content.pageurl2)),
+            trackCategory: 'heroslider'
+          } only %}
         {% endif %}
       </div>
     </div>

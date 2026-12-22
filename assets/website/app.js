@@ -29,9 +29,13 @@ document.addEventListener('DOMContentLoaded', function() {
   }, 100);
 });
 
-// Excerpt hero event tracking (openspec/changes/add-excerpt-hero-event-tracking)
+// CTA event tracking: every link rendered by
+// templates/includes/tailwind/includes/cta.html.twig carries data-cta
+// (Matomo category) and data-cta-label (Matomo action). The page path is the
+// event name. Production host only
+// (openspec/changes/add-excerpt-hero-event-tracking).
 document.addEventListener('click', function (event) {
-    var link = event.target.closest('[data-hero-cta]');
+    var link = event.target.closest('[data-cta]');
     if (!link) {
         return;
     }
@@ -41,8 +45,8 @@ document.addEventListener('click', function (event) {
     window._paq = window._paq || [];
     window._paq.push([
         'trackEvent',
-        'Excerpt Hero',
-        link.dataset.heroCta + ': ' + link.dataset.heroLabel,
+        link.dataset.cta,
+        link.dataset.ctaLabel,
         window.location.pathname
     ]);
 });

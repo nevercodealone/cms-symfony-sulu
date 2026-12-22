@@ -21,9 +21,11 @@
       </div>
       {% if content.jobtype is defined and content.jobtype is not empty %}
         <div class="mt-10 flex items-center gap-x-6">
-          <a href="{{ content.applicationUrl }}" class="cta cta-primary">
-            {{ content.applicationButton }}
-          </a>
+          {% include 'includes/tailwind/includes/cta.html.twig' with {
+            text: content.applicationButton,
+            url: content.applicationUrl,
+            trackCategory: 'joboffer'
+          } only %}
           {% if content.jobtype == 'Remote' %}
             <span class="flex items-center gap-x-1 rounded-md bg-green-700 px-3 py-1 text-sm font-semibold text-white shadow-sm">
               <svg class="-ml-0.5 h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">

@@ -66,11 +66,13 @@
                     </div>
                 {% endif %}
 
-                <a href="{{ sulu_content_path(target.url) }}"
-                           class="cta cta-outline">
-                    {{ offer.buttonText }}
-                    <span class="material-symbols-outlined text-base">arrow_forward</span>
-                </a>
+                {% include 'includes/tailwind/includes/cta.html.twig' with {
+                  text: offer.buttonText,
+                  pageId: view.offer.targetPage.id|default(''),
+                  url: sulu_content_path(target.url),
+                  icon: 'arrow_forward',
+                  trackCategory: 'workshop-offer'
+                } only %}
             </div>
 
             {# === RIGHT: workshop facts from the default snippet (only when assigned) === #}

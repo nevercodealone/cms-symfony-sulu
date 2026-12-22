@@ -64,30 +64,29 @@
           </ul>
         </div>
 
-        {# CTAs: stacked below sm, equal width from sm, both as the
-           cta-outline component like workshop-offer. The arrow needs
-           !hidden: app.css sets .material-symbols-outlined
-           display:inline-block after the utilities layer, which beats the
-           plain hidden utility.
-           The links are sulu-link tags: the MarkupBundle turns them into
-           anchors in the response and resolves the page uuid (from the block
-           view) to its url. #}
+        {# CTAs: stacked below sm, equal width from sm, through the central
+           cta include. The page uuid comes from the block view, so both
+           are sulu-link tags. The arrow needs !hidden: app.css sets
+           .material-symbols-outlined display:inline-block after the
+           utilities layer, which beats the plain hidden utility. #}
         <div class="flex flex-col gap-3 sm:flex-row">
-          {# COMPONENT: button-with-icon #}
-          <sulu-link href="{{ heroView.heroPrimaryPage.id }}" provider="page"
-             data-hero-cta="primary" data-hero-label="{{ hero.primaryText }}"
-             class="cta cta-outline w-full sm:flex-1 whitespace-nowrap">
-            <span>{{ hero.primaryText }}</span>
-            <span class="material-symbols-outlined !hidden min-[360px]:!block h-5 w-5 shrink-0"
-                  aria-hidden="true">arrow_forward</span>
-          </sulu-link>
+          {% include 'includes/tailwind/includes/cta.html.twig' with {
+            text: hero.primaryText,
+            pageId: view.heroPrimaryPage.id,
+            class: 'w-full sm:flex-1 whitespace-nowrap',
+            icon: 'arrow_forward',
+            iconClass: '!hidden min-[360px]:!block h-5 w-5 shrink-0',
+            trackCategory: 'Excerpt Hero',
+            trackPosition: 'primary'
+          } only %}
 
-          {# COMPONENT: button-secondary #}
-          <sulu-link href="{{ heroView.heroSecondaryPage.id }}" provider="page"
-             data-hero-cta="secondary" data-hero-label="{{ hero.secondaryText }}"
-             class="cta cta-outline w-full sm:flex-1 whitespace-nowrap">
-            <span>{{ hero.secondaryText }}</span>
-          </sulu-link>
+          {% include 'includes/tailwind/includes/cta.html.twig' with {
+            text: hero.secondaryText,
+            pageId: view.heroSecondaryPage.id,
+            class: 'w-full sm:flex-1 whitespace-nowrap',
+            trackCategory: 'Excerpt Hero',
+            trackPosition: 'secondary'
+          } only %}
         </div>
 
       </div>

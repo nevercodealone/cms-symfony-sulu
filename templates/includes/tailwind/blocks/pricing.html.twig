@@ -57,9 +57,12 @@
             </ul>
           {% endif %}
           {% if plan.url is defined and plan.url is not empty %}
-            <a href="{{ plan.url }}" class="cta cta-primary mt-8 w-full">
-              {{ plan.buttonText|default('Get started') }}
-            </a>
+            {% include 'includes/tailwind/includes/cta.html.twig' with {
+              text: plan.buttonText|default('Get started'),
+              url: plan.url,
+              class: 'mt-8 w-full',
+              trackCategory: 'pricing'
+            } only %}
           {% endif %}
         </div>
       {% endfor %}

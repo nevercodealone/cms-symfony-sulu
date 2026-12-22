@@ -21,16 +21,21 @@
       <div class="mt-10 flex items-center justify-center gap-x-6">
         {% if content.buttonText is defined and content.buttonText is not empty %}
           {% if content.buttonLink is defined and content.buttonLink is not empty %}
-            <a href="{{ sulu_content_path(content.buttonLink.url|default('')) }}" class="cta cta-primary">
-              {{ content.buttonText }}
-            </a>
+            {% include 'includes/tailwind/includes/cta.html.twig' with {
+              text: content.buttonText,
+              pageId: view.buttonLink.id|default(''),
+              url: sulu_content_path(content.buttonLink.url|default('')),
+              trackCategory: 'hero-startpage'
+            } only %}
           {% endif %}
         {% endif %}
         {% if content.buttonTextTwo is defined and content.buttonTextTwo is not empty %}
           {% if content.url is defined and content.url is not empty %}
-            <a href="{{ content.url }}" class="text-sm font-semibold leading-6 text-gray-900">
-              {{ content.buttonTextTwo }} <span aria-hidden="true">→</span>
-            </a>
+            {% include 'includes/tailwind/includes/cta.html.twig' with {
+              text: content.buttonTextTwo,
+              url: content.url,
+              trackCategory: 'hero-startpage'
+            } only %}
           {% endif %}
         {% endif %}
       </div>
