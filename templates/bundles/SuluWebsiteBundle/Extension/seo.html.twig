@@ -77,7 +77,10 @@
 
 {%- block urls -%}
     {%- if localizations['de']|default() -%}
-        <link rel="alternate" href="{{ localizations['de'].url }}" hreflang="de">
+        {#- same absolute URL as the canonical, on the live domain -#}
+        {%- set hreflangUrl = localizations['de'].url|nca_canonical_url -%}
+        <link rel="alternate" href="{{ hreflangUrl }}" hreflang="de">
+        <link rel="alternate" href="{{ hreflangUrl }}" hreflang="x-default">
     {%- endif -%}
 {%- endblock -%}
 
